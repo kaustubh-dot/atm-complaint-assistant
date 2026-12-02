@@ -16,10 +16,10 @@ Deliver a local, single-user demo. The intern owns the final reply. Filing compl
 |---|---|---|---|
 | V0 · runnable baseline | Literal phrase matching | Look up the issuer-specific passage and display its curated wording | How far can simple rules take us? |
 | V1 · classical ML | TF-IDF plus logistic regression trained on labelled text | Same lookup and wording as V0 | Does training improve recognition of unseen phrasing? |
-| V2 · local RAG, portfolio MVP | Freeze the V1 classifier | Retrieve a passage from the dated corpus and give it to local Qwen2.5-1.5B-Instruct to draft a reply | Can a small model turn the appropriate evidence into an accurate, readable reply? |
-| V3 · Jev comparison | TypeSafe Jev Choice with descriptions of all four labels | Use the same retrieval and local generator as V2 | Does zero-shot classification improve routing enough to justify a hosted call? |
+| V2 · local RAG, portfolio MVP | Freeze the V1 classifier | Retrieve a passage from the dated corpus and give it to local Qwen3.5-2B (first candidate) to draft a reply | Can a small model turn the appropriate evidence into an accurate, readable reply? |
+| V3 · Local zero-shot comparison | DeBERTa natural-language inference over issue descriptions | Use the same retrieval and local generator as V2 | Does zero-shot classification improve routing on unfamiliar wording at acceptable local latency? |
 
-Build the versions as selectable modes of one application. V1 and V2 share predictions. V2 and V3 share the corpus, generator settings and test cases. For a comparison of drafting alone, supply identical gold passages to the curated response and Qwen. Qwen’s official Apache-2.0 GGUF release includes a 4-bit Q4_K_M file of about 1 GB. Record actual hardware, runtime memory and latency. Jev requires an API key and returns a choice and probabilities. Check its error rate on validation cases before using confidence to automate routing. [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · [TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart)
+Build the versions as selectable modes of one application. V1 and V2 share predictions. V2 and V3 share the corpus, generator settings and test cases. For a comparison of drafting alone, supply identical gold passages to the curated response and Qwen. Use pretrained weights for V2 and V3. V1 provides the supervised training exercise. Compare the Qwen3.5-2B candidate with the previously proposed Qwen2.5-1.5B-Instruct on the same development passages before selecting the demo generator. Record memory and latency on the target machine. V3 uses the MIT-labelled DeBERTa checkpoint locally after download. Keep Jev as an optional hosted reference if access and a direct comparison are useful. [Qwen model](https://huggingface.co/Qwen/Qwen3.5-2B) · [DeBERTa model](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0)
 
 ## User journey and acceptance
 
@@ -30,7 +30,7 @@ Build the versions as selectable modes of one application. V1 and V2 share predi
 | Establish who issued the card | For a supported issue with unknown issuer, ask one question. Updating the issuer reuses the complaint. |
 | Select applicable evidence | First filter passages by confirmed issuer. With one applicable passage, select it directly. When more passages are added, rank eligible sections by TF-IDF cosine similarity and evaluate the ranking. |
 | Draft a reply | Supply the selected passage and issue to the generator. Attach the URL from the retrieved record in application code. Display the supporting text beside the editable draft. |
-| Handle missing evidence and dependencies | Missing applicable evidence sends the case to review. If local generation fails, display the curated passage and identify the fallback. If Jev fails, show the mode as unavailable and allow explicit baseline selection. |
+| Handle missing evidence and dependencies | Missing applicable evidence sends the case to review. If local generation fails, display the curated passage and identify the fallback. If the classifier fails, show the mode as unavailable and allow explicit baseline selection. |
 | Compare outcomes | Record mode, case ID, predicted label, passage ID, action, elapsed time and generation status. Keep API secrets outside the repo. Use synthetic examples for hosted calls. |
 
 ## Data specification
@@ -45,7 +45,7 @@ Each guidance record contains a stable passage ID, issuer, page URL, heading, ac
 2. Report class counts, macro-F1, per-class recall, and the confusion matrix against the keyword baseline. Include at least one correct prediction and one error with an explanation. Report review frequency alongside accuracy so excessive deferral is visible.
 3. On reviewed, answerable cases, report the fraction retrieving the expected passage first. Count wrong-issuer passages separately. For generated replies, manually mark whether each actionable claim is supported by the displayed passage. Report supported replies divided by evaluated replies and show failures.
 4. Require every curated issuer-pair and missing-information check to pass. A wrong issuer or unsupported refund promise in the demo set blocks presenting that mode as ready. Show counts and denominators for the small sample. Publish measured results even when the simpler version wins.
-5. Measure median response latency over the same cases on the same machine, separately noting cold start, hosted failures and model versions. Treat provider failures as outcomes and include their count in the comparison.
+5. Measure median response latency over the same cases on the same machine, separately noting cold start, inference failures and model versions. Treat inference failures as outcomes and include their count in the comparison.
 
 ## Deliverable
 

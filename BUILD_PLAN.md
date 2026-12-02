@@ -5,8 +5,8 @@
 | 1. Understand the baseline | Run all four README commands. Inspect the two guidance records. Change only the issuer on an example. | Explain why the issue stays the same while the recommended contact changes. |
 | 2. Prepare data | Expand the seed with independent wording, indirect descriptions, amounts, typos and ambiguous cases. Group paraphrases by scenario family. Add a split field. Use SQLite to inspect counts and duplicate text. | Every class appears in every split. Family IDs never cross split boundaries. |
 | 3. Train V1 | Use a scikit-learn Pipeline with TfidfVectorizer and LogisticRegression. Compare unigram and bigram features on validation. Keep the test set untouched until configuration is fixed. | Run V0 and V1 on identical held-out inputs. Explain one confusion using the input and the most influential terms. |
-| 4. Build local RAG | Load the official Q4_K_M GGUF with a local GGUF runtime such as llama.cpp. Feed the complaint, confirmed issuer and retrieved passage to Qwen. Keep the context short. | Display the reviewed source for every draft. Compare with the curated response using the same passage. Record latency and unsupported claims. |
-| 5. Compare Jev | Configure TYPESAFE_API_KEY locally. Use TypeSafe’s Choice primitive with the four label definitions from the PRD. Send the complaint as state. Record model version and the returned probabilities. Keep V2 retrieval and drafting fixed. | Compare Jev and V1 labels on the same cases. Show one disagreement and the human judgment. |
+| 4. Build local RAG | Load the selected Q4_K_M GGUF with a local GGUF runtime such as llama.cpp. Feed the complaint, confirmed issuer and retrieved passage to Qwen. Keep the context short. | Display the reviewed source for every draft. Compare with the curated response using the same passage. Record latency and unsupported claims. |
+| 5. Compare local classifiers | Score plain-English issue descriptions with pretrained DeBERTa. Keep V2 retrieval and drafting fixed. | Compare V1 and V3 on identical cases, including unclear and multi-issue complaints. |
 | 6. Present | Add a Streamlit screen around the shared pipeline. Build a small results table using the PRD metrics. | Demonstrate all implemented modes, including review and a missing issuer. Document which version you would choose and why. |
 
 ## Drafting prompt for V2 and V3
@@ -21,8 +21,9 @@ Use “I requested ₹5,000 and the machine gave me ₹3,000.” Explain the gol
 
 ## Implementation references
 
-- [TypeSafe quickstart and Choice example](https://docs.typesafe.ai/introduction/quickstart)
-- [Official Qwen quantized weights and usage](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
+- [Local zero-shot DeBERTa and usage](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0)
+- [Qwen3.5-2B model card](https://huggingface.co/Qwen/Qwen3.5-2B) and [Unsloth GGUF files](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/main)
+- [Qwen2.5 comparison weights](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
 - [Kotak ATM grievance source](https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html)
 
 ## Implementation tickets for coding assistants
@@ -69,24 +70,26 @@ Paths below are relative to the repo root. Files named in tickets are implementa
 
 ### Ticket 4 · Implement lightweight local RAG
 
-1. Create local_generation.py. Use the Qwen model card linked above to obtain the Q4_K_M file and start a compatible local llama.cpp server. Record the tested runtime version, filename, hardware, launch command and local endpoint in README.md. Keep the weights in ignored models/.
+1. Create local_generation.py. Download Qwen3.5-2B-Q4_K_M.gguf from the linked Unsloth release (1.28 GB on disk). Use text-only input, non-thinking mode and a short context such as 2048 tokens. Load the file and start a compatible local llama.cpp server. Record the tested runtime version, filename, hardware, launch command and local endpoint in README.md. Keep the weights in ignored models/.
 2. Use the shared V1 classification and retrieval path. Only call the local generator for show_guidance. Send the drafting prompt, complaint, issuer and retrieved passage. Start with temperature zero and a short output limit such as 100 tokens. Set a finite request timeout.
 3. On a valid response, attach the stored citation and mark the result generated. On NEEDS_REVIEW, return review. On timeout, empty output or invalid response, return the curated evidence with status fallback. Display which response path ran.
 4. Add tests with a fake local client for success, refusal to answer, timeout and empty output. Verify that unknown issuer takes zero generation calls. Then run a real local smoke test for each known issuer.
 5. Add a CLI path such as `python demo.py --mode v2 --issuer other --complaint "The ATM kept my card"`. Print evidence, draft, source and status. Verify the exact command in README.md. Exit when a human can trace each procedural claim in both real drafts to its displayed passage. Record local latency.
 
-### Ticket 5 · Add the Jev classifier as a controlled comparison
+6. Compare Qwen3.5-2B with Qwen2.5-1.5B-Instruct Q4_K_M on identical development inputs and gold passages. Include both issuers, requests for refund dates the passage cannot answer, and inputs with distracting details. Count supported replies, wrong-issuer advice, unsupported promises and appropriate review outcomes. Report peak RAM and median warm latency. Choose the model with fewer consequential errors, using latency and memory to break ties. Keep the curated reply available if neither passes the PRD checks.
 
-1. Create jev_classifier.py and a separate optional dependency file for the tested TypeSafe SDK. Follow the official quickstart linked above. Configure the API key through the environment. Keep the installed SDK version and model identifier in the results report.
-2. Send synthetic complaint text as state. Build a Choice question asking which one of the four labels describes the issue. Use data/labels.json for criteria. Parse the returned choice, probabilities and confidence according to the installed SDK. Reject unknown labels and malformed responses.
-3. Connect mode v3 to this classifier, then reuse the unchanged V2 evidence and drafting functions. On missing credentials, timeout or provider error, mark V3 unavailable and offer the local modes. Log only synthetic case IDs, result fields and timing.
-4. Add tests/test_jev.py with a fake provider. Check all four labels, missing key, invalid choice and timeout. With authorized credentials, perform one synthetic live call and record whether it succeeded. Clearly label mocked results and count failed live calls in any comparison.
-5. Extend evaluate.py to accept v3. Verify `python evaluate.py --split validation --modes v1 v3` with configured access. Report disagreements, latency, completed cases and failures on the same sample. Offline tests should still pass with no key.
+### Ticket 5 · Compare a local zero-shot classifier
+
+1. Create zeroshot_classifier.py with a separate optional dependency file for the tested PyTorch, Transformers and tokenizer dependencies. Load MoritzLaurer/deberta-v3-base-zeroshot-v2.0 through the zero-shot-classification pipeline on CPU. Pin the tested revision. Cache the model once and confirm the subsequent smoke test works offline.
+2. Map the three supported labels to clear hypotheses, e.g. “The ATM dispensed some but less than the requested cash.” Use a plain hypothesis template such as "{}". Set multi_label=True so multiple supported issues can score highly. Keep the raw per-issue scores.
+3. Choose a score threshold on validation. Exactly one passing issue gives its label. Zero or multiple passing issues give review. Include ambiguous debit-only cases, unrelated requests and dual issues. Record threshold and review recall. Scores require validation before any confidence claim.
+4. Add tests/test_zeroshot.py with injected scores for one, zero and two matches. Test a missing model cache. Mark the mode unavailable on load failure and let the user select V1. Smoke-test the actual checkpoint separately.
+5. Wire V3 into the shared V2 evidence and response path. Run `python evaluate.py --split validation --modes v1 v3`. Compare macro-F1, review recall, errors on partial cash and latency on identical case IDs. Freeze settings before final test. Keep V1 as the demo classifier if it performs better. Jev remains an optional external comparison outside these tickets.
 
 ### Ticket 6 · Assemble the demo and publish measured results
 
 1. Create app.py using Streamlit. Add the four mode choices, a complaint text area, issuer selector and Run button. Render the issue, action, evidence, linked source, draft and fallback status. Preserve complaint text while the user supplies an issuer.
-2. Add a separate UI dependency file and README setup commands. Verify `streamlit run app.py` from a fresh environment configured with the documented dependencies. Check V0 with the local model server stopped and the Jev key absent.
+2. Add a separate UI dependency file and README setup commands. Verify `streamlit run app.py` from a fresh environment configured with the documented dependencies. Check V0 with the local model server stopped and the V3 checkpoint unavailable.
 3. Create evaluation/results.md. Record data revision, test counts, hardware, model revisions, classification metrics, retrieval counts, human-reviewed reply support and typical latencies. Mark unrun modes explicitly. Include observed errors, who reviewed the drafts and the limits of a synthetic benchmark.
-4. Run the issuer pair, ambiguous complaint and missing-evidence scenarios end to end. Check a forced local fallback and a hosted provider failure. Mark each result as pass or fail with a short observation.
+4. Run the issuer pair, ambiguous complaint and missing-evidence scenarios end to end. Check a forced local fallback and an unavailable classifier checkpoint. Mark each result as pass or fail with a short observation.
 5. Finish with the interview walkthrough above. Update the README with working commands and a status line per mode. Publish only synthetic examples, code, dependency specs and measured summaries.
