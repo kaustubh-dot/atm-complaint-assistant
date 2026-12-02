@@ -18,26 +18,26 @@ CLASSIFICATION_FREEZE = ROOT / 'evaluation' / 'classification-freeze.json'
 CLASSIFICATION_FILES = (
     'data/examples.json', 'data/splits.json', 'data/labels.json',
     'evaluation/v1-selection.json', 'evaluation/v3-selection.json',
-    'evaluation/deberta-calibration.json', 'evaluation/v3-supplemental-cases.json',
+    'evaluation/deberta-calibration.json', 'evaluation/minilm-calibration.json', 'evaluation/v3-supplemental-cases.json',
     'evaluation/clef-manifest.json', 'evaluate.py', 'starter.py', 'classifier.py',
-    'v3_classifier.py', 'jev_classifier.py', 'clef_classifier.py',
+    'v3_classifier.py', 'clef_classifier.py',
     'choice_classifier.py', 'zeroshot_classifier.py', 'holdout.py',
     'prepare_data.py', 'train.py', 'freeze_evaluation.py',
-    'requirements-ml.txt', 'requirements-zeroshot.txt', 'requirements-jev.txt',
+    'requirements-ml.txt', 'requirements-zeroshot.txt',
     'requirements-clef.txt', 'models/v1-unigram.joblib', 'models/v1-unigram-bigram.joblib',
 )
 FILES = (
     'data/examples.json', 'data/splits.json', 'data/guidance.json',
     'evaluation/drafting_cases.json', 'evaluation/v3-supplemental-cases.json',
     'evaluation/v1-selection.json', 'evaluation/v2-selection.json', 'evaluation/v3-selection.json',
-    'evaluation/deberta-calibration.json', 'evaluation/clef-manifest.json',
+    'evaluation/deberta-calibration.json', 'evaluation/minilm-calibration.json', 'evaluation/clef-manifest.json',
     'evaluation/drafting-validation/qwen35-2b.json', 'evaluation/drafting-validation/qwen25-1.5b.json',
     'evaluation/drafting-human-review.json',
-    'local_generation.py', 'zeroshot_classifier.py', 'jev_classifier.py', 'clef_classifier.py',
+    'local_generation.py', 'zeroshot_classifier.py', 'clef_classifier.py',
     'pipeline.py', 'retrieval.py', 'starter.py', 'classifier.py', 'v3_classifier.py',
     'choice_classifier.py', 'evaluate.py', 'evaluate_drafting.py', 'calibrate_deberta.py',
     'train.py', 'prepare_data.py', 'holdout.py', 'freeze_evaluation.py', 'draft_review.py',
-    'requirements-ml.txt', 'requirements-zeroshot.txt', 'requirements-jev.txt', 'requirements-clef.txt',
+    'requirements-ml.txt', 'requirements-zeroshot.txt', 'requirements-clef.txt',
     'data/portfolio_guidance.json', 'portfolio_eval.py',
     'evaluation/portfolio/development-cases.json', 'evaluation/portfolio/reserved-cases.json',
     'evaluation/portfolio/development-results.json', 'evaluation/portfolio/human-review.json', 'portfolio_review.py',
@@ -140,7 +140,7 @@ def require_classification_frozen():
         return FREEZE
     state = json.loads(CLASSIFICATION_FREEZE.read_text(encoding='utf-8'))
     if state.get('scope') != 'classification' or set(state.get('files', {})) != set(CLASSIFICATION_FILES):
-        raise RuntimeError('Classification freeze is incomplete')
+        raise RuntimeError('The original classification split was frozen at an earlier revision. Use its saved results or prepare a fresh split.')
     for name, expected in state['files'].items():
         if digest(ROOT / name) != expected:
             raise RuntimeError(f'Frozen classification input changed: {name}')

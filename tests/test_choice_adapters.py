@@ -3,38 +3,12 @@ import tempfile
 import hashlib
 import json
 from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import patch
 
 from choice_classifier import CRITERIA
 from clef_classifier import ClefClassifier, load_model_module, verify_cache, MODEL_ID, REVISION
-from jev_classifier import JevClassifier
-
-
-class FakeClient:
-    def __init__(self, model):
-        self.model = model
-    def __enter__(self):
-        return self
-    def __exit__(self, *args):
-        pass
-    def system_one(self, state, questions):
-        return SimpleNamespace(model='jev-test', choices={'issue': SimpleNamespace(choice='review', probabilities={k: .25 for k in CRITERIA})})
 
 
 class ChoiceAdapterTests(unittest.TestCase):
-    def test_jev_valid_and_hosted_gate(self):
-        adapter = JevClassifier(FakeClient, lambda **kwargs: kwargs)
-        with self.assertRaises(ValueError):
-            adapter.predict('not marked synthetic')
-        label, score, probs = adapter.predict('synthetic', synthetic=True)
-        self.assertEqual((label, score, adapter.revision), ('review', .25, 'jev-test'))
-        self.assertEqual(set(probs), set(CRITERIA))
-
-    def test_jev_missing_key(self):
-        with patch.dict('os.environ', {}, clear=True), self.assertRaises(RuntimeError):
-            JevClassifier().predict('synthetic', synthetic=True)
-
     def test_clef_valid_and_invalid_output(self):
         good = {'answers': {'issue': {'choice': 'card_retained', 'probabilities': {k: .25 for k in CRITERIA}}}}
         label, score, _ = ClefClassifier(runner=lambda _: good).predict('synthetic')

@@ -6,7 +6,7 @@
 | 2. Prepare data | Expand the seed with independent wording, indirect descriptions, amounts, typos and ambiguous cases. Group paraphrases by scenario family. Store split assignments in data/splits.json. Use SQLite to inspect counts and duplicate text. | Every class appears in every split. Family IDs never cross split boundaries. |
 | 3. Train V1 | Use a scikit-learn Pipeline with TfidfVectorizer and LogisticRegression. Compare unigram and bigram features on validation. Keep the test set untouched until configuration is fixed. | Run V0 and V1 on identical held-out inputs. Explain one confusion using the input and the most influential terms. |
 | 4. Build local RAG | Load the selected Q4_K_M GGUF with a local GGUF runtime such as llama.cpp. Feed the complaint, confirmed issuer and retrieved passage to Qwen. Keep the context short. | Display the reviewed source for every draft. Compare with the curated response using the same passage. Record latency and unsupported claims. |
-| 5. Compare zero-shot classifiers | Run Jev, DeBERTa and Clef-Flash on the same four-way task. Keep V2 retrieval and drafting fixed. | Compare V1 and V3 on identical cases, including unclear and multi-issue complaints. |
+| 5. Compare zero-shot classifiers | Run MiniLM, DeBERTa and Clef-Flash on the same four-way task. Keep V2 retrieval and drafting fixed. | Compare V1 and V3 on identical cases, including unclear and multi-issue complaints. |
 | 6. Present | Add a Streamlit screen around the shared pipeline. Build a small results table using the PRD metrics. | Demonstrate all implemented modes, including review and a missing issuer. Document which version you would choose and why. |
 
 ## Drafting prompt for V2 and V3
@@ -15,24 +15,24 @@
 
 Pass the complaint, confirmed issuer and passage in separate named fields. Add the citation from the stored passage metadata after generation. Ask a reviewer to highlight the exact words supporting each action in the draft.
 
-## Interview walkthrough
+## Demo walkthrough
 
 Use “I requested ₹5,000 and the machine gave me ₹3,000.” Explain the gold label and what a bag-of-words model can miss about amounts. Show the result from the implemented models, including any error. Change the issuer from unknown to other and point to the source of the handoff. End with one held-out error and a change you would test next. Use actual evaluation counts.
 
 ## Candidate and scoring contract
 
-Use these identifiers in CLI arguments, saved results and the UI. V0 has keyword. V1 has unigram and unigram-bigram. V2 has qwen25-1.5b and qwen35-2b. V3 has jev, deberta and clef-flash. Make the candidate an explicit pipeline argument alongside mode. An omitted candidate may use a recorded default once selection is complete. Reject an identifier from a different version.
+Use these identifiers in CLI arguments, saved results and the UI. V0 has keyword. V1 has unigram and unigram-bigram. V2 has qwen25-1.5b and qwen35-2b. V3 has minilm, deberta and clef-flash. Make the candidate an explicit pipeline argument alongside mode. An omitted candidate may use a recorded default once selection is complete. Reject an identifier from a different version.
 
 Save one row per requested case and candidate with split, case ID, mode, candidate, revision, status, prediction or draft, passage ID and elapsed milliseconds. In a failed classification call, record an unavailable prediction distinct from review. Compute macro-F1 over the four gold labels, preserving that case as a miss. In a failed drafting call, the UI may show curated guidance. Score the attempted generation as a failure. A review counts as a successful drafting outcome only when the case specifies review. Record cold-start and warm timings separately. Apply the selection order in the PRD and persist the chosen candidate IDs with the validation results.
 
-For Ticket 6, test the offline starter in a clean environment first. Install only the extras for the selected modes. A missing hosted key or incompatible local runtime disables that adapter. Keep classical ML training and the other candidate evaluations runnable independently.
+For Ticket 6, test the offline starter in a clean environment first. Install only the extras for the selected modes. A missing checkpoint or incompatible local runtime disables that adapter. Keep classical ML training and the other candidate evaluations runnable independently.
 
 ## Implementation references
 
 - [Local zero-shot DeBERTa and usage](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0)
 - [Qwen3.5-2B model card](https://huggingface.co/Qwen/Qwen3.5-2B) and [Unsloth GGUF files](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/main)
 - [Qwen2.5 comparison weights](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
-- [Kotak ATM grievance source](https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html)
+- [ATM grievance guidance](https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html)
 
 ## Implementation tickets for coding assistants
 
@@ -94,10 +94,10 @@ Before loading weights, create evaluation/drafting_cases.json. Use synthetic sce
 2. Map the three supported labels to clear hypotheses, e.g. “The ATM dispensed some but less than the requested cash.” Use a plain hypothesis template such as "{}". Set multi_label=True so multiple supported issues can score highly. Keep the raw per-issue scores.
 3. Choose a score threshold on validation. Exactly one passing issue gives its label. Zero or multiple passing issues give review. Include ambiguous debit-only cases, unrelated requests and dual issues. Record threshold and review recall. Scores require validation before any confidence claim.
 4. Add tests/test_zeroshot.py with injected scores for one, zero and two matches. Test a missing model cache. Mark the mode unavailable on load failure and let the user select V1. Smoke-test the actual checkpoint separately.
-5. Add jev_classifier.py. Use the TypeSafe SDK Choice question with the four canonical labels and shared issue definitions. Read TYPESAFE_API_KEY from the environment and send only synthetic complaints. Validate the choice, save the model identifier and probabilities, and expose credential or service failures as unavailable. [TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart)
-6. Add clef_classifier.py. Follow the pinned Clef-Flash model card’s local inference example for a text-only choice. Use the same four options and definitions as Jev. Map its choice to the shared prediction record. Log revision, runtime, latency and returned scores. [Clef-Flash model card](https://huggingface.co/Cloudflare/clef-flash)
-7. Implement a candidate selector with identifiers jev, deberta and clef-flash. Reuse V2 retrieval and its frozen generator. Add adapter tests for valid choices, invalid or missing outputs and unavailable backends. Run one real smoke case per available adapter before benchmarking. An unavailable adapter keeps its result row and status. Continue with the remaining adapters. Keep mocked outcomes out of the score table.
-8. Extend evaluate.py with a candidates option. Run `python evaluate.py --split validation --modes v3 --candidates jev deberta clef-flash`. Verify each candidate has a result or an explicit failure per case. Rank candidates within V3 using the PRD rules. Include V1 as a reference row. Store the default and keep the other options runnable for later comparisons.
+5. Add the pinned `cross-encoder/nli-MiniLM2-L6-H768` checkpoint to the local NLI loader. Share the issue hypotheses and calibrate its threshold on the same development examples as DeBERTa. Record the tested revision, file fingerprints and CPU latency. [MiniLM model card](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768)
+6. Add clef_classifier.py. Follow the pinned Clef-Flash model card’s local text choice example. Map its four canonical choices to the shared prediction record. Log revision, runtime, latency and returned scores. [Clef-Flash model card](https://huggingface.co/Cloudflare/clef-flash)
+7. Implement a candidate selector with identifiers minilm, deberta and clef-flash. Reuse V2 retrieval and its frozen generator. Add adapter tests for valid choices, invalid or missing outputs and unavailable backends. Run one real smoke case per available adapter before benchmarking. An unavailable adapter keeps its result row and status. Continue with the remaining adapters. Keep mocked outcomes out of the score table.
+8. Extend evaluate.py with a candidates option. Run `python evaluate.py --split validation --modes v3 --candidates minilm deberta clef-flash`. Verify each candidate has a result or an explicit failure per case. Rank candidates within V3 using the PRD rules. Include V1 as a reference row. Store the default and keep the other options runnable for later comparisons.
 
 ### Ticket 6 · Assemble the demo and publish measured results
 
@@ -105,11 +105,11 @@ Before loading weights, create evaluation/drafting_cases.json. Use synthetic sce
 2. Add a separate UI dependency file and README setup commands. Verify `streamlit run app.py` from a fresh environment configured with the documented dependencies. Check V0 with the local model server stopped and the V3 checkpoint unavailable.
 3. Freeze candidate revisions, defaults, thresholds, prompt and dataset revision. Run evaluate.py on the test split once per frozen candidate. Run the held-out drafting cases through both writers and record the reviewer’s decisions. Preserve the validation-selected defaults when reporting test results. Create evaluation/results.md. Record data revision, test counts, hardware, model revisions, classification metrics, retrieval counts, human-reviewed reply support and typical latencies. Include one row per version and candidate. Record validation selection and held-out results in separate columns. Mark unrun candidates explicitly. Include observed errors, who reviewed the drafts and the limits of a synthetic benchmark.
 4. Run the issuer pair, ambiguous complaint and missing-evidence scenarios end to end. Check a forced local fallback and an unavailable classifier checkpoint. Mark each result as pass or fail with a short observation.
-5. Finish with the interview walkthrough above. Update the README with working commands and a status line per mode. Publish only synthetic examples, code, dependency specs and measured summaries.
+5. Finish with the demo walkthrough above. Update the README with working commands and a status line per mode. Publish only synthetic examples, code, dependency specs and measured summaries.
 
-## Résumé-ready release
+## End-to-end evaluation
 
-**Release question.** Given an unseen synthetic ATM complaint, can a support intern identify the issue, find the applicable instruction and produce a supported next step? Measure the share of answerable cases that complete that entire workflow and the share of ambiguous cases correctly sent to review. Run Tickets 7–9 as the portfolio phase. Keep V0–V3 and their candidate selectors for comparison.
+**Release question.** Given an unseen synthetic ATM complaint, can a reviewer identify the issue, find the applicable instruction and produce a supported next step? Measure the share of answerable cases that complete that entire workflow and the share of ambiguous cases correctly sent to review. Run Tickets 7–9 as the portfolio phase. Keep V0–V3 and their candidate selectors for comparison.
 
 ### Ticket 7 · Diagnose routing and build an independent check
 
@@ -124,10 +124,10 @@ Before loading weights, create evaluation/drafting_cases.json. Use synthetic sce
 1. Extend the two issuer passages with distinct, relevant instructions from dated public bank materials. Include different questions for the same issuer, such as where to register a complaint and which ATM identifier to provide. Verify each instruction against its source, and record the URL, heading and access date. Add an unanswered question such as an individual customer's exact refund date.
 2. Keep issuer filtering. Within eligible passages compare the existing first-match lookup with a simple TF-IDF ranker. For each evaluation question, record acceptable passage IDs or that no passage answers it. Report correct first passage as a count over answerable cases, and appropriate review on unanswered cases.
 3. Have a human review both writers’ saved development drafts against their evidence. Record unsupported claims, unnecessary deferrals and wrong-issuer instructions. Select defaults per version under the PRD rules. Report unavailable candidates explicitly and retain their adapters.
-4. Freeze the selected configuration and revised corpus before the portfolio test. Follow the project's held-out procedure for that revision. If a previous release has used its test cases, use a fresh untouched set to assess any subsequent changes. Run the full path from raw complaint to displayed action. Keep isolated writer scores beside the end-to-end results.
+4. Freeze the selected configuration and revised corpus before the portfolio test. Follow the held-out procedure for that revision. If a previous release has used its test cases, use a fresh untouched set to assess any subsequent changes. Run the full path from raw complaint to displayed action. Keep isolated writer scores beside the end-to-end results.
 5. Exit with a results table giving baseline and selected configurations, issue macro-F1, retrieval hits, correct cited replies per answerable case, appropriate review per ambiguous case, and median response time on named hardware. Count a failed call or unnecessary deferral as a missed answer. Show numerator and denominator beside each rate.
 
-### Ticket 9 · Package the evidence for an interview
+### Ticket 9 · Package the reproducible evidence
 
 1. Give the README a short problem statement, a screenshot of an actual run, a diagram of the decision flow and a link to the measured results at the same revision. Verify the documented baseline and selected available workflow from a clean checkout.
 2. Prepare a two-minute walkthrough around a partial withdrawal. Show the input, predicted issue, issuer question, selected passage, and editable reply. Follow with a case requiring review and a real observed error. A short recording can let a reviewer inspect the result without downloading weights.

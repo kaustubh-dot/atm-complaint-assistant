@@ -3,7 +3,7 @@
 import streamlit as st
 
 from portfolio_review import review_rows, save
-from ui import evidence, footer, page
+from ui import ISSUER_LABELS, evidence, footer, page
 
 st.set_page_config(page_title='Portfolio claim review · ATM Desk', layout='wide')
 page('Review the portfolio replies', 'Read each generated reply or deferral alongside the passage the writer received.')
@@ -30,6 +30,7 @@ with st.form('review_form'):
             result = row['result']
             with st.expander(row['id'] + ' · ' + result['generation_status']):
                 st.write(row['complaint'])
+                st.caption('Card issuer · ' + ISSUER_LABELS[row['issuer']])
                 st.caption('Expected workflow action ' + row['expected_action'])
                 evidence(result['evidence'])
                 if result.get('source_url'):

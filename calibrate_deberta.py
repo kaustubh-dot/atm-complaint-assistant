@@ -1,4 +1,5 @@
-"""Tune DeBERTa's multi-issue threshold using validation families only."""
+"""Tune a local NLI model’s multi-issue threshold on validation families only."""
+import argparse
 import hashlib
 import json
 import math
@@ -8,15 +9,18 @@ import time
 from sklearn.metrics import f1_score, recall_score
 from prepare_data import LABELS, load
 from train import dataset_revision
-from zeroshot_classifier import DebertaClassifier, HYPOTHESES, MODEL_DIR, MODEL_ID, REVISION, route_scores
+from zeroshot_classifier import CHECKPOINTS, HYPOTHESES, NLIClassifier, ROOT, route_scores
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--candidate', choices=CHECKPOINTS, default='deberta')
+    checkpoint = CHECKPOINTS[parser.parse_args().candidate]
     splits = load('data/splits.json')
     cases = [r for r in load('data/examples.json') if splits[r['id']] == 'validation']
     cases += [r for r in load('evaluation/v3-supplemental-cases.json') if r['split'] == 'validation']
     start = time.perf_counter()
-    classifier = DebertaClassifier()
+    classifier = NLIClassifier(checkpoint.directory)
     load_ms = (time.perf_counter() - start) * 1000
     rows = []
     for case in cases:
@@ -28,7 +32,7 @@ def main():
         rows.append({'case_id': case['id'], 'gold': case['label'], 'scores': scores, 'status': status,
                      'error': error, 'elapsed_ms': (time.perf_counter() - start) * 1000})
     if not any(r['scores'] for r in rows):
-        raise SystemExit('DeBERTa failed on every validation case; no threshold selected')
+        raise SystemExit(f'{checkpoint.model_id} failed on every validation case; no threshold selected')
     gold = [r['gold'] for r in rows]
     candidates = []
     boundaries = {0.0, 1.0}
@@ -57,25 +61,24 @@ def main():
     if predictions_at(midpoint) == selected_predictions:
         chosen = dict(chosen, threshold=midpoint)
     files = {}
-    for name in ('config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'added_tokens.json', 'spm.model'):
-        p = MODEL_DIR / name
+    for name in checkpoint.files:
+        p = checkpoint.directory / name
         h = hashlib.sha256()
         with p.open('rb') as f:
             for block in iter(lambda: f.read(1024 * 1024), b''):
                 h.update(block)
         files[name] = h.hexdigest()
-    supplemental_path = MODEL_DIR.parent.parent / 'evaluation' / 'v3-supplemental-cases.json'
+    supplemental_path = ROOT / 'evaluation' / 'v3-supplemental-cases.json'
     supplemental_sha256 = hashlib.sha256(supplemental_path.read_bytes()).hexdigest()
     warm_times = [r['elapsed_ms'] for r in rows[1:] if r['status'] == 'ok']
-    result = {'dataset_sha256': dataset_revision(), 'supplemental_sha256': supplemental_sha256, 'split': 'validation', 'model_id': MODEL_ID,
-              'model_revision': REVISION, 'file_sha256': files, 'hypotheses': HYPOTHESES,
+    result = {'dataset_sha256': dataset_revision(), 'supplemental_sha256': supplemental_sha256, 'split': 'validation', 'model_id': checkpoint.model_id,
+              'model_revision': checkpoint.revision, 'file_sha256': files, 'hypotheses': HYPOTHESES,
               'threshold': chosen['threshold'], 'selection_rule': 'macro-F1, review recall; tied boundaries nearest 0.5, then midpoint of equivalent predictions',
               'tied_thresholds': [c['threshold'] for c in tied], 'threshold_results': candidates,
               'load_ms': load_ms, 'first_case_ms': rows[0]['elapsed_ms'] if rows[0]['status'] == 'ok' else None,
               'median_warm_ms': statistics.median(warm_times) if warm_times else None,
               'cases': rows}
-    from pathlib import Path
-    path = Path(__file__).resolve().parent / 'evaluation' / 'deberta-calibration.json'
+    path = ROOT / checkpoint.calibration_path
     path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'threshold': chosen, 'tied_thresholds': result['tied_thresholds'], 'file': str(path)}, indent=2))
 

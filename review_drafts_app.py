@@ -1,6 +1,6 @@
 """Review saved synthetic validation drafts; no model calls are made."""
 import streamlit as st
-from ui import evidence as source_passage, footer, page
+from ui import ISSUER_LABELS, evidence as source_passage, footer, page
 from draft_review import CANDIDATES, FREEZE_FILE, REVIEW_FILE, ROOT, load_validation, save_review
 
 st.set_page_config(page_title='Draft review · ATM Desk', layout='wide')
@@ -32,7 +32,8 @@ with st.form('human_review'):
     judgments = {candidate: {} for candidate in CANDIDATES}
     for case in cases:
         case_id = case['id']
-        with st.expander(f"{case_id} · {case['issuer']} card · expected {case['expected_outcome']}"):
+        issuer_label = ISSUER_LABELS[case['issuer']]
+        with st.expander(f"{case_id} · {issuer_label} · expected {case['expected_outcome']}"):
             first = rows[CANDIDATES[0]][case_id]
             st.write('**Complaint:**', first['complaint'])
             source_passage(first['evidence'])

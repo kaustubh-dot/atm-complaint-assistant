@@ -66,13 +66,13 @@ def report(records):
 
 
 def evaluate_v3(rows, candidate):
-    from zeroshot_classifier import REVISION as DEBERTA_REVISION
+    from zeroshot_classifier import CHECKPOINTS
     from clef_classifier import REVISION as CLEF_REVISION
-    from jev_classifier import MODEL as JEV_MODEL
-    predictor, revision, error = None, {'deberta': DEBERTA_REVISION, 'jev': JEV_MODEL, 'clef-flash': CLEF_REVISION}.get(candidate), None
+    revision = CHECKPOINTS[candidate].revision if candidate in CHECKPOINTS else CLEF_REVISION
+    predictor, error = None, None
     started = time.perf_counter()
     try:
-        predictor, revision = load_candidate(candidate, synthetic=True)
+        predictor, revision = load_candidate(candidate)
     except Exception as exc:
         error = f'{type(exc).__name__}: {exc}'
     cold_load_ms = (time.perf_counter() - started) * 1000
@@ -146,21 +146,21 @@ def main():
         parser.error('V3 has no selected default; specify candidates explicitly')
     outputs, summaries = [], {}
     from choice_classifier import CRITERIA, INSTRUCTIONS
-    from zeroshot_classifier import HYPOTHESES, MODEL_ID as DEBERTA_MODEL, REVISION as DEBERTA_REVISION
+    from zeroshot_classifier import CHECKPOINTS, HYPOTHESES
     from clef_classifier import MODEL_ID as CLEF_MODEL, REVISION as CLEF_REVISION
-    from jev_classifier import MODEL as JEV_MODEL
-    threshold = load('evaluation/deberta-calibration.json')['threshold'] if (ROOT / 'evaluation/deberta-calibration.json').exists() else None
-    settings = {
-        'deberta': {'model': DEBERTA_MODEL, 'revision': DEBERTA_REVISION, 'threshold': threshold,
-                    'hypotheses': HYPOTHESES, 'hypothesis_template': '{}', 'multi_label': True,
-                    'device': 'cpu', 'threads': 4, 'local_files_only': True,
-                    'torch': package_version('torch'), 'transformers': package_version('transformers')},
-        'jev': {'model': JEV_MODEL, 'instructions': INSTRUCTIONS, 'criteria': CRITERIA,
-                'sdk_version': package_version('typesafe-sdk'), 'synthetic_only': True},
-        'clef-flash': {'model': CLEF_MODEL, 'revision': CLEF_REVISION, 'instructions': INSTRUCTIONS,
-                       'criteria': CRITERIA, 'device': 'cuda', 'torch': package_version('torch'),
-                       'transformers': package_version('transformers')},
-    }
+    settings = {}
+    for candidate, checkpoint in CHECKPOINTS.items():
+        calibration_path = ROOT / checkpoint.calibration_path
+        settings[candidate] = {
+            'model': checkpoint.model_id, 'revision': checkpoint.revision,
+            'threshold': load(checkpoint.calibration_path)['threshold'] if calibration_path.exists() else None,
+            'hypotheses': HYPOTHESES, 'hypothesis_template': '{}', 'multi_label': True,
+            'device': 'cpu', 'threads': 4, 'local_files_only': True,
+            'torch': package_version('torch'), 'transformers': package_version('transformers'),
+        }
+    settings['clef-flash'] = {'model': CLEF_MODEL, 'revision': CLEF_REVISION, 'instructions': INSTRUCTIONS,
+                             'criteria': CRITERIA, 'device': 'cuda', 'torch': package_version('torch'),
+                             'transformers': package_version('transformers')}
     modes = list(args.modes)
     if args.split == 'validation' and 'v3' in modes and 'v1' not in modes and selection and selection.get('default'):
         modes.append('v1')  # V1 reference on the same case IDs.

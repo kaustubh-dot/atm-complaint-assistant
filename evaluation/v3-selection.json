@@ -7,71 +7,6 @@
   "selection_status": "provisional",
   "selection_rule": "macro F1, review recall, median warm latency",
   "candidates": {
-    "jev": {
-      "macro_f1": 0.0,
-      "support": {
-        "no_cash": 3,
-        "partial_cash": 3,
-        "card_retained": 2,
-        "review": 7
-      },
-      "recall": {
-        "no_cash": 0.0,
-        "partial_cash": 0.0,
-        "card_retained": 0.0,
-        "review": 0.0
-      },
-      "confusion_labels": [
-        "no_cash",
-        "partial_cash",
-        "card_retained",
-        "review",
-        "__unavailable__"
-      ],
-      "confusion_matrix": [
-        [
-          0,
-          0,
-          0,
-          0,
-          3
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          3
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          7
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ]
-      ],
-      "review_frequency": 0.0,
-      "failures": 15,
-      "status": "untested",
-      "cold_load_ms": 0.005574023816734552,
-      "first_case_ms": null,
-      "median_warm_ms": null
-    },
     "deberta": {
       "macro_f1": 0.945054945054945,
       "support": {
@@ -133,9 +68,74 @@
       "review_frequency": 0.4,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 1646.1097440042067,
-      "first_case_ms": 168.17747702589259,
-      "median_warm_ms": 150.38029149582144
+      "cold_load_ms": 2399.8934240080416,
+      "first_case_ms": 296.91920801997185,
+      "median_warm_ms": 154.32429999054875
+    },
+    "minilm": {
+      "macro_f1": 0.6514705882352941,
+      "support": {
+        "no_cash": 3,
+        "partial_cash": 3,
+        "card_retained": 2,
+        "review": 7
+      },
+      "recall": {
+        "no_cash": 0.3333333333333333,
+        "partial_cash": 0.3333333333333333,
+        "card_retained": 1.0,
+        "review": 0.8571428571428571
+      },
+      "confusion_labels": [
+        "no_cash",
+        "partial_cash",
+        "card_retained",
+        "review",
+        "__unavailable__"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "review_frequency": 0.6666666666666666,
+      "failures": 0,
+      "status": "ok",
+      "cold_load_ms": 161.98260599048808,
+      "first_case_ms": 28.532054973766208,
+      "median_warm_ms": 27.87495800293982
     },
     "clef-flash": {
       "macro_f1": 0.0,
@@ -198,7 +198,7 @@
       "review_frequency": 0.0,
       "failures": 15,
       "status": "untested",
-      "cold_load_ms": 0.04122601239942014,
+      "cold_load_ms": 0.044859014451503754,
       "first_case_ms": null,
       "median_warm_ms": null
     }

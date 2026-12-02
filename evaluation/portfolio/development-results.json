@@ -7,9 +7,9 @@
   "inputs_sha256": {
     "evaluation/portfolio/development-cases.json": "6d79ed246666560ccee50ab9d1189134d3a387d8c813d1190a369444740bd6bb",
     "data/guidance.json": "30d353821bf822d85106656588834e3ac97c8a22159f62da35cd391e86183a9c",
-    "data/portfolio_guidance.json": "c680602af479293cfb6180d731de7bf75563e17dd39f35a259bcf39b9bf65f46",
+    "data/portfolio_guidance.json": "207c0880d67fe610e7bcde4abe0f02130b496f020147a7d528753d87df247170",
     "retrieval.py": "a313acc0e7f516aa4f0012bd32269e8d72930c319590dde1050cef605fe6f2bb",
-    "pipeline.py": "ef825ee40dbc2e83ddcdaa75272062624fb781fcc5f16319eb0c34ed3568940a",
+    "pipeline.py": "bfd22dc32eab7bd387384a0267af7fe673b8ac0d765d8ce5cae91291dc0115cc",
     "portfolio_eval.py": "9e3434e5acc196a224792761bd2b1739f1a4432606fc9ae08755cc27767aa34a",
     "evaluation/v1-selection.json": "e479cb5cc2dfdb76b675b60520bff16419b27e8e244b0b48bbb09a81e1131bed",
     "evaluation/deberta-calibration.json": "ce01327693e47b204a29270cad76ca6789beed9dc4ebddffb88138112a029370",
@@ -20,8 +20,8 @@
     "deberta": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8"
   },
   "classifier_load_ms": {
-    "v1": 16.004864999558777,
-    "deberta": 2107.487047993345
+    "v1": 17.59272097842768,
+    "deberta": 1654.0305049857125
   },
   "threshold": 0.014348838245496154,
   "freeze_sha256": null,
@@ -37,7 +37,7 @@
         ],
         "first": "atm-kotak",
         "ranked_top": "atm-kotak",
-        "similarity": 0.22618164838394225
+        "similarity": 0.2238611501605171
       },
       {
         "id": "pd02",
@@ -77,7 +77,7 @@
         ],
         "first": "atm-kotak",
         "ranked_top": "atm-kotak-form",
-        "similarity": 0.5705316695198888
+        "similarity": 0.5726616733351872
       },
       {
         "id": "pd06",
@@ -131,7 +131,7 @@
         ],
         "first": "atm-kotak",
         "ranked_top": "atm-kotak",
-        "similarity": 0.22618164838394225
+        "similarity": 0.2238611501605171
       },
       {
         "id": "pd16",
@@ -141,7 +141,7 @@
         ],
         "first": "atm-kotak",
         "ranked_top": "atm-kotak",
-        "similarity": 0.4241153423743128
+        "similarity": 0.41976415426714897
       }
     ],
     "first_hits": 5,
@@ -198,8 +198,8 @@
         "generated": 0,
         "writer_fallbacks": 0,
         "unavailable": 0,
-        "first_case_ms": 2.2538640187121928,
-        "median_warm_ms": 0.48879400128498673
+        "first_case_ms": 1.1790549906436354,
+        "median_warm_ms": 0.4596450016833842
       },
       "cases": [
         {
@@ -214,7 +214,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 2.2538640187121928,
+          "elapsed_ms": 1.1790549906436354,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -226,7 +226,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -241,7 +241,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.5264669889584184,
+          "elapsed_ms": 0.5239879828877747,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -253,7 +253,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -268,7 +268,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.5039199895691127,
+          "elapsed_ms": 0.5095670057926327,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -280,7 +280,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -295,7 +295,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.49515400314703584,
+          "elapsed_ms": 0.47855000593699515,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -307,7 +307,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -322,7 +322,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.514671002747491,
+          "elapsed_ms": 0.47171200276352465,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -334,7 +334,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -349,7 +349,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.5109619814902544,
+          "elapsed_ms": 0.48378200153820217,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -361,7 +361,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -376,7 +376,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.5112910002935678,
+          "elapsed_ms": 0.47867101966403425,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -388,7 +388,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -401,7 +401,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.4961219965480268,
+          "elapsed_ms": 0.46416197437793016,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -413,7 +413,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -426,7 +426,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.4859440086875111,
+          "elapsed_ms": 0.4596450016833842,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -438,7 +438,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -451,7 +451,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.45616901479661465,
+          "elapsed_ms": 0.4513320163823664,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -463,7 +463,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -476,7 +476,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.45714800944551826,
+          "elapsed_ms": 0.4446880193427205,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -488,7 +488,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -501,7 +501,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.48879400128498673,
+          "elapsed_ms": 0.4494099994190037,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -513,7 +513,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -526,7 +526,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.4853690043091774,
+          "elapsed_ms": 0.44552498729899526,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -538,7 +538,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -551,7 +551,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.48080997657962143,
+          "elapsed_ms": 0.45664800563827157,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -563,7 +563,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -578,7 +578,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.4558489890769124,
+          "elapsed_ms": 0.4496040055528283,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -590,7 +590,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         },
         {
@@ -605,7 +605,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 0.4489799903240055,
+          "elapsed_ms": 0.44147600419819355,
           "result": {
             "mode": "v1",
             "candidate": null,
@@ -617,7 +617,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case."
+            "message": "Send this case for manual review."
           }
         }
       ]
@@ -638,8 +638,8 @@
         "generated": 0,
         "writer_fallbacks": 0,
         "unavailable": 0,
-        "first_case_ms": 333.9389589964412,
-        "median_warm_ms": 200.06480198935606
+        "first_case_ms": 173.59298799419776,
+        "median_warm_ms": 151.32298099342734
       },
       "cases": [
         {
@@ -654,7 +654,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 333.9389589964412,
+          "elapsed_ms": 173.59298799419776,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -666,7 +666,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.025735562667250633,
               "partial_cash": 0.0011446494609117508,
@@ -686,7 +686,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 297.6089770090766,
+          "elapsed_ms": 143.33143600379117,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -698,7 +698,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.03328295797109604,
               "partial_cash": 0.0009752956684678793,
@@ -718,7 +718,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 286.9186379830353,
+          "elapsed_ms": 157.29159300099127,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -750,7 +750,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 281.66823598439805,
+          "elapsed_ms": 156.26078698551282,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -782,7 +782,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 278.93631599727087,
+          "elapsed_ms": 150.68652600166388,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -790,11 +790,11 @@
             "score": 0.9799132347106934,
             "action": "show_guidance",
             "passage_id": "atm-kotak-form",
-            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "evidence": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
-            "draft": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "draft": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "generation_status": "curated",
-            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "message": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "scores": {
               "no_cash": 0.9799132347106934,
               "partial_cash": 0.0005765058449469507,
@@ -814,7 +814,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 272.13058999041095,
+          "elapsed_ms": 150.34351401845925,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -846,7 +846,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 248.70967099559493,
+          "elapsed_ms": 159.47005298221484,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -858,7 +858,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.1458187997341156,
               "partial_cash": 0.0007263939478434622,
@@ -876,7 +876,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 208.1191030156333,
+          "elapsed_ms": 155.27804000885226,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -906,7 +906,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 196.4180080103688,
+          "elapsed_ms": 148.2151740055997,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -936,7 +936,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 182.9762610141188,
+          "elapsed_ms": 151.09026100253686,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -966,7 +966,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 176.83888899045996,
+          "elapsed_ms": 151.32298099342734,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -978,7 +978,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.4719104468822479,
               "partial_cash": 0.004342151340097189,
@@ -996,7 +996,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 200.06480198935606,
+          "elapsed_ms": 158.46395201515406,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1004,11 +1004,11 @@
             "score": 0.03483125939965248,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "draft": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "generation_status": "curated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.03483125939965248,
               "partial_cash": 0.0034097027964890003,
@@ -1026,7 +1026,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 186.3802939769812,
+          "elapsed_ms": 148.69221599656157,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1038,7 +1038,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.9869107007980347,
               "partial_cash": 0.002065545879304409,
@@ -1056,7 +1056,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 177.12663198472,
+          "elapsed_ms": 156.1153709772043,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1068,7 +1068,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.0011956500820815563,
               "partial_cash": 0.0007961606024764478,
@@ -1088,7 +1088,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 186.80388998473063,
+          "elapsed_ms": 159.90397398127243,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1096,11 +1096,11 @@
             "score": 0.9862787127494812,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "draft": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "generation_status": "curated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.00012297078501433134,
               "partial_cash": 0.9862787127494812,
@@ -1120,7 +1120,7 @@
           "acceptable_source": true,
           "correct_cited_reply": true,
           "wrong_issuer": false,
-          "elapsed_ms": 187.11435500881635,
+          "elapsed_ms": 149.31526497821324,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1128,11 +1128,11 @@
             "score": 0.9887930154800415,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "draft": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "generation_status": "curated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.9887930154800415,
               "partial_cash": 0.0007277236436493695,
@@ -1158,8 +1158,8 @@
         "generated": 6,
         "writer_fallbacks": 0,
         "unavailable": 0,
-        "first_case_ms": 227.9951499949675,
-        "median_warm_ms": 349.3548409896903
+        "first_case_ms": 146.8132029986009,
+        "median_warm_ms": 158.13699099817313
       },
       "cases": [
         {
@@ -1174,7 +1174,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 227.9951499949675,
+          "elapsed_ms": 146.8132029986009,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1186,7 +1186,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.025735562667250633,
               "partial_cash": 0.0011446494609117508,
@@ -1206,7 +1206,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 170.18012300832197,
+          "elapsed_ms": 147.58660300867632,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1218,7 +1218,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.03328295797109604,
               "partial_cash": 0.0009752956684678793,
@@ -1238,7 +1238,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 2340.6576800043695,
+          "elapsed_ms": 2396.028891002061,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1272,7 +1272,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 1581.102769006975,
+          "elapsed_ms": 1856.5315500018187,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1306,7 +1306,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 2218.568153999513,
+          "elapsed_ms": 2731.9755460193846,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1314,18 +1314,18 @@
             "score": 0.9799132347106934,
             "action": "show_guidance",
             "passage_id": "atm-kotak-form",
-            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "evidence": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
-            "draft": "The passage states that the Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form.",
+            "draft": "The passage states that the linked ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form.",
             "generation_status": "generated",
-            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "message": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "scores": {
               "no_cash": 0.9799132347106934,
               "partial_cash": 0.0005765058449469507,
               "card_retained": 0.00010852305422304198
             },
             "generator_candidate": "qwen35-2b",
-            "raw_generation": "The passage states that the Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form."
+            "raw_generation": "The passage states that the linked ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form."
           }
         },
         {
@@ -1340,7 +1340,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 2937.4611389939673,
+          "elapsed_ms": 1696.2919879879337,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1352,7 +1352,7 @@
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
             "draft": null,
             "generation_status": "needs_review",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 8.224306657211855e-05,
               "partial_cash": 0.9790562391281128,
@@ -1374,7 +1374,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 349.3548409896903,
+          "elapsed_ms": 158.13699099817313,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1386,7 +1386,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.1458187997341156,
               "partial_cash": 0.0007263939478434622,
@@ -1404,7 +1404,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 257.89136200910434,
+          "elapsed_ms": 148.2112070079893,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1434,7 +1434,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 247.2955810080748,
+          "elapsed_ms": 153.05209197686054,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1464,7 +1464,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 256.4165090152528,
+          "elapsed_ms": 153.67590801906772,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1494,7 +1494,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 170.64811501768418,
+          "elapsed_ms": 143.8500960066449,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1506,7 +1506,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.4719104468822479,
               "partial_cash": 0.004342151340097189,
@@ -1524,7 +1524,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 1225.7506220194045,
+          "elapsed_ms": 2001.961311994819,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1532,18 +1532,18 @@
             "score": 0.03483125939965248,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "The complaint requires review because the passage does not confirm whether the ATM paid out or not.",
+            "draft": "The complaint requires review because the passage does not specify the steps for reporting a debit alert or confirming whether the ATM paid out.",
             "generation_status": "generated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.03483125939965248,
               "partial_cash": 0.0034097027964890003,
               "card_retained": 0.00016978141502477229
             },
             "generator_candidate": "qwen35-2b",
-            "raw_generation": "The complaint requires review because the passage does not confirm whether the ATM paid out or not."
+            "raw_generation": "The complaint requires review because the passage does not specify the steps for reporting a debit alert or confirming whether the ATM paid out."
           }
         },
         {
@@ -1556,7 +1556,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 150.52495399140753,
+          "elapsed_ms": 149.43587098969147,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1568,7 +1568,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.9869107007980347,
               "partial_cash": 0.002065545879304409,
@@ -1586,7 +1586,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 148.4202949795872,
+          "elapsed_ms": 151.595635979902,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1598,7 +1598,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.0011956500820815563,
               "partial_cash": 0.0007961606024764478,
@@ -1618,7 +1618,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 1520.1461839897092,
+          "elapsed_ms": 1896.5687960153446,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1626,18 +1626,18 @@
             "score": 0.9862787127494812,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "The customer should register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "draft": "The customer should register their complaint through the card issuer's customer contact centre, online complaint channel, or a branch.",
             "generation_status": "generated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.00012297078501433134,
               "partial_cash": 0.9862787127494812,
               "card_retained": 0.0005352397565729916
             },
             "generator_candidate": "qwen35-2b",
-            "raw_generation": "The customer should register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch."
+            "raw_generation": "The customer should register their complaint through the card issuer's customer contact centre, online complaint channel, or a branch."
           }
         },
         {
@@ -1652,7 +1652,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 1786.4550699887332,
+          "elapsed_ms": 2117.8390519926324,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1660,18 +1660,18 @@
             "score": 0.9887930154800415,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "The complaint is valid. The customer should register their issue with Kotak through the customer contact centre, online complaint channel, or a branch.",
+            "draft": "The complaint is valid. The customer should register their issue with the card issuer's customer contact centre, online complaint channel, or a branch.",
             "generation_status": "generated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.9887930154800415,
               "partial_cash": 0.0007277236436493695,
               "card_retained": 8.49124335218221e-05
             },
             "generator_candidate": "qwen35-2b",
-            "raw_generation": "The complaint is valid. The customer should register their issue with Kotak through the customer contact centre, online complaint channel, or a branch."
+            "raw_generation": "The complaint is valid. The customer should register their issue with the card issuer's customer contact centre, online complaint channel, or a branch."
           }
         }
       ],
@@ -1691,11 +1691,11 @@
         "issuer_asked": 0,
         "issuer_missing": 1,
         "wrong_issuer": 0,
-        "generated": 3,
+        "generated": 2,
         "writer_fallbacks": 0,
         "unavailable": 0,
-        "first_case_ms": 161.3971769984346,
-        "median_warm_ms": 171.35531999520026
+        "first_case_ms": 152.4200790154282,
+        "median_warm_ms": 155.81225999630988
       },
       "cases": [
         {
@@ -1710,7 +1710,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 161.3971769984346,
+          "elapsed_ms": 152.4200790154282,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1722,7 +1722,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.025735562667250633,
               "partial_cash": 0.0011446494609117508,
@@ -1742,7 +1742,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 157.00800600461662,
+          "elapsed_ms": 143.66873502149247,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1754,7 +1754,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.03328295797109604,
               "partial_cash": 0.0009752956684678793,
@@ -1774,7 +1774,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 928.5341319919098,
+          "elapsed_ms": 1248.3095939969644,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1808,7 +1808,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 443.0060100276023,
+          "elapsed_ms": 787.4305570148863,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1820,7 +1820,7 @@
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
             "draft": null,
             "generation_status": "needs_review",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.9819217324256897,
               "partial_cash": 0.0012880237773060799,
@@ -1842,26 +1842,26 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 756.0313289868645,
+          "elapsed_ms": 796.1728240188677,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
             "label": "no_cash",
             "score": 0.9799132347106934,
-            "action": "show_guidance",
+            "action": "review",
             "passage_id": "atm-kotak-form",
-            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "evidence": "The linked ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
             "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
-            "draft": "The transaction date information is on the grievance form.",
-            "generation_status": "generated",
-            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.9799132347106934,
               "partial_cash": 0.0005765058449469507,
               "card_retained": 0.00010852305422304198
             },
             "generator_candidate": "qwen25-1.5b",
-            "raw_generation": "The transaction date information is on the grievance form."
+            "raw_generation": "NEEDS_REVIEW"
           }
         },
         {
@@ -1876,7 +1876,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 413.80471500451677,
+          "elapsed_ms": 705.5115860130172,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1888,7 +1888,7 @@
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
             "draft": null,
             "generation_status": "needs_review",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 8.224306657211855e-05,
               "partial_cash": 0.9790562391281128,
@@ -1910,7 +1910,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 163.22699398733675,
+          "elapsed_ms": 155.81225999630988,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1922,7 +1922,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.1458187997341156,
               "partial_cash": 0.0007263939478434622,
@@ -1940,7 +1940,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 153.85785399121232,
+          "elapsed_ms": 150.7392420026008,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -1970,7 +1970,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 146.49220800492913,
+          "elapsed_ms": 150.318486004835,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2000,7 +2000,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 159.56653698231094,
+          "elapsed_ms": 152.94420698774047,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2030,7 +2030,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 153.53590401355177,
+          "elapsed_ms": 144.84519400866702,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2042,7 +2042,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.4719104468822479,
               "partial_cash": 0.004342151340097189,
@@ -2060,7 +2060,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 422.9465489916038,
+          "elapsed_ms": 781.7529869789723,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2068,11 +2068,11 @@
             "score": 0.03483125939965248,
             "action": "review",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
             "draft": null,
             "generation_status": "needs_review",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.03483125939965248,
               "partial_cash": 0.0034097027964890003,
@@ -2092,7 +2092,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 171.35531999520026,
+          "elapsed_ms": 154.6207989740651,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2104,7 +2104,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.9869107007980347,
               "partial_cash": 0.002065545879304409,
@@ -2122,7 +2122,7 @@
           "acceptable_source": false,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 148.85430000140332,
+          "elapsed_ms": 147.1708919852972,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2134,7 +2134,7 @@
             "source_url": null,
             "draft": null,
             "generation_status": "not_requested",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.0011956500820815563,
               "partial_cash": 0.0007961606024764478,
@@ -2154,7 +2154,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 431.07813599635847,
+          "elapsed_ms": 843.7642589851748,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2162,11 +2162,11 @@
             "score": 0.9862787127494812,
             "action": "review",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
             "draft": null,
             "generation_status": "needs_review",
-            "message": "A support intern should review this case.",
+            "message": "Send this case for manual review.",
             "scores": {
               "no_cash": 0.00012297078501433134,
               "partial_cash": 0.9862787127494812,
@@ -2188,7 +2188,7 @@
           "acceptable_source": true,
           "correct_cited_reply": false,
           "wrong_issuer": false,
-          "elapsed_ms": 550.9323390142526,
+          "elapsed_ms": 1417.1564200078137,
           "result": {
             "mode": "v3",
             "candidate": "deberta",
@@ -2196,18 +2196,18 @@
             "score": 0.9887930154800415,
             "action": "show_guidance",
             "passage_id": "atm-kotak",
-            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "evidence": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
-            "draft": "Branch",
+            "draft": "Register a complaint through the card issuer's customer contact centre, online complaint channel, or a branch.",
             "generation_status": "generated",
-            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "message": "Register an ATM complaint through the card issuer’s customer contact centre, online complaint channel, or a branch.",
             "scores": {
               "no_cash": 0.9887930154800415,
               "partial_cash": 0.0007277236436493695,
               "card_retained": 8.49124335218221e-05
             },
             "generator_candidate": "qwen25-1.5b",
-            "raw_generation": "Branch"
+            "raw_generation": "Register a complaint through the card issuer's customer contact centre, online complaint channel, or a branch."
           }
         }
       ],

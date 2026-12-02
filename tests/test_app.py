@@ -24,7 +24,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(app.text_area[0].value, 'The ATM kept my card')
         app.button[0].click().run()
         self.assertIn('Passage: atm-other', [x.value for x in app.caption])
-        app.selectbox[2].select('Kotak').run()
+        app.selectbox[2].select('Card issuer at kotak.com').run()
         app.button[0].click().run()
         self.assertIn('Passage: atm-kotak', [x.value for x in app.caption])
         self.assertFalse(app.exception)
@@ -33,7 +33,7 @@ class AppTests(unittest.TestCase):
         app = self.app
         app.text_area[0].set_value('My account was debited').run()
         app.button[0].click().run()
-        self.assertIn('A support intern should review this case.', [x.value for x in app.warning])
+        self.assertIn('Send this case for manual review.', [x.value for x in app.warning])
 
     def test_unavailable_classifier_exposes_fallback_choice(self):
         app = self.app
@@ -49,7 +49,7 @@ class AppTests(unittest.TestCase):
     def test_missing_evidence_goes_to_review(self):
         app = self.app
         app.text_area[0].set_value('The ATM kept my card').run()
-        app.selectbox[2].select('Kotak').run()
+        app.selectbox[2].select('Card issuer at kotak.com').run()
         with patch('pipeline.read_records', return_value=[]):
             app.button[0].click().run()
         self.assertIn('Applicable guidance is missing. Request review.', [x.value for x in app.warning])
@@ -68,23 +68,22 @@ class AppTests(unittest.TestCase):
     def test_edit_survives_hiding_and_restoring_result(self):
         app = self.app
         app.text_area[0].set_value('The ATM kept my card').run()
-        app.selectbox[2].select('Kotak').run()
+        app.selectbox[2].select('Card issuer at kotak.com').run()
         app.button[0].click().run()
         app.text_area[1].set_value('My edited synthetic reply').run()
         app.selectbox[2].select('Another bank').run()
-        app.selectbox[2].select('Kotak').run()
+        app.selectbox[2].select('Card issuer at kotak.com').run()
         self.assertEqual(app.text_area[1].value, 'My edited synthetic reply')
 
-    def test_jev_confirmation_resets_for_changed_complaint(self):
+    def test_minilm_runs_without_a_credential_prompt(self):
         app = self.app
         app.selectbox[0].select('V3 · Zero-shot classifier').run()
-        app.selectbox[1].select('jev').run()
-        app.text_area[0].set_value('Synthetic example one').run()
-        app.checkbox[0].check().run()
-        self.assertTrue(app.checkbox[0].value)
-        app.text_area[0].set_value('Synthetic example two').run()
-        self.assertFalse(app.checkbox[0].value)
-        self.assertTrue(app.button[0].disabled)
+        app.selectbox[1].select('minilm').run()
+        app.text_area[0].set_value('The ATM kept my card').run()
+        with patch('v3_classifier.load_candidate', return_value=(lambda _: ('card_retained', .9), 'mini-rev')) as load:
+            app.button[0].click().run()
+        load.assert_called_once_with('minilm')
+        self.assertIn('Which bank issued your card?', [x.value for x in app.info])
 
     def test_no_manifest_default_requires_explicit_candidate(self):
         import starter

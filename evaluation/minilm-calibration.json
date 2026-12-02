@@ -1,0 +1,766 @@
+{
+  "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+  "supplemental_sha256": "6c2238a52cc1a3344704a898d7d9155377d6164d1ae0d60de5644ae3d7dde6e5",
+  "split": "validation",
+  "model_id": "cross-encoder/nli-MiniLM2-L6-H768",
+  "model_revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
+  "file_sha256": {
+    "config.json": "8e5e5a78c49ae3de93ba511c07fe76b895e148b486829429b2027d11e97be1f1",
+    "model.safetensors": "ec9c5b6a08b60d7a01b465c7ed44b496244dfd1bed3274c95875a74cea89ab35",
+    "tokenizer.json": "ff6f6cebf55bcccc4a80b52e956f16ae9d11b0bad02c7db4e7b36975488bf840",
+    "tokenizer_config.json": "4a12c6f429c27b63f45d4df052c9fd5a0cae0a7ddb42879f3f97bd2137bb9da9",
+    "special_tokens_map.json": "66715ae6a0dd4aff4fe228bcaaccac6e52c83fd0ba80992c2be7d0e43b362307",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "vocab.json": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+  },
+  "hypotheses": {
+    "no_cash": "The ATM dispensed no cash for the withdrawal.",
+    "partial_cash": "The ATM dispensed some but less than the requested cash.",
+    "card_retained": "The ATM kept the customer\u2019s card."
+  },
+  "threshold": 0.5976023375988007,
+  "selection_rule": "macro-F1, review recall; tied boundaries nearest 0.5, then midpoint of equivalent predictions",
+  "tied_thresholds": [
+    0.5389119982719422,
+    0.6562926769256592
+  ],
+  "threshold_results": [
+    {
+      "threshold": 0.0,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.0012758288066834211,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.0012758288066834214,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.0030532260425388813,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.0030532260425388817,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.003168921684846282,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.0031689216848462824,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.004492888692766428,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.004492888692766429,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.005756525322794914,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.005756525322794915,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.0074317543767392635,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.007431754376739264,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.016804419457912445,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.01680441945791245,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.017339741811156273,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.017339741811156276,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.027159608900547028,
+      "macro_f1": 0.14285714285714285,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.02715960890054703,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.029625073075294495,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.029625073075294498,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.04062095656991005,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 0.040620956569910056,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.044134851545095444,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.04413485154509545,
+      "macro_f1": 0.375,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.0515548437833786,
+      "macro_f1": 0.375,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.05155484378337861,
+      "macro_f1": 0.375,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.055329956114292145,
+      "macro_f1": 0.375,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.05532995611429215,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.06922449171543121,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.06922449171543123,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.07308124005794525,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.07308124005794527,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.08135630190372467,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.08135630190372468,
+      "macro_f1": 0.275,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.10437183827161789,
+      "macro_f1": 0.275,
+      "review_recall": 1.0,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.1043718382716179,
+      "macro_f1": 0.24122807017543857,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.15166474878787994,
+      "macro_f1": 0.24122807017543857,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.15166474878787997,
+      "macro_f1": 0.24122807017543857,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.15952913463115692,
+      "macro_f1": 0.24122807017543857,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.15952913463115695,
+      "macro_f1": 0.30952380952380953,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.18589265644550323,
+      "macro_f1": 0.30952380952380953,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.18589265644550326,
+      "macro_f1": 0.30952380952380953,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.1884581446647644,
+      "macro_f1": 0.30952380952380953,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.18845814466476443,
+      "macro_f1": 0.2720588235294118,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.19401918351650238,
+      "macro_f1": 0.2720588235294118,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.1940191835165024,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.28413504362106323,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.2841350436210633,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.29758593440055847,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.2975859344005585,
+      "macro_f1": 0.4859943977591037,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.2987559735774994,
+      "macro_f1": 0.4859943977591037,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.29875597357749945,
+      "macro_f1": 0.4859943977591037,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.39945104718208313,
+      "macro_f1": 0.4859943977591037,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.3994510471820832,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.41252461075782776,
+      "macro_f1": 0.44791666666666663,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.4125246107578278,
+      "macro_f1": 0.45658263305322133,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.45618936419487,
+      "macro_f1": 0.45658263305322133,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.45618936419487005,
+      "macro_f1": 0.41666666666666663,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.48543256521224976,
+      "macro_f1": 0.41666666666666663,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.4854325652122498,
+      "macro_f1": 0.5499999999999999,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.5333333333333333
+    },
+    {
+      "threshold": 0.49125322699546814,
+      "macro_f1": 0.5499999999999999,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.5333333333333333
+    },
+    {
+      "threshold": 0.4912532269954682,
+      "macro_f1": 0.6428571428571428,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.4666666666666667
+    },
+    {
+      "threshold": 0.4992723762989044,
+      "macro_f1": 0.6428571428571428,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.4666666666666667
+    },
+    {
+      "threshold": 0.4992723762989045,
+      "macro_f1": 0.5797619047619047,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.5333333333333333
+    },
+    {
+      "threshold": 0.500110924243927,
+      "macro_f1": 0.5797619047619047,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.5333333333333333
+    },
+    {
+      "threshold": 0.5001109242439271,
+      "macro_f1": 0.6145833333333333,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.5389119982719421,
+      "macro_f1": 0.6145833333333333,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.5389119982719422,
+      "macro_f1": 0.6514705882352941,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.6562926769256592,
+      "macro_f1": 0.6514705882352941,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.6562926769256593,
+      "macro_f1": 0.5583333333333333,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.6639379858970642,
+      "macro_f1": 0.5583333333333333,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.6639379858970643,
+      "macro_f1": 0.5137254901960785,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.6807115077972412,
+      "macro_f1": 0.5137254901960785,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.6807115077972413,
+      "macro_f1": 0.3388888888888889,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.7328553199768066,
+      "macro_f1": 0.3388888888888889,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.7328553199768068,
+      "macro_f1": 0.3009803921568628,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.7626180052757263,
+      "macro_f1": 0.3009803921568628,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.7626180052757264,
+      "macro_f1": 0.3678571428571429,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.7990617752075195,
+      "macro_f1": 0.3678571428571429,
+      "review_recall": 0.5714285714285714,
+      "review_frequency": 0.6
+    },
+    {
+      "threshold": 0.7990617752075196,
+      "macro_f1": 0.4149159663865546,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.8422871828079224,
+      "macro_f1": 0.4149159663865546,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.6666666666666666
+    },
+    {
+      "threshold": 0.8422871828079225,
+      "macro_f1": 0.3472222222222222,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.8656948804855347,
+      "macro_f1": 0.3472222222222222,
+      "review_recall": 0.7142857142857143,
+      "review_frequency": 0.7333333333333333
+    },
+    {
+      "threshold": 0.8656948804855348,
+      "macro_f1": 0.3828947368421053,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.9139271974563599,
+      "macro_f1": 0.3828947368421053,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8
+    },
+    {
+      "threshold": 0.91392719745636,
+      "macro_f1": 0.25,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.9654760360717773,
+      "macro_f1": 0.25,
+      "review_recall": 0.8571428571428571,
+      "review_frequency": 0.8666666666666667
+    },
+    {
+      "threshold": 0.9654760360717775,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.9670587182044983,
+      "macro_f1": 0.29166666666666663,
+      "review_recall": 1.0,
+      "review_frequency": 0.9333333333333333
+    },
+    {
+      "threshold": 0.9670587182044984,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    },
+    {
+      "threshold": 1.0,
+      "macro_f1": 0.1590909090909091,
+      "review_recall": 1.0,
+      "review_frequency": 1.0
+    }
+  ],
+  "load_ms": 1393.1573680019937,
+  "first_case_ms": 34.47206600685604,
+  "median_warm_ms": 27.9826089827111,
+  "cases": [
+    {
+      "case_id": "S10",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.029625073075294495,
+        "partial_cash": 0.29758593440055847,
+        "card_retained": 0.1884581446647644
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 34.47206600685604
+    },
+    {
+      "case_id": "PARTIAL_CASH-02",
+      "gold": "partial_cash",
+      "scores": {
+        "no_cash": 0.0012758288066834211,
+        "partial_cash": 0.9139271974563599,
+        "card_retained": 0.15952913463115692
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 29.524979006964713
+    },
+    {
+      "case_id": "PARTIAL_CASH-21",
+      "gold": "partial_cash",
+      "scores": {
+        "no_cash": 0.0074317543767392635,
+        "partial_cash": 0.4992723762989044,
+        "card_retained": 0.04062095656991005
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 26.21024099062197
+    },
+    {
+      "case_id": "PARTIAL_CASH-23",
+      "gold": "partial_cash",
+      "scores": {
+        "no_cash": 0.003168921684846282,
+        "partial_cash": 0.055329956114292145,
+        "card_retained": 0.044134851545095444
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 25.780083989957348
+    },
+    {
+      "case_id": "CARD_RETAINED-09",
+      "gold": "card_retained",
+      "scores": {
+        "no_cash": 0.49125322699546814,
+        "partial_cash": 0.28413504362106323,
+        "card_retained": 0.6807115077972412
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 26.58959900145419
+    },
+    {
+      "case_id": "CARD_RETAINED-23",
+      "gold": "card_retained",
+      "scores": {
+        "no_cash": 0.004492888692766428,
+        "partial_cash": 0.19401918351650238,
+        "card_retained": 0.6562926769256592
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 26.58781100763008
+    },
+    {
+      "case_id": "REVIEW-06",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.45618936419487,
+        "partial_cash": 0.5389119982719421,
+        "card_retained": 0.07308124005794525
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 24.95746500790119
+    },
+    {
+      "case_id": "REVIEW-09",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.10437183827161789,
+        "partial_cash": 0.500110924243927,
+        "card_retained": 0.017339741811156273
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 27.732602989999577
+    },
+    {
+      "case_id": "REVIEW-18",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.005756525322794914,
+        "partial_cash": 0.027159608900547028,
+        "card_retained": 0.0030532260425388813
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 24.553452007239684
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-02",
+      "gold": "no_cash",
+      "scores": {
+        "no_cash": 0.8422871828079224,
+        "partial_cash": 0.48543256521224976,
+        "card_retained": 0.016804419457912445
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 28.23261497542262
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-07",
+      "gold": "no_cash",
+      "scores": {
+        "no_cash": 0.9670587182044983,
+        "partial_cash": 0.7626180052757263,
+        "card_retained": 0.0515548437833786
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 29.54023701022379
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-11",
+      "gold": "no_cash",
+      "scores": {
+        "no_cash": 0.06922449171543121,
+        "partial_cash": 0.41252461075782776,
+        "card_retained": 0.08135630190372467
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 32.11011798703112
+    },
+    {
+      "case_id": "REVIEW-DUAL-01",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.9654760360717773,
+        "partial_cash": 0.18589265644550323,
+        "card_retained": 0.7328553199768066
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 28.919056989252567
+    },
+    {
+      "case_id": "REVIEW-DUAL-05",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.8656948804855347,
+        "partial_cash": 0.2987559735774994,
+        "card_retained": 0.6639379858970642
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 30.032648995984346
+    },
+    {
+      "case_id": "V3-SUPP-01",
+      "gold": "review",
+      "scores": {
+        "no_cash": 0.15166474878787994,
+        "partial_cash": 0.7990617752075195,
+        "card_retained": 0.39945104718208313
+      },
+      "status": "ok",
+      "error": null,
+      "elapsed_ms": 32.35050098737702
+    }
+  ]
+}

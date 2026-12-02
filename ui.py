@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
+ISSUER_LABELS = {'unknown': 'Not sure', 'kotak': 'Card issuer at kotak.com', 'other': 'Another bank'}
 
 
 def page(title, description):

@@ -25,7 +25,7 @@ def _v1_classifier(candidate, selection=None):
     return candidate, lambda text: predict(model, text)
 
 
-def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, classifier=None, generator=None, generator_candidate=None, synthetic=False, retrieval='first', curated=False, capture_generation=False):
+def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, classifier=None, generator=None, generator_candidate=None, retrieval='first', curated=False, capture_generation=False):
     """Return a workflow result; injectable classifier returns (label, score)."""
     if retrieval not in ('first', 'ranked'):
         raise ValueError(f'Unknown retrieval mode: {retrieval}')
@@ -42,8 +42,10 @@ def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, class
             candidate = read_records('evaluation/v3-selection.json').get('default')
         except FileNotFoundError:
             pass
-    if mode == 'v3' and candidate not in (None, 'jev', 'deberta', 'clef-flash'):
-        raise ValueError('Candidate does not belong to V3')
+    if mode == 'v3' and candidate is not None:
+        from v3_classifier import CANDIDATES
+        if candidate not in CANDIDATES:
+            raise ValueError('Candidate does not belong to V3')
     if mode in ('v2', 'v3') and (candidate is None if mode == 'v2' else generator_candidate is None):
         try:
             selected_generator = read_records('evaluation/v2-selection.json').get('default')
@@ -73,7 +75,7 @@ def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, class
                 from v3_classifier import load_candidate
                 if candidate is None:
                     raise RuntimeError('No V3 default is selected')
-                classifier, revision = load_candidate(candidate, synthetic=synthetic)
+                classifier, revision = load_candidate(candidate)
                 result['classifier_revision'] = revision
             else:
                 selection = None
@@ -101,7 +103,7 @@ def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, class
         return result
     result.update(label=label, score=score)
     if label == 'review':
-        result['message'] = 'A support intern should review this case.'
+        result['message'] = 'Send this case for manual review.'
     elif issuer == 'unknown':
         result.update(action='ask_issuer', message='Which bank issued your card?')
     else:
@@ -137,7 +139,7 @@ def triage(complaint, issuer, mode='v0', candidate=None, *, guidance=None, class
                 raise ValueError('Empty or invalid generation')
             if 'NEEDS_REVIEW' in draft.upper():
                 result.update(action='review', draft=None, generation_status='needs_review',
-                              message='A support intern should review this case.')
+                              message='Send this case for manual review.')
             else:
                 result.update(draft=draft.strip(), generation_status='generated')
         except Exception as exc:

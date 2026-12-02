@@ -1,6 +1,6 @@
 # Results and demo status
 
-This is a synthetic portfolio exercise, not a production evaluation. The original 12 examples and 129 additional examples were labelled by an AI coding assistant; a separate AI reviewer checked the family assignments, but no independent human has labelled the dataset. There are 63 demo-only examples and 44/14/20 train/validation/test examples. The dataset and split SHA-256 is `4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b`. A separate ambiguous-debit development example is used in the V3 comparison. The 20-case issue-classification test split has been evaluated once under the [classification freeze](classification-freeze.json). Held-out drafting and the eight-case portfolio comparison are pending human draft review. The V2 and V3 defaults remain provisional.
+These measurements use an AI-authored synthetic dataset. The original 12 examples and 129 additional examples were labelled by an AI coding assistant; a separate AI reviewer checked the family assignments, but no independent human has labelled the dataset. There are 63 demo-only examples and 44/14/20 train/validation/test examples. The dataset and split SHA-256 is `4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b`. A separate ambiguous-debit development example is used in the V3 comparison. The 20-case issue-classification test split has been evaluated once under the [classification freeze](classification-freeze.json). Held-out drafting and the eight-case portfolio comparison are pending human draft review. The V2 and V3 defaults remain provisional. The original test predates MiniLM and is preserved at its original revision.
 
 | Version / candidate | Validation result | Held-out result | Status |
 |---|---|---|---|
@@ -9,7 +9,7 @@ This is a synthetic portfolio exercise, not a production evaluation. The origina
 | V1 unigram-bigram | macro-F1 0.283 on 14 | 0.204 on 20 | Validation default |
 | V2 Qwen 3.5 | 4/4 emitted drafts supported; 5–6/6 outcomes after AI review | Not run | Provisional default; human review pending |
 | V2 Qwen 2.5 | 1/1 emitted draft supported; 3/6 outcomes after AI review | Not run | Available; human review pending |
-| V3 Jev 1.14.0 | Untested; 15/15 unavailable | Untested, 20/20 unavailable | API key not configured |
+| V3 MiniLM | macro-F1 0.651 on 15; review recall 0.857 | Outside the original frozen comparison | Local CPU candidate |
 | V3 DeBERTa | macro-F1 0.945 on 15; review recall 0.857 | 0.799 on 20 | Provisional default; threshold tuned on these cases |
 | V3 Clef-Flash | Untested; 15/15 unavailable | Untested, 20/20 unavailable | Checkpoint and compatible CUDA environment unavailable |
 

@@ -2,13 +2,13 @@
 
 ## Objective and audience
 
-A support intern reading “I asked for ₹5,000 and got ₹3,000” needs to recognize a partial dispense and identify where the customer should register the complaint. The product turns a short English description into an issue label, a clarification when needed, and a draft the intern can verify against published guidance. An internship interviewer should be able to follow one case from input to evidence and inspect how often each step succeeds.
+A reviewer reading “I asked for ₹5,000 and got ₹3,000” needs to recognize a partial dispense and identify where the customer should register the complaint. The product turns a short English description into an issue label, a clarification when needed, and a draft the reviewer can verify against published guidance. The case record should trace each decision from the complaint to the displayed evidence.
 
 ## Scope and decisions
 
-Use synthetic English complaints concerning withdrawals at a Kotak ATM. Cover no cash dispensed, partial cash dispensed and card retained. A fourth label sends vague, unrelated or multi-issue complaints to review. Card issuer is a separate user-confirmed field with values kotak, other and unknown. An ATM’s branding alone cannot establish who issued the card.
+Use synthetic English complaints concerning withdrawals at an ATM covered by the guidance. Cover no cash dispensed, partial cash dispensed and card retained. A fourth label sends vague, unrelated or multi-issue complaints to review. Card issuer is a separate user-confirmed field with values kotak, other and unknown. An ATM’s branding alone cannot establish who issued the card.
 
-Deliver a local, single-user demo. The intern owns the final reply. Filing complaints, accessing accounts, determining compensation, handling live customer data and estimating refund dates fall outside the portfolio scope. Use dated, attributed public guidance. Synthetic test performance describes this exercise only. [Kotak ATM guidance](https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html)
+Deliver a local, single-user demo. The reviewer owns the final reply. Filing complaints, accessing accounts, determining compensation, handling live customer data and estimating refund dates fall outside the portfolio scope. Use dated, attributed public guidance. Synthetic test performance describes this exercise only. [ATM service guidance](https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html)
 
 ## Versions and experiment design
 
@@ -17,9 +17,9 @@ Deliver a local, single-user demo. The intern owns the final reply. Filing compl
 | V0 · runnable baseline | Literal phrase matching | Look up the issuer-specific passage and display its curated wording | How far can simple rules take us? |
 | V1 · classical ML | TF-IDF plus logistic regression, unigrams or unigrams + bigrams | Same lookup and wording as V0 | Does training improve recognition of unseen phrasing? |
 | V2 · local RAG, portfolio MVP | Freeze the V1 classifier | Retrieve a passage from the dated corpus and give it to either local Qwen candidate to draft a reply | Can a small model turn the appropriate evidence into an accurate, readable reply? |
-| V3 · Zero-shot classification | TypeSafe Jev, DeBERTa-v3-base-zeroshot-v2.0, or Cloudflare Clef-Flash | Use the same retrieval and local generator as V2 | Does zero-shot classification improve routing on unfamiliar wording at acceptable latency? |
+| V3 · Zero-shot classification | DeBERTa-v3-base-zeroshot-v2.0, MiniLM2-L6-H768, or Clef-Flash | Use the same retrieval and local generator as V2 | Does zero-shot classification improve routing on unfamiliar wording at acceptable latency? |
 
-Build the versions as selectable modes of one application. V1 and V2 share predictions. V2 and V3 share the corpus, generator settings and test cases. For a comparison of drafting alone, supply identical gold passages to the curated response and Qwen. Use pretrained weights for V2 and V3. V1 provides the supervised training exercise. Compare the Qwen3.5-2B candidate with the previously proposed Qwen2.5-1.5B-Instruct on the same development passages before selecting the demo generator. Record memory and latency on the target machine. V3 includes one hosted classifier (Jev) and two local classifiers (DeBERTa and Clef-Flash). Keep their model revisions, adapters and per-case results identifiable. [DeBERTa model](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0) · [Clef-Flash model](https://huggingface.co/Cloudflare/clef-flash) · [Jev quickstart](https://docs.typesafe.ai/introduction/quickstart)
+Build the versions as selectable modes of one application. V1 and V2 share predictions. V2 and V3 share the corpus, generator settings and test cases. For a comparison of drafting alone, supply identical gold passages to the curated response and Qwen. Use pretrained weights for V2 and V3. V1 provides the supervised training exercise. Compare the Qwen3.5-2B candidate with the previously proposed Qwen2.5-1.5B-Instruct on the same development passages before selecting the demo generator. Record memory and latency on the target machine. All V3 classifiers run locally. Keep their model revisions, adapters and per-case results identifiable. [DeBERTa model](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0) · [Clef-Flash model](https://huggingface.co/Cloudflare/clef-flash) · [MiniLM model](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768)
 
 ### Choosing a default within each version
 
@@ -38,7 +38,7 @@ Use identical case IDs within each comparison. Log the dataset, split, prompt, m
 | Select applicable evidence | First filter passages by confirmed issuer. With one applicable passage, select it directly. When more passages are added, rank eligible sections by TF-IDF cosine similarity and evaluate the ranking. |
 | Draft a reply | Supply the selected passage and issue to the generator. Attach the URL from the retrieved record in application code. Display the supporting text beside the editable draft. |
 | Handle missing evidence and dependencies | Missing applicable evidence sends the case to review. If local generation fails, display the curated passage and identify the fallback. If the classifier fails, show the mode as unavailable and allow explicit baseline selection. |
-| Compare outcomes | Record mode, case ID, predicted label, passage ID, action, elapsed time and generation status. Keep API secrets outside the repo. Use synthetic examples for hosted calls. |
+| Compare outcomes | Record mode, case ID, predicted label, passage ID, action, elapsed time and generation status. Keep API secrets outside the repo. Use fictional complaints throughout. |
 
 ## Data specification
 

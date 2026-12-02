@@ -3,7 +3,8 @@ import streamlit as st
 
 from pipeline import triage
 from starter import read_records
-from ui import decision, evidence, footer, page, section
+from ui import ISSUER_LABELS, decision, evidence, footer, page, section
+from v3_classifier import CANDIDATES as V3_CANDIDATES
 
 st.set_page_config(page_title='ATM Desk', layout='wide')
 page('ATM complaint triage', 'Identify the issue, confirm the card issuer, and prepare a reply you can check against its source.')
@@ -18,11 +19,11 @@ CHOICES = {
     'v0': ['keyword'],
     'v1': ['unigram', 'unigram-bigram'],
     'v2': ['qwen35-2b', 'qwen25-1.5b'],
-    'v3': ['deberta', 'jev', 'clef-flash'],
+    'v3': list(V3_CANDIDATES),
 }
 LABELS = {'no_cash': 'No cash dispensed', 'partial_cash': 'Partial cash dispensed',
           'card_retained': 'Card retained', 'review': 'Needs review'}
-ISSUERS = {'Not sure': 'unknown', 'Kotak': 'kotak', 'Another bank': 'other'}
+ISSUERS = {label: issuer for issuer, label in ISSUER_LABELS.items()}
 
 
 def selected_default(version, options):
@@ -48,14 +49,9 @@ with intake, st.container(key='intake'):
                              format_func=lambda value: 'Choose a candidate' if value is None else value)
     generator_candidate = None
     complaint = st.text_area('Complaint', placeholder='I requested ₹5,000, but the ATM gave me ₹3,000. Where should I report it?', key='complaint', height=124)
-    issuer_label = st.selectbox('Who issued the card?', list(ISSUERS))
+    issuer_label = st.selectbox('Who issued the card?', list(ISSUERS),
+                                help='Use the bank that issued the card, even if a different bank operates the ATM.')
     issuer = ISSUERS[issuer_label]
-    synthetic = False
-    if mode == 'v3' and candidate == 'jev':
-        if st.session_state.get('jev_consent_text') != complaint:
-            st.session_state['jev_consent_text'] = complaint
-            st.session_state['jev_confirm'] = False
-        synthetic = st.checkbox('I confirm this complaint is synthetic and may be sent to TypeSafe Jev.', key='jev_confirm')
 
     run_control = st.container()
     with st.expander('Evidence settings'):
@@ -70,15 +66,15 @@ with intake, st.container(key='intake'):
                                                format_func=lambda value: 'Use saved default or curated fallback' if value is None else value)
 
 
-    context = (complaint, issuer, mode, candidate, generator_candidate, synthetic, retrieval_mode, curated)
+    context = (complaint, issuer, mode, candidate, generator_candidate, retrieval_mode, curated)
     no_candidate = mode != 'v0' and candidate is None
     if no_candidate:
         st.info('Choose a candidate to run this mode.')
-    if run_control.button('Run triage', type='primary', disabled=(no_candidate or (mode == 'v3' and candidate == 'jev' and not synthetic))):
+    if run_control.button('Run triage', type='primary', disabled=no_candidate):
         try:
             with st.spinner('Analyzing complaint…'):
                 outcome = triage(complaint, issuer, mode, candidate,
-                                 generator_candidate=generator_candidate, synthetic=synthetic,
+                                 generator_candidate=generator_candidate,
                                  retrieval=retrieval_mode, curated=curated)
         except ValueError as exc:
             outcome = {'action': 'unavailable', 'label': None, 'message': str(exc)}
@@ -105,7 +101,7 @@ with response, st.container(key='response'):
             'show_guidance': 'Guidance found for the confirmed issuer.',
             'ask_issuer': 'Confirm who issued the card to find the applicable guidance.',
             'ask_description': 'Enter a synthetic complaint to begin.',
-            'review': 'Send this case to an intern for review.',
+            'review': 'Check the complaint before preparing a reply.',
             'unavailable': 'The selected model could not run.',
         }[action], meta)
         if action == 'unavailable':

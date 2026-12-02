@@ -1,50 +1,36 @@
-"""Lazy V3 candidate loading, with unavailable backends surfaced to callers."""
-import hashlib
-from pathlib import Path
+"""Load the offline V3 candidates and verify their saved calibration."""
 
+from holdout import ROOT, digest
 from starter import read_records
+from zeroshot_classifier import CHECKPOINTS, HYPOTHESES, NLIClassifier
 
-CANDIDATES = ('jev', 'deberta', 'clef-flash')
+CANDIDATES = ('deberta', 'minilm', 'clef-flash')
 
 
-def verify_deberta(calibration):
+def verify_calibration(checkpoint, calibration):
     from train import dataset_revision
-    from zeroshot_classifier import MODEL_DIR, REVISION
-    supplemental_path = MODEL_DIR.parent.parent / 'evaluation' / 'v3-supplemental-cases.json'
-    supplemental_hash = hashlib.sha256(supplemental_path.read_bytes()).hexdigest()
-    if (calibration['dataset_sha256'] != dataset_revision() or calibration['model_revision'] != REVISION
-            or calibration.get('supplemental_sha256') != supplemental_hash):
-        raise RuntimeError('DeBERTa calibration does not match the dataset or model revision')
-    for name, expected in calibration['file_sha256'].items():
-        h = hashlib.sha256()
-        with (MODEL_DIR / name).open('rb') as f:
-            for block in iter(lambda: f.read(1024 * 1024), b''):
-                h.update(block)
-        if h.hexdigest() != expected:
-            raise RuntimeError(f'DeBERTa cache file does not match calibration: {name}')
+
+    if (calibration.get('dataset_sha256') != dataset_revision()
+            or calibration.get('model_id') != checkpoint.model_id
+            or calibration.get('model_revision') != checkpoint.revision
+            or calibration.get('hypotheses') != HYPOTHESES
+            or calibration.get('supplemental_sha256') != digest(ROOT / 'evaluation/v3-supplemental-cases.json')):
+        raise RuntimeError('Classification calibration does not match the dataset or model')
+    expected_files = calibration.get('file_sha256', {})
+    if set(expected_files) != set(checkpoint.files):
+        raise RuntimeError('Classification calibration does not identify every required model file')
+    for name in checkpoint.files:
+        if digest(checkpoint.directory / name) != expected_files[name]:
+            raise RuntimeError(f'Local model file does not match calibration: {name}')
 
 
-def load_candidate(candidate, *, synthetic=False):
-    if candidate == 'deberta':
-        from zeroshot_classifier import DebertaClassifier, REVISION
-        calibration = read_records('evaluation/deberta-calibration.json')
-        verify_deberta(calibration)
-        adapter = DebertaClassifier()
-        return lambda text: adapter.predict(text, calibration['threshold']), REVISION
-    if candidate == 'jev':
-        import os
-        if not synthetic:
-            raise RuntimeError('Jev requires explicit synthetic-input confirmation')
-        if not os.environ.get('TYPESAFE_API_KEY'):
-            raise RuntimeError('TYPESAFE_API_KEY is not configured')
-        from jev_classifier import JevClassifier, MODEL
-        adapter = JevClassifier()
-        def call(text):
-            result = adapter.predict(text, synthetic=True)
-            call.revision = adapter.revision
-            return result
-        call.revision = MODEL
-        return call, MODEL
+def load_candidate(candidate):
+    if candidate in CHECKPOINTS:
+        checkpoint = CHECKPOINTS[candidate]
+        calibration = read_records(checkpoint.calibration_path)
+        verify_calibration(checkpoint, calibration)
+        adapter = NLIClassifier(checkpoint.directory)
+        return lambda text: adapter.predict(text, calibration['threshold']), checkpoint.revision
     if candidate == 'clef-flash':
         from clef_classifier import ClefClassifier, REVISION
         adapter = ClefClassifier()

@@ -31,8 +31,11 @@ def main():
                 for candidate in ('unigram', 'unigram-bigram'):
                     if files[f'models/v1-{candidate}.joblib'] != selection['candidates'][candidate]['revision']:
                         raise ValueError(f'{candidate} artifact differs from its validation selection')
-                from v3_classifier import verify_deberta
-                verify_deberta(json.loads((ROOT / 'evaluation/deberta-calibration.json').read_text(encoding='utf-8')))
+                from v3_classifier import verify_calibration
+                from zeroshot_classifier import CHECKPOINTS
+                for checkpoint in CHECKPOINTS.values():
+                    calibration = json.loads((ROOT / checkpoint.calibration_path).read_text(encoding='utf-8'))
+                    verify_calibration(checkpoint, calibration)
                 atomic_create_json(CLASSIFICATION_FREEZE, {
                     'scope': 'classification', 'frozen_at_utc': datetime.now(timezone.utc).isoformat(), 'files': files,
                 })
