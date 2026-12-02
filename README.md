@@ -2,7 +2,7 @@
 
 An independent internship portfolio project using synthetic complaints and Kotak Mahindra Bank’s published ATM guidance. A support intern identifies the issue, checks who issued the card, and reviews a source-backed next step.
 
-Start with the [product requirements](PRD.md). The [build plan](BUILD_PLAN.md) takes you from the runnable keyword baseline to a trained classifier, local RAG, and a local zero-shot DeBERTa comparison.
+Start with the [product requirements](PRD.md). The [build plan](BUILD_PLAN.md) takes you from the runnable keyword baseline to a trained classifier, local RAG, and a comparison of Jev, DeBERTa and Clef-Flash.
 
 ## Run the starter
 
@@ -28,4 +28,4 @@ The first command asks who issued the card. The second displays a source-backed 
 | data/guidance.json | Reviewed paraphrases with source metadata |
 | evaluation/cases.json | Illustrative workflow checks, visible during development |
 
-The trained classifier, Streamlit interface, local model and zero-shot classifier are planned milestones. The starter requires no downloads, credentials or bank access.
+V0 runs today. V1 compares unigram and bigram logistic regression, V2 compares two local Qwen generators, and V3 compares three zero-shot classifiers. All candidates remain selectable once implemented. Model selection is pending the validation runs. The starter requires no downloads, credentials or bank access.
