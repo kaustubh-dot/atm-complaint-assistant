@@ -8,3 +8,5 @@ __pycache__/
 *.sqlite*
 models/
 runs/
+evaluation/.review.lock
+evaluation/.review-tmp-*

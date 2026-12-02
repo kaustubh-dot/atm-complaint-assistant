@@ -1,74 +1,1130 @@
 [
   {
     "id": "S01",
-    "family": "F01",
+    "family": "demo-no-cash",
     "label": "no_cash",
-    "text": "My balance fell but the ATM gave me no cash"
+    "text": "My balance fell but the ATM gave me no cash",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S02",
-    "family": "F02",
+    "family": "demo-no-cash",
     "label": "no_cash",
-    "text": "Debited for a withdrawal and nothing came out"
+    "text": "Debited for a withdrawal and nothing came out",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S03",
-    "family": "F03",
+    "family": "demo-no-cash",
     "label": "no_cash",
-    "text": "The cash slot stayed empty after the debit"
+    "text": "The cash slot stayed empty after the debit",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S04",
-    "family": "F04",
+    "family": "demo-partial",
     "label": "partial_cash",
-    "text": "Received only part of the withdrawal"
+    "text": "Received only part of the withdrawal",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S05",
-    "family": "F05",
+    "family": "demo-partial",
     "label": "partial_cash",
-    "text": "The ATM gave me less cash than requested"
+    "text": "The ATM gave me less cash than requested",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S06",
-    "family": "F06",
+    "family": "demo-5000-to-3000",
     "label": "partial_cash",
-    "text": "Requested 5000 and received 3000"
+    "text": "Requested 5000 and received 3000",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S07",
-    "family": "F07",
+    "family": "demo-card-retained",
     "label": "card_retained",
-    "text": "The ATM kept my card"
+    "text": "The ATM kept my card",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S08",
-    "family": "F08",
+    "family": "demo-card-retained",
     "label": "card_retained",
-    "text": "My card is stuck in the machine"
+    "text": "My card is stuck in the machine",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S09",
-    "family": "F09",
+    "family": "demo-card-retained",
     "label": "card_retained",
-    "text": "The terminal held onto my debit card"
+    "text": "The terminal held onto my debit card",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S10",
     "family": "F10",
     "label": "review",
-    "text": "I have a question about an ATM"
+    "text": "I have a question about an ATM",
+    "origin": "seed",
+    "demo_only": false
   },
   {
     "id": "S11",
-    "family": "F11",
+    "family": "demo-upi",
     "label": "review",
-    "text": "My UPI transfer is pending"
+    "text": "My UPI transfer is pending",
+    "origin": "seed",
+    "demo_only": true
   },
   {
     "id": "S12",
-    "family": "F12",
+    "family": "demo-dual-issue",
     "label": "review",
-    "text": "The machine kept my card and gave me less cash"
+    "text": "The machine kept my card and gave me less cash",
+    "origin": "seed",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-01",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The withdrawal completed but not a single note was dispensed.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-02",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "I requested 2000 rupees and received zero.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-03",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "My account was charged while the dispenser produced nothing.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-04",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The machine made a noise but gave no money.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-05",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "I withdrew 800 and the cash tray was empty.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-06",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The screen said collect cash but there were no notes.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-07",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "A debit appeared after the ATM failed to release any bills.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-08",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The cash shutter opened with nothing behind it.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-09",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "My 1000 withdrawal produced no currency.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-10",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "No notes appeared even though the transaction was approved.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-11",
+    "family": "generated-NO_CASH-11",
+    "label": "no_cash",
+    "text": "I got a receipt for 4000 but received zero rupees.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-12",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The ATM dispensed no mony during my withdrawal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-13",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "I tried to take cash out and the slot remained bare.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-14",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "Nothing was paid out when I attempted a cash withdrawal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-15",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The terminal counted down and returned without giving me money.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-16",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "My withdrawal was processed but the cash never emerged.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-17",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The debit alert arrived and I got absolutely nothing from the slot.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-18",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "I asked for 600 and the ATM paid out 0.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-19",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "After choosing a withdrawal the dispenser stayed empty.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-20",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "There were no banknotes in the tray after my transaction.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-21",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The machine deducted 2500 but delivered zero cash.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-22",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The screen showed success yet I received none of the withdrawal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-23",
+    "family": "generated-NO_CASH-23",
+    "label": "no_cash",
+    "text": "I got my card back but no money was dispensed.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-24",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "A cash withdrawal went through without any payout.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-25",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "No currency came out after I entered my withdrawal amount.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-26",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "I requested 900 rupees but got nothing from the ATM.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-27",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "The cash outlet opened and closed without releasing notes.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-01",
+    "family": "demo-5000-to-3000",
+    "label": "partial_cash",
+    "text": "I asked for 5000 rupees and got 3000 from the machine.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-02",
+    "family": "generated-PARTIAL_CASH-02",
+    "label": "partial_cash",
+    "text": "The machine paid 400 of the 1000 I withdrew.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-03",
+    "family": "partial-fewer-notes",
+    "label": "partial_cash",
+    "text": "Two notes arrived instead of the four requested.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-04",
+    "family": "partial-three-quarters",
+    "label": "partial_cash",
+    "text": "I withdrew 2000 but the dispenser delivered 1500.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-05",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "The ATM gave me some money but not the full amount.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-06",
+    "family": "generated-PARTIAL_CASH-06",
+    "label": "partial_cash",
+    "text": "I received some cash but my withdrawal was short by 500 rupees.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-07",
+    "family": "partial-two-thirds",
+    "label": "partial_cash",
+    "text": "Three thousand was debited and only two thousand came out.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-08",
+    "family": "partial-fewer-notes",
+    "label": "partial_cash",
+    "text": "I requested ten notes and received six.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-09",
+    "family": "generated-PARTIAL_CASH-09",
+    "label": "partial_cash",
+    "text": "The slot delivered 700 when I selected 1000.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-10",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "The payout was incomplete although some banknotes emerged.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-11",
+    "family": "generated-PARTIAL_CASH-11",
+    "label": "partial_cash",
+    "text": "Only 100 rupees arrived from a 500 withdrawal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-12",
+    "family": "generated-PARTIAL_CASH-12",
+    "label": "partial_cash",
+    "text": "I recieved 2000 out of the 4000 I asked for.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-13",
+    "family": "generated-PARTIAL_CASH-13",
+    "label": "partial_cash",
+    "text": "The dispenser released one note but the receipt shows five.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-14",
+    "family": "generated-PARTIAL_CASH-14",
+    "label": "partial_cash",
+    "text": "I got half the money I selected at the ATM.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-15",
+    "family": "partial-two-thirds",
+    "label": "partial_cash",
+    "text": "I requested 1200 and counted only 800 in the tray.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-16",
+    "family": "partial-three-quarters",
+    "label": "partial_cash",
+    "text": "A 6000 withdrawal produced cash worth just 4500.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-17",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "The ATM paid a portion of my requested withdrawal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-18",
+    "family": "generated-PARTIAL_CASH-18",
+    "label": "partial_cash",
+    "text": "My receipt says 2500 but the notes total 2000.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-19",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "The machine gave me fewer rupees than it charged.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-20",
+    "family": "partial-two-thirds",
+    "label": "partial_cash",
+    "text": "I took out 900 and found only 600 in the slot.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-21",
+    "family": "generated-PARTIAL_CASH-21",
+    "label": "partial_cash",
+    "text": "The cash payout was 300 short of my selection.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-22",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "Some bills came out but the rest of my withdrawal did not.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-23",
+    "family": "generated-PARTIAL_CASH-23",
+    "label": "partial_cash",
+    "text": "I chose 8000 and received 7000 in notes.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-24",
+    "family": "generated-PARTIAL_CASH-24",
+    "label": "partial_cash",
+    "text": "The terminal dispensed 300 while debiting 500.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-25",
+    "family": "partial-two-thirds",
+    "label": "partial_cash",
+    "text": "I asked for six hundred and got only four hundred.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "PARTIAL_CASH-26",
+    "family": "demo-partial",
+    "label": "partial_cash",
+    "text": "The notes add up to less than my withdrawal amount.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "PARTIAL_CASH-27",
+    "family": "partial-two-thirds",
+    "label": "partial_cash",
+    "text": "My 1500 transaction delivered just one thousand rupees.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-01",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The ATM swallowed my debit card and did not return it.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-02",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "My bank card remained inside after the transaction ended.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-03",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The machine took my card and would not eject it.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-04",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "I cannot retrieve my card from the ATM slot.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-05",
+    "family": "generated-CARD_RETAINED-05",
+    "label": "card_retained",
+    "text": "The terminal captured my card before I entered my PIN.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-06",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "My debit card disappeared into the machine.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-07",
+    "family": "card-timeout",
+    "label": "card_retained",
+    "text": "After a timeout the ATM held my card inside.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-08",
+    "family": "generated-CARD_RETAINED-08",
+    "label": "card_retained",
+    "text": "The slot refused to release my card after withdrawal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-09",
+    "family": "incident-power-cut",
+    "label": "card_retained",
+    "text": "A power cut left my card trapped in the terminal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-10",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The machine swallowed my plastic during a balance check.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-11",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The ATM did not give back my bank card.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-12",
+    "family": "no-cash-reboot",
+    "label": "card_retained",
+    "text": "My card was retained when the screen restarted.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-13",
+    "family": "generated-CARD_RETAINED-13",
+    "label": "card_retained",
+    "text": "The dispenser returned money but held on to my card.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-14",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "I inserted my card and it never reappeared.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-15",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The ATM ate my debit card this morning.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-16",
+    "family": "card-cancel",
+    "label": "card_retained",
+    "text": "My card stayed lodged in the reader after cancellation.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-17",
+    "family": "incident-pin-error",
+    "label": "card_retained",
+    "text": "The cash machine confiscated my card after a PIN error.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-18",
+    "family": "card-cancel",
+    "label": "card_retained",
+    "text": "I pressed cancel but the terminal kept the card.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-19",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "My debit card is jammed inside the cash machine.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-20",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The reader pulled in my card and failed to eject it.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-21",
+    "family": "card-timeout",
+    "label": "card_retained",
+    "text": "My bank card got stuck in the ATM after a timeout.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-22",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The card was not returned after I checked my balance.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-23",
+    "family": "generated-CARD_RETAINED-23",
+    "label": "card_retained",
+    "text": "The terminal retained my payment card after showing an error.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-24",
+    "family": "generated-CARD_RETAINED-24",
+    "label": "card_retained",
+    "text": "I left without my card because the machine would not release it.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "CARD_RETAINED-25",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "The ATM kept hold of my debit card after the screen went blank.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-26",
+    "family": "demo-card-retained",
+    "label": "card_retained",
+    "text": "I cant get my card out of the cash terminal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "CARD_RETAINED-27",
+    "family": "generated-CARD_RETAINED-27",
+    "label": "card_retained",
+    "text": "The reader captured the card when my transaction failed.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-01",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "My account was debited after an ATM withdrawal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-02",
+    "family": "demo-dual-issue",
+    "label": "review",
+    "text": "The machine retained my card and dispensed no money.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "REVIEW-03",
+    "family": "demo-dual-issue",
+    "label": "review",
+    "text": "I received less than requested and my card stayed inside.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "REVIEW-04",
+    "family": "generated-REVIEW-04",
+    "label": "review",
+    "text": "Where is the nearest ATM located?",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-05",
+    "family": "demo-upi",
+    "label": "review",
+    "text": "My mobile transfer has not reached the recipient.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "REVIEW-06",
+    "family": "incident-screen-frozen",
+    "label": "review",
+    "text": "The ATM screen froze during my transaction.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-07",
+    "family": "review-atm-error",
+    "label": "review",
+    "text": "I need to change the PIN on my bank card.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-08",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "There is a debit on my statement from a cash machine.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-09",
+    "family": "generated-REVIEW-09",
+    "label": "review",
+    "text": "The ATM gave a damaged note and I want it replaced.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-10",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "My withdrawal was charged but I cannot remember what happened next.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-11",
+    "family": "review-atm-error",
+    "label": "review",
+    "text": "A cash machine displayed an error after I inserted my card.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-12",
+    "family": "generated-REVIEW-12",
+    "label": "review",
+    "text": "Can I increase the daily limit on my debit card?",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-13",
+    "family": "generated-REVIEW-13",
+    "label": "review",
+    "text": "The receipt printer at the ATM is out of paper.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-14",
+    "family": "demo-dual-issue",
+    "label": "review",
+    "text": "My card is missing and I also received an incomplete withdrawal.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "REVIEW-15",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "The machine charged me but I am unsure whether cash came out.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-16",
+    "family": "review-atm-error",
+    "label": "review",
+    "text": "I saw a strange message on the ATM screen.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-17",
+    "family": "generated-REVIEW-17",
+    "label": "review",
+    "text": "The branch near the ATM is closed today.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-18",
+    "family": "generated-REVIEW-18",
+    "label": "review",
+    "text": "Someone used my card without my permission.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-19",
+    "family": "demo-dual-issue",
+    "label": "review",
+    "text": "The cash dispenser and card reader both had problems.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "REVIEW-20",
+    "family": "generated-REVIEW-20",
+    "label": "review",
+    "text": "I want to know the status of my previous complaint.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-21",
+    "family": "generated-REVIEW-21",
+    "label": "review",
+    "text": "My debit card expires next month.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-22",
+    "family": "generated-REVIEW-22",
+    "label": "review",
+    "text": "The withdrawal entry appears twice in my account history.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-23",
+    "family": "generated-REVIEW-23",
+    "label": "review",
+    "text": "I entered the wrong PIN at the ATM.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-24",
+    "family": "generated-REVIEW-24",
+    "label": "review",
+    "text": "How can I order a new cheque book?",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-25",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "The ATM transaction failed but I do not know if it paid me.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-26",
+    "family": "review-uncertain-debit",
+    "label": "review",
+    "text": "A debit alert arrived while I was near the machine.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-27",
+    "family": "generated-REVIEW-27",
+    "label": "review",
+    "text": "The ATM area was untidy when I visited.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-01",
+    "family": "no-cash-reboot",
+    "label": "no_cash",
+    "text": "The ATM rebooted halfway through my withdrawal without issuing any notes.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-02",
+    "family": "incident-power-cut",
+    "label": "no_cash",
+    "text": "After a power outage during my withdrawal I found the cash tray empty.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-03",
+    "family": "incident-dispenser-jam",
+    "label": "no_cash",
+    "text": "The dispenser jammed on my withdrawal and released zero banknotes.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-04",
+    "family": "no-cash-timeout",
+    "label": "no_cash",
+    "text": "The transaction timed out at the cash collection screen without a payout.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-05",
+    "family": "incident-network",
+    "label": "no_cash",
+    "text": "The terminal cancelled my withdrawal after a network error and dispensed nothing.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-06",
+    "family": "scenario-NO_CASH-EXTRA-06",
+    "label": "no_cash",
+    "text": "The cash slot shutter failed to open and my withdrawal paid nothing.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-07",
+    "family": "scenario-NO_CASH-EXTRA-07",
+    "label": "no_cash",
+    "text": "When I withdrew cash the machine displayed an empty-cassette error and paid zero.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-08",
+    "family": "no-cash-reboot",
+    "label": "no_cash",
+    "text": "The terminal restarted after my PIN entry without dispensing any withdrawal money.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-09",
+    "family": "demo-no-cash",
+    "label": "no_cash",
+    "text": "During a withdrawal the machine beeped repeatedly and delivered zero notes.",
+    "origin": "generated",
+    "demo_only": true
+  },
+  {
+    "id": "NO_CASH-EXTRA-10",
+    "family": "incident-dispenser-jam",
+    "label": "no_cash",
+    "text": "The ATM displayed a cash handling error and no banknotes reached me.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-11",
+    "family": "incident-screen-frozen",
+    "label": "no_cash",
+    "text": "I tried withdrawing with a chip card and the screen froze before any notes appeared.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-12",
+    "family": "incident-network",
+    "label": "no_cash",
+    "text": "The machine went offline at the dispense step and delivered no currency.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-13",
+    "family": "scenario-NO_CASH-EXTRA-13",
+    "label": "no_cash",
+    "text": "After selecting a withdrawal the machine showed an out-of-service screen and paid nothing.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-14",
+    "family": "incident-dispenser-jam",
+    "label": "no_cash",
+    "text": "The ATM announced a dispenser fault and did not pay out my withdrawal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "NO_CASH-EXTRA-15",
+    "family": "no-cash-timeout",
+    "label": "no_cash",
+    "text": "The cash tray was empty when the terminal timed out after approving my withdrawal.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-01",
+    "family": "incident-power-cut",
+    "label": "review",
+    "text": "During a power cut the terminal kept my card and dispensed no cash.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-02",
+    "family": "incident-pin-error",
+    "label": "review",
+    "text": "My approved withdrawal dispensed no cash and the card was retained after a PIN error.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-03",
+    "family": "no-cash-reboot",
+    "label": "review",
+    "text": "The terminal rebooted during withdrawal with my card inside and no money paid.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-04",
+    "family": "incident-network",
+    "label": "review",
+    "text": "A network failure left my card in the ATM and the cash tray empty.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-05",
+    "family": "incident-screen-frozen",
+    "label": "review",
+    "text": "The screen froze and my card remained inside while no cash was dispensed.",
+    "origin": "generated",
+    "demo_only": false
+  },
+  {
+    "id": "REVIEW-DUAL-06",
+    "family": "incident-dispenser-jam",
+    "label": "review",
+    "text": "The dispenser jammed, paid nothing and retained my card during withdrawal.",
+    "origin": "generated",
+    "demo_only": false
   }
 ]

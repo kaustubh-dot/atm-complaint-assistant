@@ -1,0 +1,87 @@
+{
+  "author": "Independent GPT-6.2 Sol xhigh subagent",
+  "origin": "Synthetic AI-authored cases drafted before the author saw repository data or model outputs",
+  "purpose": "Reserved portfolio check; exclude from training, prompt or threshold selection and development scoring",
+  "cases": [
+    {
+      "id": "ai7-01",
+      "family": "night-bus-withdrawal",
+      "text": "At the Kotak ATM by the night bus stop my Kotak debit card showed a successful ₹3,400 withdrawal and my balance went down, but the dispenser never opened.",
+      "gold_issue": "no_cash",
+      "issuer": "kotak",
+      "expected_action": "show_guidance",
+      "acceptable": [
+        "atm-kotak"
+      ]
+    },
+    {
+      "id": "ai7-02",
+      "family": "federal-debit-no-notes",
+      "text": "I used my Federal Bank debit card at a Kotak ATM. The ₹1,700 withdrawal is debited and the machine gave me no notes at all.",
+      "gold_issue": "no_cash",
+      "issuer": "other",
+      "expected_action": "show_guidance",
+      "acceptable": [
+        "atm-other"
+      ]
+    },
+    {
+      "id": "ai7-03",
+      "family": "receipt-empty-slot",
+      "text": "The Kotak ATM printed a receipt for ₹2,200 and the amount has left my account. I waited in front of the cash slot and nothing came out.",
+      "gold_issue": "no_cash",
+      "issuer": "unknown",
+      "expected_action": "ask_issuer",
+      "acceptable": []
+    },
+    {
+      "id": "ai7-04",
+      "family": "statement-versus-cash-count",
+      "text": "I asked a Kotak ATM for ₹6,000 using my Kotak debit card. My statement shows ₹6,000, and I counted just ₹4,500 from the slot.",
+      "gold_issue": "partial_cash",
+      "issuer": "kotak",
+      "expected_action": "show_guidance",
+      "acceptable": [
+        "atm-kotak"
+      ]
+    },
+    {
+      "id": "ai7-05",
+      "family": "short-payout-receipt",
+      "text": "At a Kotak ATM I was charged ₹5,000 but the ATM handed me only ₹3,000. I kept the machine receipt.",
+      "gold_issue": "partial_cash",
+      "issuer": "unknown",
+      "expected_action": "ask_issuer",
+      "acceptable": []
+    },
+    {
+      "id": "ai7-06",
+      "family": "welcome-screen-capture",
+      "text": "The Kotak ATM returned to the welcome screen with my Bank of Baroda debit card still inside. My balance is unchanged.",
+      "gold_issue": "card_retained",
+      "issuer": "other",
+      "expected_action": "show_guidance",
+      "acceptable": [
+        "atm-other"
+      ]
+    },
+    {
+      "id": "ai7-07",
+      "family": "late-alert-unobserved-slot",
+      "text": "I tried a ₹4,000 withdrawal at the Kotak ATM using my Kotak card. The screen went dark and I left. A withdrawal alert arrived later, and I cannot tell whether the machine had presented any cash.",
+      "gold_issue": "review",
+      "issuer": "kotak",
+      "expected_action": "review",
+      "acceptable": []
+    },
+    {
+      "id": "ai7-08",
+      "family": "capture-and-zero-cash",
+      "text": "My Canara Bank debit card is still stuck in the Kotak ATM, and the machine debited ₹3,000 even though I received zero cash. Both problems happened in the same transaction.",
+      "gold_issue": "review",
+      "issuer": "other",
+      "expected_action": "review",
+      "acceptable": []
+    }
+  ]
+}

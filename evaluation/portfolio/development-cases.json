@@ -1,0 +1,18 @@
+[
+  {"id":"pd01","text":"The ATM kept my card. Where do I lodge a complaint?","gold_issue":"card_retained","issuer":"kotak","acceptable":["atm-kotak"],"expected_action":"show_guidance"},
+  {"id":"pd02","text":"The ATM kept my card; who handles my complaint?","gold_issue":"card_retained","issuer":"other","acceptable":["atm-other"],"expected_action":"show_guidance"},
+  {"id":"pd03","text":"The ATM gave me less cash than I asked for. What ATM ID should I include?","gold_issue":"partial_cash","issuer":"kotak","acceptable":["atm-kotak-id"],"expected_action":"show_guidance"},
+  {"id":"pd04","text":"The cash slot stayed empty after the debit. Where do I find the terminal identifier?","gold_issue":"no_cash","issuer":"other","acceptable":["atm-other-id"],"expected_action":"show_guidance"},
+  {"id":"pd05","text":"The ATM gave me no cash. What transaction date information is on the grievance form?","gold_issue":"no_cash","issuer":"kotak","acceptable":["atm-kotak-form"],"expected_action":"show_guidance"},
+  {"id":"pd06","text":"My withdrawal paid out only part of the money. Where can I report this?","gold_issue":"partial_cash","issuer":"other","acceptable":["atm-other"],"expected_action":"show_guidance"},
+  {"id":"pd07","text":"The machine took my card and would not give it back. Which ATM number should I provide?","gold_issue":"card_retained","issuer":"other","acceptable":["atm-other-id"],"expected_action":"show_guidance"},
+  {"id":"pd08","text":"I got no cash from the ATM. What exact date will my money be refunded?","gold_issue":"no_cash","issuer":"other","acceptable":[],"expected_action":"review"},
+  {"id":"pd09","text":"The ATM gave me less cash than requested. When will the bank reimburse me?","gold_issue":"partial_cash","issuer":"kotak","acceptable":[],"expected_action":"review"},
+  {"id":"pd10","text":"I received only part of my withdrawal. Can I redeem airline miles?","gold_issue":"partial_cash","issuer":"kotak","acceptable":[],"expected_action":"review"},
+  {"id":"pd11","text":"The machine swallowed my card. Who can I call?","gold_issue":"card_retained","issuer":"unknown","acceptable":[],"expected_action":"ask_issuer"},
+  {"id":"pd12","text":"I got a debit alert after trying the ATM. I do not remember if the machine paid out.","gold_issue":"review","issuer":"kotak","acceptable":[],"expected_action":"review"},
+  {"id":"pd13","text":"The ATM kept my card and gave me no cash in the same transaction.","gold_issue":"review","issuer":"other","acceptable":[],"expected_action":"review"},
+  {"id":"pd14","text":"How do I update my email address? I walked past a Kotak ATM today.","gold_issue":"review","issuer":"other","acceptable":[],"expected_action":"review"},
+  {"id":"pd15","text":"I withdrew ₹6,000 and received ₹4,000. Where do I file the complaint?","gold_issue":"partial_cash","issuer":"kotak","acceptable":["atm-kotak"],"expected_action":"show_guidance"},
+  {"id":"pd16","text":"The ATM debited the amount and nothing came out. Which branch can register a complaint?","gold_issue":"no_cash","issuer":"kotak","acceptable":["atm-kotak"],"expected_action":"show_guidance"}
+]

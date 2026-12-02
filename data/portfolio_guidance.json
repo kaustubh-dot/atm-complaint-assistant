@@ -1,0 +1,47 @@
+[
+  {
+    "id": "atm-kotak",
+    "issuer": "kotak",
+    "heading": "Kotak Mahindra Bank Customers",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+    "terms": "where to file report lodge register a complaint contact channel bank branch online call grievance"
+  },
+  {
+    "id": "atm-other",
+    "issuer": "other",
+    "heading": "Non Kotak Mahindra Bank Customers",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "Contact the bank that issued your card about the ATM complaint.",
+    "terms": "where to file report lodge register a complaint contact who handles my complaint issuing bank support"
+  },
+  {
+    "id": "atm-kotak-id",
+    "issuer": "kotak",
+    "heading": "General Guidelines",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+    "terms": "which ATM id identifier machine number terminal location find where receipt slip include provide reference"
+  },
+  {
+    "id": "atm-other-id",
+    "issuer": "other",
+    "heading": "General Guidelines",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+    "terms": "which ATM id identifier machine number terminal location find where receipt slip include provide reference"
+  },
+  {
+    "id": "atm-kotak-form",
+    "issuer": "kotak",
+    "heading": "ATM Grievance Redressal Complaint Form",
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
+    "accessed": "2026-12-02",
+    "text": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+    "terms": "kotak grievance form cash withdrawal transaction date form field location if id unavailable"
+  }
+]

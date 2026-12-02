@@ -1,0 +1,40 @@
+[
+  {
+    "complaint": "I chose 8000 and received 7000 in notes; where should I complain?",
+    "issuer": "kotak",
+    "elapsed_ms": 2375.148293998791,
+    "result": {
+      "mode": "v2",
+      "candidate": "qwen35-2b",
+      "label": "partial_cash",
+      "score": 0.41546473277362334,
+      "action": "show_guidance",
+      "passage_id": "atm-kotak",
+      "evidence": "You can register an ATM complaint through the bank’s customer contact centre, online complaint channel or a branch.",
+      "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+      "draft": "The customer should register their complaint through the bank's customer contact centre, online complaint channel, or a branch.",
+      "generation_status": "generated",
+      "message": "You can register an ATM complaint through the bank’s customer contact centre, online complaint channel or a branch.",
+      "classifier_candidate": "unigram-bigram"
+    }
+  },
+  {
+    "complaint": "I chose 8000 and received 7000 in notes; where should I complain?",
+    "issuer": "other",
+    "elapsed_ms": 1120.877709996421,
+    "result": {
+      "mode": "v2",
+      "candidate": "qwen35-2b",
+      "label": "partial_cash",
+      "score": 0.41546473277362334,
+      "action": "show_guidance",
+      "passage_id": "atm-other",
+      "evidence": "Contact the bank that issued your card about this ATM complaint.",
+      "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+      "draft": "Contact the bank that issued your card about this ATM complaint.",
+      "generation_status": "generated",
+      "message": "Contact the bank that issued your card about this ATM complaint.",
+      "classifier_candidate": "unigram-bigram"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "complaint": "I chose 8000 and received 7000 in notes; where should I complain?",
+    "issuer": "kotak",
+    "elapsed_ms": 1412.7466719946824,
+    "result": {
+      "mode": "v2",
+      "candidate": "qwen25-1.5b",
+      "label": "partial_cash",
+      "score": 0.41546473277362334,
+      "action": "review",
+      "passage_id": "atm-kotak",
+      "evidence": "You can register an ATM complaint through the bank’s customer contact centre, online complaint channel or a branch.",
+      "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+      "draft": null,
+      "generation_status": "needs_review",
+      "message": "A support intern should review this case.",
+      "classifier_candidate": "unigram-bigram",
+      "generator_candidate": "qwen25-1.5b"
+    }
+  },
+  {
+    "complaint": "I chose 8000 and received 7000 in notes; where should I complain?",
+    "issuer": "other",
+    "elapsed_ms": 405.4973660095129,
+    "result": {
+      "mode": "v2",
+      "candidate": "qwen25-1.5b",
+      "label": "partial_cash",
+      "score": 0.41546473277362334,
+      "action": "review",
+      "passage_id": "atm-other",
+      "evidence": "Contact the bank that issued your card about this ATM complaint.",
+      "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+      "draft": null,
+      "generation_status": "needs_review",
+      "message": "A support intern should review this case.",
+      "classifier_candidate": "unigram-bigram",
+      "generator_candidate": "qwen25-1.5b"
+    }
+  }
+]

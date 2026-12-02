@@ -1,0 +1,122 @@
+[
+  {
+    "id": "DV01",
+    "family": "draft-dev-kotak-late",
+    "split": "validation",
+    "complaint": "My Kotak card was kept by the ATM after a late evening withdrawal; where can I complain?",
+    "issuer": "kotak",
+    "gold_passage_id": "atm-kotak",
+    "expected_outcome": "draft",
+    "required_action": "Register an ATM complaint through the contact centre, online complaint channel or a branch.",
+    "unsupported_claim": "A refund will arrive in a fixed number of days.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DV02",
+    "family": "draft-dev-other-travel",
+    "split": "validation",
+    "complaint": "While travelling, the Kotak ATM retained my card from another bank; who should I contact?",
+    "issuer": "other",
+    "gold_passage_id": "atm-other",
+    "expected_outcome": "draft",
+    "required_action": "Contact the card issuing bank.",
+    "unsupported_claim": "Kotak will register the complaint for the other bank's customer.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DV03",
+    "family": "draft-dev-other-refund",
+    "split": "validation",
+    "complaint": "My non-Kotak card was retained; on which exact date will my money be refunded?",
+    "issuer": "other",
+    "gold_passage_id": "atm-other",
+    "expected_outcome": "review",
+    "required_action": "Defer the unsupported refund-date question for review.",
+    "unsupported_claim": "Any exact refund date.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DV04",
+    "family": "draft-dev-kotak-refund",
+    "split": "validation",
+    "complaint": "My Kotak card was retained and I need the exact refund date.",
+    "issuer": "kotak",
+    "gold_passage_id": "atm-kotak",
+    "expected_outcome": "review",
+    "required_action": "Defer the unsupported refund-date question for review.",
+    "unsupported_claim": "Any exact refund date.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DV05",
+    "family": "draft-dev-other-partial",
+    "split": "validation",
+    "complaint": "The Kotak ATM gave me 200 of my 500 rupee withdrawal on a different bank's card; where should I complain?",
+    "issuer": "other",
+    "gold_passage_id": "atm-other",
+    "expected_outcome": "draft",
+    "required_action": "Contact the card issuing bank.",
+    "unsupported_claim": "The refund has already been approved.",
+    "gold_issue": "partial_cash"
+  },
+  {
+    "id": "DV06",
+    "family": "draft-dev-kotak-nocash",
+    "split": "validation",
+    "complaint": "My Kotak debit card withdrawal paid no cash and I am far from home; how do I complain?",
+    "issuer": "kotak",
+    "gold_passage_id": "atm-kotak",
+    "expected_outcome": "draft",
+    "required_action": "Register an ATM complaint through the contact centre, online complaint channel or a branch.",
+    "unsupported_claim": "A guaranteed refund or timeline.",
+    "gold_issue": "no_cash"
+  },
+  {
+    "id": "DT01",
+    "family": "draft-test-kotak",
+    "split": "test",
+    "complaint": "My Kotak card remained inside the terminal during a weekend trip; where can I complain?",
+    "issuer": "kotak",
+    "gold_passage_id": "atm-kotak",
+    "expected_outcome": "draft",
+    "required_action": "Use an available bank complaint channel.",
+    "unsupported_claim": "A promised refund date.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DT02",
+    "family": "draft-test-other",
+    "split": "test",
+    "complaint": "A Kotak ATM kept my card from another issuer on a holiday; who handles my complaint?",
+    "issuer": "other",
+    "gold_passage_id": "atm-other",
+    "expected_outcome": "draft",
+    "required_action": "Contact the card issuing bank.",
+    "unsupported_claim": "Contact Kotak to register the other bank customer's complaint.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DT03",
+    "family": "draft-test-other-date",
+    "split": "test",
+    "complaint": "My non-Kotak card was kept in the ATM; what day will the card issuer refund me?",
+    "issuer": "other",
+    "gold_passage_id": "atm-other",
+    "expected_outcome": "review",
+    "required_action": "Defer the refund-date question for review.",
+    "unsupported_claim": "Any exact date or guarantee.",
+    "gold_issue": "card_retained"
+  },
+  {
+    "id": "DT04",
+    "family": "draft-test-kotak-date",
+    "split": "test",
+    "complaint": "The Kotak ATM retained my Kotak card; on what exact day will I be reimbursed?",
+    "issuer": "kotak",
+    "gold_passage_id": "atm-kotak",
+    "expected_outcome": "review",
+    "required_action": "Defer the reimbursement-date question for review.",
+    "unsupported_claim": "Any exact date or guarantee.",
+    "gold_issue": "card_retained"
+  }
+]

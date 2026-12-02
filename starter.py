@@ -24,21 +24,12 @@ def classify(text):
 
 
 def triage(text, issuer, guidance):
-    label = classify(text)
-    result = dict(label=label, action="review", passage_id=None)
-    if not text.strip():
-        result.update(action="ask_description", message="Describe the ATM problem.")
-    elif label == "review":
-        result.update(message="A support intern should review this case.")
-    elif issuer == "unknown":
-        result.update(action="ask_issuer", message="Which bank issued your card?")
-    else:
-        passage = next((item for item in guidance if item["issuer"] == issuer), None)
-        if passage:
-            result.update(action="show_guidance", passage_id=passage["id"],
-                          message=passage["text"], source=passage["url"])
-        else:
-            result.update(message="Applicable guidance is missing. Request review.")
+    # Keep the original V0 output shape and commands for existing users.
+    from pipeline import triage as shared_triage
+    shared = shared_triage(text, issuer, mode="v0", guidance=guidance)
+    result = {key: shared[key] for key in ("label", "action", "passage_id", "message")}
+    if shared["source_url"]:
+        result["source"] = shared["source_url"]
     return result
 
 
@@ -58,7 +49,10 @@ def main():
             for label, count in db.execute("SELECT label, COUNT(*) FROM examples GROUP BY label ORDER BY label"):
                 print(label, count)
         return
-    guidance = read_records("data/guidance.json")
+    try:
+        guidance = read_records("data/guidance.json")
+    except FileNotFoundError:
+        guidance = []
     if args.check:
         cases = read_records("evaluation/cases.json")
         for case in cases:

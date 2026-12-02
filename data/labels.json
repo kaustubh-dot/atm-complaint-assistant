@@ -1,0 +1,18 @@
+{
+  "no_cash": {
+    "definition": "No cash was dispensed for the withdrawal.",
+    "boundary_example": "The cash slot stayed empty after the debit (no_cash); a debit alone is review."
+  },
+  "partial_cash": {
+    "definition": "Some cash was dispensed, but less than requested.",
+    "boundary_example": "Requested 5000 and received 3000."
+  },
+  "card_retained": {
+    "definition": "The ATM kept the customer's card.",
+    "boundary_example": "The ATM kept my card."
+  },
+  "review": {
+    "definition": "The issue is unclear, unsupported, or involves multiple issues.",
+    "boundary_example": "The machine kept my card and gave me less cash."
+  }
+}

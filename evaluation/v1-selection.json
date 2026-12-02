@@ -1,0 +1,41 @@
+{
+  "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+  "selection_split": "validation",
+  "selection_rule": "macro F1, review recall, median warm latency",
+  "default": "unigram-bigram",
+  "selection_status": "selected",
+  "candidates": {
+    "unigram": {
+      "status": "ok",
+      "failures": 0,
+      "revision": "72e8b370c054c9211cf0635af5503d3d7119eb951f25a6329fe2311fcea8ca64",
+      "scikit_learn": "1.6.1",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "macro_f1": 0.26666666666666666,
+      "review_recall": 1.0,
+      "review_frequency": 0.8571428571428571,
+      "first_prediction_ms": 0.46762797865085304,
+      "median_warm_ms": 0.437921000411734,
+      "cases": 14
+    },
+    "unigram-bigram": {
+      "status": "ok",
+      "failures": 0,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "scikit_learn": "1.6.1",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "macro_f1": 0.28289473684210525,
+      "review_recall": 1.0,
+      "review_frequency": 0.9285714285714286,
+      "first_prediction_ms": 0.4805019998457283,
+      "median_warm_ms": 0.4325259942561388,
+      "cases": 14
+    }
+  }
+}

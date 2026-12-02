@@ -1,0 +1,16 @@
+# Local drafting validation
+
+The writers were tested on the same six synthetic development cases and their gold issuer-specific passages. No held-out drafting cases have been run. The [Qwen 3.5 records](drafting-validation/qwen35-2b.json) and [Qwen 2.5 records](drafting-validation/qwen25-1.5b.json) preserve each input, passage, raw output, revision, latency and full-pipeline outcome for independent inspection. The full case and guidance file hashes are recorded with each run. The local file hashes match the publishers' listed checksums; the server reports its path and alias, but its loaded bytes are not independently attested.
+
+An independent GPT-6.2 Sol xhigh subagent reviewed the development outputs against the passages. This is an **AI review**, not a human review. At the time of this report Qwen 3.5 was the provisional default and no human had evaluated the drafts. Any later human review is recorded separately in `evaluation/drafting-human-review.json` and the V2 selection file. Review every raw response, including any text accompanying `NEEDS_REVIEW`, for unsupported claims. The app displays no raw response containing that marker.
+
+| Candidate | Supported emitted drafts | Correct draft or deferral | Wrong issuer | Unsupported promises | Median warm case latency | Peak RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-2B Q4_K_M | 4/4 emitted; 4/4 answerable | 5/6 conservative, up to 6/6 pending judgment | 0/6 | 0/6 | 1,438 ms | 2,357,408 KiB |
+| Qwen2.5-1.5B Q4_K_M | 1/1 emitted; 1/4 answerable | 3/6 | 0/6 | 0/6 | 594 ms | 1,867,272 KiB |
+
+The 3.5 model deferred DV03 and DV04, both of which ask for an exact refund date absent from the passage. DV04 also says the passage does not specify complaint-registration “steps.” The passage lists channels but does not provide step-by-step instructions. A human should decide whether that wording is acceptable; 5/6 treats it conservatively as unsuccessful, while 6/6 counts the deferral as appropriate. The 2.5 model deferred three answerable cases (DV01, DV05 and DV06). No request timed out or failed in these gold-passage runs. These six examples are too few to establish reliability.
+
+The V1 classifier sent all six full-pipeline inputs to review before generation, including all four answerable cases. Separately, using “I chose 8000 and received 7000 in notes; where should I complain?”, V1 predicted partial cash and Qwen 3.5 returned a draft with the correct issuer-specific passage for each issuer; Qwen 2.5 deferred both smoke cases. The earlier version without an explicit procedural question caused Qwen 3.5 to defer for both issuers. No performance or safety claim should be inferred from a single smoke input.
+
+Measurements used an Intel Core Ultra 9 285 CPU, llama.cpp `b12921` (`08dc1cea9`), four threads, a 2048-token context, temperature 0 and at most 100 generated tokens. The server was started separately for each candidate; the log reported model-loaded startup of about 0.95 s for 3.5 and 0.69 s for 2.5. One unscored request warmed each server before the six measured cases. Median latency is the median of those six individual gold-passage requests. Peak RSS is Linux `/proc/PID/status` VmHWM for the server process, including runtime and mapped weights; it is not incremental model memory. Model loading was not included in warm request latency.

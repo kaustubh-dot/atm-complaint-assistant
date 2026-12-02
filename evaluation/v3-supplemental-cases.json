@@ -1,0 +1,10 @@
+[
+  {
+    "id": "V3-SUPP-01",
+    "family": "v3-supplemental-unobserved-cash-slot",
+    "label": "review",
+    "text": "After visiting the ATM I received a withdrawal debit alert but left before noticing whether cash came out.",
+    "origin": "generated",
+    "split": "validation"
+  }
+]

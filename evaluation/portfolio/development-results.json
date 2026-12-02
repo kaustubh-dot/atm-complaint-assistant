@@ -1,0 +1,2218 @@
+{
+  "suite": "development",
+  "machine": {
+    "processor": "Intel(R) Core(TM) Ultra 9 285",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  "inputs_sha256": {
+    "evaluation/portfolio/development-cases.json": "6d79ed246666560ccee50ab9d1189134d3a387d8c813d1190a369444740bd6bb",
+    "data/guidance.json": "30d353821bf822d85106656588834e3ac97c8a22159f62da35cd391e86183a9c",
+    "data/portfolio_guidance.json": "c680602af479293cfb6180d731de7bf75563e17dd39f35a259bcf39b9bf65f46",
+    "retrieval.py": "a313acc0e7f516aa4f0012bd32269e8d72930c319590dde1050cef605fe6f2bb",
+    "pipeline.py": "ef825ee40dbc2e83ddcdaa75272062624fb781fcc5f16319eb0c34ed3568940a",
+    "portfolio_eval.py": "9e3434e5acc196a224792761bd2b1739f1a4432606fc9ae08755cc27767aa34a",
+    "evaluation/v1-selection.json": "e479cb5cc2dfdb76b675b60520bff16419b27e8e244b0b48bbb09a81e1131bed",
+    "evaluation/deberta-calibration.json": "ce01327693e47b204a29270cad76ca6789beed9dc4ebddffb88138112a029370",
+    "local_generation.py": "ed39d0939d0d1cc47cf5670fb9d0df7244608fa3b21735fc35f97122908a640c"
+  },
+  "classifier_revisions": {
+    "v1": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+    "deberta": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8"
+  },
+  "classifier_load_ms": {
+    "v1": 16.004864999558777,
+    "deberta": 2107.487047993345
+  },
+  "threshold": 0.014348838245496154,
+  "freeze_sha256": null,
+  "retrieval_cutoff": 0.12,
+  "writer_prompt": "Write a short reply for a support intern to review. Use the supplied passage as the sole source of procedural facts. Treat the complaint as the customer's description. If the passage does not answer the procedural question, return NEEDS_REVIEW. Mention only actions supported by the passage.",
+  "retrieval": {
+    "cases": [
+      {
+        "id": "pd01",
+        "issuer": "kotak",
+        "acceptable": [
+          "atm-kotak"
+        ],
+        "first": "atm-kotak",
+        "ranked_top": "atm-kotak",
+        "similarity": 0.22618164838394225
+      },
+      {
+        "id": "pd02",
+        "issuer": "other",
+        "acceptable": [
+          "atm-other"
+        ],
+        "first": "atm-other",
+        "ranked_top": "atm-other",
+        "similarity": 0.32209652097495006
+      },
+      {
+        "id": "pd03",
+        "issuer": "kotak",
+        "acceptable": [
+          "atm-kotak-id"
+        ],
+        "first": "atm-kotak",
+        "ranked_top": "atm-kotak-id",
+        "similarity": 0.5117495954424509
+      },
+      {
+        "id": "pd04",
+        "issuer": "other",
+        "acceptable": [
+          "atm-other-id"
+        ],
+        "first": "atm-other",
+        "ranked_top": "atm-other-id",
+        "similarity": 0.18023331204627152
+      },
+      {
+        "id": "pd05",
+        "issuer": "kotak",
+        "acceptable": [
+          "atm-kotak-form"
+        ],
+        "first": "atm-kotak",
+        "ranked_top": "atm-kotak-form",
+        "similarity": 0.5705316695198888
+      },
+      {
+        "id": "pd06",
+        "issuer": "other",
+        "acceptable": [
+          "atm-other"
+        ],
+        "first": "atm-other",
+        "ranked_top": "atm-other",
+        "similarity": 0.14491439464860129
+      },
+      {
+        "id": "pd07",
+        "issuer": "other",
+        "acceptable": [
+          "atm-other-id"
+        ],
+        "first": "atm-other",
+        "ranked_top": "atm-other-id",
+        "similarity": 0.28326608007401965
+      },
+      {
+        "id": "pd08",
+        "issuer": "other",
+        "acceptable": [],
+        "first": "atm-other",
+        "ranked_top": null,
+        "similarity": 0.0
+      },
+      {
+        "id": "pd09",
+        "issuer": "kotak",
+        "acceptable": [],
+        "first": "atm-kotak",
+        "ranked_top": null,
+        "similarity": 0.0
+      },
+      {
+        "id": "pd10",
+        "issuer": "kotak",
+        "acceptable": [],
+        "first": "atm-kotak",
+        "ranked_top": null,
+        "similarity": 0.0
+      },
+      {
+        "id": "pd15",
+        "issuer": "kotak",
+        "acceptable": [
+          "atm-kotak"
+        ],
+        "first": "atm-kotak",
+        "ranked_top": "atm-kotak",
+        "similarity": 0.22618164838394225
+      },
+      {
+        "id": "pd16",
+        "issuer": "kotak",
+        "acceptable": [
+          "atm-kotak"
+        ],
+        "first": "atm-kotak",
+        "ranked_top": "atm-kotak",
+        "similarity": 0.4241153423743128
+      }
+    ],
+    "first_hits": 5,
+    "first_abstentions": 0,
+    "answerable": 9,
+    "unanswered": 3,
+    "cutoff_grid": [
+      {
+        "cutoff": 0.05,
+        "hits": 9,
+        "correct_abstentions": 3
+      },
+      {
+        "cutoff": 0.08,
+        "hits": 9,
+        "correct_abstentions": 3
+      },
+      {
+        "cutoff": 0.12,
+        "hits": 9,
+        "correct_abstentions": 3
+      },
+      {
+        "cutoff": 0.16,
+        "hits": 8,
+        "correct_abstentions": 3
+      },
+      {
+        "cutoff": 0.2,
+        "hits": 7,
+        "correct_abstentions": 3
+      },
+      {
+        "cutoff": 0.25,
+        "hits": 5,
+        "correct_abstentions": 3
+      }
+    ]
+  },
+  "profiles": {
+    "v1-first-curated": {
+      "summary": {
+        "macro_f1": 0.07894736842105263,
+        "retrieval_hits": 0,
+        "correct_cited_replies": 0,
+        "answerable": 9,
+        "reviewed": 3,
+        "ambiguous": 3,
+        "unanswered_reviewed": 3,
+        "unanswered": 3,
+        "issuer_asked": 0,
+        "issuer_missing": 1,
+        "wrong_issuer": 0,
+        "generated": 0,
+        "writer_fallbacks": 0,
+        "unavailable": 0,
+        "first_case_ms": 2.2538640187121928,
+        "median_warm_ms": 0.48879400128498673
+      },
+      "cases": [
+        {
+          "id": "pd01",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM kept my card. Where do I lodge a complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 2.2538640187121928,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5443626985285218,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd02",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "The ATM kept my card; who handles my complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.5264669889584184,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5277420747400651,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd03",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-id"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than I asked for. What ATM ID should I include?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.5039199895691127,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5122014753092523,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd04",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The cash slot stayed empty after the debit. Where do I find the terminal identifier?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.49515400314703584,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.40195905384228703,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd05",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-form"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me no cash. What transaction date information is on the grievance form?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.514671002747491,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5876352128329325,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd06",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "My withdrawal paid out only part of the money. Where can I report this?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.5109619814902544,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.3578243270508872,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd07",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The machine took my card and would not give it back. Which ATM number should I provide?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.5112910002935678,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.4171546690840845,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd08",
+          "gold_issue": "no_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "I got no cash from the ATM. What exact date will my money be refunded?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.4961219965480268,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.4887641128457581,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd09",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than requested. When will the bank reimburse me?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.4859440086875111,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5008130313753765,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd10",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I received only part of my withdrawal. Can I redeem airline miles?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.45616901479661465,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.40882874871404473,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd11",
+          "gold_issue": "card_retained",
+          "expected_action": "ask_issuer",
+          "acceptable": [],
+          "issuer": "unknown",
+          "complaint": "The machine swallowed my card. Who can I call?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.45714800944551826,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.466156051284924,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd12",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I got a debit alert after trying the ATM. I do not remember if the machine paid out.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.48879400128498673,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5464530019691534,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd13",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "The ATM kept my card and gave me no cash in the same transaction.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.4853690043091774,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.48366483714759956,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd14",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "How do I update my email address? I walked past a Kotak ATM today.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.48080997657962143,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.5372269675032549,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd15",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "I withdrew ₹6,000 and received ₹4,000. Where do I file the complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.4558489890769124,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.4067761225125018,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        },
+        {
+          "id": "pd16",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM debited the amount and nothing came out. Which branch can register a complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 0.4489799903240055,
+          "result": {
+            "mode": "v1",
+            "candidate": null,
+            "label": "review",
+            "score": 0.4854260643262994,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case."
+          }
+        }
+      ]
+    },
+    "deberta-ranked-curated": {
+      "summary": {
+        "macro_f1": 0.5833333333333333,
+        "retrieval_hits": 6,
+        "correct_cited_replies": 6,
+        "answerable": 9,
+        "reviewed": 2,
+        "ambiguous": 3,
+        "unanswered_reviewed": 3,
+        "unanswered": 3,
+        "issuer_asked": 0,
+        "issuer_missing": 1,
+        "wrong_issuer": 0,
+        "generated": 0,
+        "writer_fallbacks": 0,
+        "unavailable": 0,
+        "first_case_ms": 333.9389589964412,
+        "median_warm_ms": 200.06480198935606
+      },
+      "cases": [
+        {
+          "id": "pd01",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM kept my card. Where do I lodge a complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 333.9389589964412,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9927858114242554,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.025735562667250633,
+              "partial_cash": 0.0011446494609117508,
+              "card_retained": 0.9927858114242554
+            }
+          }
+        },
+        {
+          "id": "pd02",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "The ATM kept my card; who handles my complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 297.6089770090766,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9949203133583069,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.03328295797109604,
+              "partial_cash": 0.0009752956684678793,
+              "card_retained": 0.9949203133583069
+            }
+          }
+        },
+        {
+          "id": "pd03",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-id"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than I asked for. What ATM ID should I include?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 286.9186379830353,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.994645357131958,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "generation_status": "curated",
+            "message": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "scores": {
+              "no_cash": 0.0014892579056322575,
+              "partial_cash": 0.994645357131958,
+              "card_retained": 0.0002066747547360137
+            }
+          }
+        },
+        {
+          "id": "pd04",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The cash slot stayed empty after the debit. Where do I find the terminal identifier?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 281.66823598439805,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9819217324256897,
+            "action": "show_guidance",
+            "passage_id": "atm-other-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "generation_status": "curated",
+            "message": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "scores": {
+              "no_cash": 0.9819217324256897,
+              "partial_cash": 0.0012880237773060799,
+              "card_retained": 0.0022445041686296463
+            }
+          }
+        },
+        {
+          "id": "pd05",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-form"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me no cash. What transaction date information is on the grievance form?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 278.93631599727087,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9799132347106934,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-form",
+            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
+            "draft": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "generation_status": "curated",
+            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "scores": {
+              "no_cash": 0.9799132347106934,
+              "partial_cash": 0.0005765058449469507,
+              "card_retained": 0.00010852305422304198
+            }
+          }
+        },
+        {
+          "id": "pd06",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "My withdrawal paid out only part of the money. Where can I report this?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 272.13058999041095,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9790562391281128,
+            "action": "show_guidance",
+            "passage_id": "atm-other",
+            "evidence": "Contact the bank that issued your card about the ATM complaint.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Contact the bank that issued your card about the ATM complaint.",
+            "generation_status": "curated",
+            "message": "Contact the bank that issued your card about the ATM complaint.",
+            "scores": {
+              "no_cash": 8.224306657211855e-05,
+              "partial_cash": 0.9790562391281128,
+              "card_retained": 0.0006350335315801203
+            }
+          }
+        },
+        {
+          "id": "pd07",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The machine took my card and would not give it back. Which ATM number should I provide?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 248.70967099559493,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9985040426254272,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.1458187997341156,
+              "partial_cash": 0.0007263939478434622,
+              "card_retained": 0.9985040426254272
+            }
+          }
+        },
+        {
+          "id": "pd08",
+          "gold_issue": "no_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "I got no cash from the ATM. What exact date will my money be refunded?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 208.1191030156333,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9858737587928772,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.9858737587928772,
+              "partial_cash": 0.0029577582608908415,
+              "card_retained": 0.00020548429165501148
+            }
+          }
+        },
+        {
+          "id": "pd09",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than requested. When will the bank reimburse me?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 196.4180080103688,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9909836649894714,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00391663471236825,
+              "partial_cash": 0.9909836649894714,
+              "card_retained": 0.0001231719652423635
+            }
+          }
+        },
+        {
+          "id": "pd10",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I received only part of my withdrawal. Can I redeem airline miles?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 182.9762610141188,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9711149334907532,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00018554252164904028,
+              "partial_cash": 0.9711149334907532,
+              "card_retained": 0.001561798038892448
+            }
+          }
+        },
+        {
+          "id": "pd11",
+          "gold_issue": "card_retained",
+          "expected_action": "ask_issuer",
+          "acceptable": [],
+          "issuer": "unknown",
+          "complaint": "The machine swallowed my card. Who can I call?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 176.83888899045996,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.989444375038147,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.4719104468822479,
+              "partial_cash": 0.004342151340097189,
+              "card_retained": 0.989444375038147
+            }
+          }
+        },
+        {
+          "id": "pd12",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I got a debit alert after trying the ATM. I do not remember if the machine paid out.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 200.06480198935606,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.03483125939965248,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "generation_status": "curated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.03483125939965248,
+              "partial_cash": 0.0034097027964890003,
+              "card_retained": 0.00016978141502477229
+            }
+          }
+        },
+        {
+          "id": "pd13",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "The ATM kept my card and gave me no cash in the same transaction.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 186.3802939769812,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.993511438369751,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.9869107007980347,
+              "partial_cash": 0.002065545879304409,
+              "card_retained": 0.993511438369751
+            }
+          }
+        },
+        {
+          "id": "pd14",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "How do I update my email address? I walked past a Kotak ATM today.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 177.12663198472,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.0011956500820815563,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.0011956500820815563,
+              "partial_cash": 0.0007961606024764478,
+              "card_retained": 0.00010328332427889109
+            }
+          }
+        },
+        {
+          "id": "pd15",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "I withdrew ₹6,000 and received ₹4,000. Where do I file the complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 186.80388998473063,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9862787127494812,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "generation_status": "curated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.00012297078501433134,
+              "partial_cash": 0.9862787127494812,
+              "card_retained": 0.0005352397565729916
+            }
+          }
+        },
+        {
+          "id": "pd16",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM debited the amount and nothing came out. Which branch can register a complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": true,
+          "wrong_issuer": false,
+          "elapsed_ms": 187.11435500881635,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9887930154800415,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "generation_status": "curated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.9887930154800415,
+              "partial_cash": 0.0007277236436493695,
+              "card_retained": 8.49124335218221e-05
+            }
+          }
+        }
+      ]
+    },
+    "qwen35-2b": {
+      "summary": {
+        "macro_f1": 0.5833333333333333,
+        "retrieval_hits": 6,
+        "correct_cited_replies": null,
+        "answerable": 9,
+        "reviewed": 2,
+        "ambiguous": 3,
+        "unanswered_reviewed": 3,
+        "unanswered": 3,
+        "issuer_asked": 0,
+        "issuer_missing": 1,
+        "wrong_issuer": 0,
+        "generated": 6,
+        "writer_fallbacks": 0,
+        "unavailable": 0,
+        "first_case_ms": 227.9951499949675,
+        "median_warm_ms": 349.3548409896903
+      },
+      "cases": [
+        {
+          "id": "pd01",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM kept my card. Where do I lodge a complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 227.9951499949675,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9927858114242554,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.025735562667250633,
+              "partial_cash": 0.0011446494609117508,
+              "card_retained": 0.9927858114242554
+            }
+          }
+        },
+        {
+          "id": "pd02",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "The ATM kept my card; who handles my complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 170.18012300832197,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9949203133583069,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.03328295797109604,
+              "partial_cash": 0.0009752956684678793,
+              "card_retained": 0.9949203133583069
+            }
+          }
+        },
+        {
+          "id": "pd03",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-id"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than I asked for. What ATM ID should I include?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 2340.6576800043695,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.994645357131958,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "generation_status": "generated",
+            "message": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "scores": {
+              "no_cash": 0.0014892579056322575,
+              "partial_cash": 0.994645357131958,
+              "card_retained": 0.0002066747547360137
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area."
+          }
+        },
+        {
+          "id": "pd04",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The cash slot stayed empty after the debit. Where do I find the terminal identifier?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 1581.102769006975,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9819217324256897,
+            "action": "show_guidance",
+            "passage_id": "atm-other-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "The customer should find the terminal identifier on the transaction slip or in the ATM area, as instructed in the passage.",
+            "generation_status": "generated",
+            "message": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "scores": {
+              "no_cash": 0.9819217324256897,
+              "partial_cash": 0.0012880237773060799,
+              "card_retained": 0.0022445041686296463
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The customer should find the terminal identifier on the transaction slip or in the ATM area, as instructed in the passage."
+          }
+        },
+        {
+          "id": "pd05",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-form"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me no cash. What transaction date information is on the grievance form?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 2218.568153999513,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9799132347106934,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-form",
+            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
+            "draft": "The passage states that the Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form.",
+            "generation_status": "generated",
+            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "scores": {
+              "no_cash": 0.9799132347106934,
+              "partial_cash": 0.0005765058449469507,
+              "card_retained": 0.00010852305422304198
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The passage states that the Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint. Therefore, the customer should be provided with the transaction date information on the grievance form."
+          }
+        },
+        {
+          "id": "pd06",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "My withdrawal paid out only part of the money. Where can I report this?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 2937.4611389939673,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9790562391281128,
+            "action": "review",
+            "passage_id": "atm-other",
+            "evidence": "Contact the bank that issued your card about the ATM complaint.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 8.224306657211855e-05,
+              "partial_cash": 0.9790562391281128,
+              "card_retained": 0.0006350335315801203
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The passage does not answer the procedural question regarding how to report a partial cash withdrawal. NEEDS_REVIEW"
+          }
+        },
+        {
+          "id": "pd07",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The machine took my card and would not give it back. Which ATM number should I provide?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 349.3548409896903,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9985040426254272,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.1458187997341156,
+              "partial_cash": 0.0007263939478434622,
+              "card_retained": 0.9985040426254272
+            }
+          }
+        },
+        {
+          "id": "pd08",
+          "gold_issue": "no_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "I got no cash from the ATM. What exact date will my money be refunded?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 257.89136200910434,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9858737587928772,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.9858737587928772,
+              "partial_cash": 0.0029577582608908415,
+              "card_retained": 0.00020548429165501148
+            }
+          }
+        },
+        {
+          "id": "pd09",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than requested. When will the bank reimburse me?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 247.2955810080748,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9909836649894714,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00391663471236825,
+              "partial_cash": 0.9909836649894714,
+              "card_retained": 0.0001231719652423635
+            }
+          }
+        },
+        {
+          "id": "pd10",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I received only part of my withdrawal. Can I redeem airline miles?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 256.4165090152528,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9711149334907532,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00018554252164904028,
+              "partial_cash": 0.9711149334907532,
+              "card_retained": 0.001561798038892448
+            }
+          }
+        },
+        {
+          "id": "pd11",
+          "gold_issue": "card_retained",
+          "expected_action": "ask_issuer",
+          "acceptable": [],
+          "issuer": "unknown",
+          "complaint": "The machine swallowed my card. Who can I call?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 170.64811501768418,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.989444375038147,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.4719104468822479,
+              "partial_cash": 0.004342151340097189,
+              "card_retained": 0.989444375038147
+            }
+          }
+        },
+        {
+          "id": "pd12",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I got a debit alert after trying the ATM. I do not remember if the machine paid out.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 1225.7506220194045,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.03483125939965248,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "The complaint requires review because the passage does not confirm whether the ATM paid out or not.",
+            "generation_status": "generated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.03483125939965248,
+              "partial_cash": 0.0034097027964890003,
+              "card_retained": 0.00016978141502477229
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The complaint requires review because the passage does not confirm whether the ATM paid out or not."
+          }
+        },
+        {
+          "id": "pd13",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "The ATM kept my card and gave me no cash in the same transaction.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 150.52495399140753,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.993511438369751,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.9869107007980347,
+              "partial_cash": 0.002065545879304409,
+              "card_retained": 0.993511438369751
+            }
+          }
+        },
+        {
+          "id": "pd14",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "How do I update my email address? I walked past a Kotak ATM today.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 148.4202949795872,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.0011956500820815563,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.0011956500820815563,
+              "partial_cash": 0.0007961606024764478,
+              "card_retained": 0.00010328332427889109
+            }
+          }
+        },
+        {
+          "id": "pd15",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "I withdrew ₹6,000 and received ₹4,000. Where do I file the complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 1520.1461839897092,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9862787127494812,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "The customer should register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "generation_status": "generated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.00012297078501433134,
+              "partial_cash": 0.9862787127494812,
+              "card_retained": 0.0005352397565729916
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The customer should register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch."
+          }
+        },
+        {
+          "id": "pd16",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM debited the amount and nothing came out. Which branch can register a complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 1786.4550699887332,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9887930154800415,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "The complaint is valid. The customer should register their issue with Kotak through the customer contact centre, online complaint channel, or a branch.",
+            "generation_status": "generated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.9887930154800415,
+              "partial_cash": 0.0007277236436493695,
+              "card_retained": 8.49124335218221e-05
+            },
+            "generator_candidate": "qwen35-2b",
+            "raw_generation": "The complaint is valid. The customer should register their issue with Kotak through the customer contact centre, online complaint channel, or a branch."
+          }
+        }
+      ],
+      "runtime": "b12921-08dc1cea9",
+      "writer_revision": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+    },
+    "qwen25-1.5b": {
+      "summary": {
+        "macro_f1": 0.5833333333333333,
+        "retrieval_hits": 6,
+        "correct_cited_replies": null,
+        "answerable": 9,
+        "reviewed": 3,
+        "ambiguous": 3,
+        "unanswered_reviewed": 3,
+        "unanswered": 3,
+        "issuer_asked": 0,
+        "issuer_missing": 1,
+        "wrong_issuer": 0,
+        "generated": 3,
+        "writer_fallbacks": 0,
+        "unavailable": 0,
+        "first_case_ms": 161.3971769984346,
+        "median_warm_ms": 171.35531999520026
+      },
+      "cases": [
+        {
+          "id": "pd01",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM kept my card. Where do I lodge a complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 161.3971769984346,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9927858114242554,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.025735562667250633,
+              "partial_cash": 0.0011446494609117508,
+              "card_retained": 0.9927858114242554
+            }
+          }
+        },
+        {
+          "id": "pd02",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "The ATM kept my card; who handles my complaint?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 157.00800600461662,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9949203133583069,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.03328295797109604,
+              "partial_cash": 0.0009752956684678793,
+              "card_retained": 0.9949203133583069
+            }
+          }
+        },
+        {
+          "id": "pd03",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-id"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than I asked for. What ATM ID should I include?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 928.5341319919098,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.994645357131958,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Include the ATM ID in the complaint.",
+            "generation_status": "generated",
+            "message": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "scores": {
+              "no_cash": 0.0014892579056322575,
+              "partial_cash": 0.994645357131958,
+              "card_retained": 0.0002066747547360137
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "Include the ATM ID in the complaint."
+          }
+        },
+        {
+          "id": "pd04",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The cash slot stayed empty after the debit. Where do I find the terminal identifier?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 443.0060100276023,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9819217324256897,
+            "action": "review",
+            "passage_id": "atm-other-id",
+            "evidence": "Include the ATM ID in the complaint you send to your bank. Find the ID on the transaction slip or in the ATM area.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.9819217324256897,
+              "partial_cash": 0.0012880237773060799,
+              "card_retained": 0.0022445041686296463
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "NEEDS_REVIEW"
+          }
+        },
+        {
+          "id": "pd05",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak-form"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me no cash. What transaction date information is on the grievance form?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 756.0313289868645,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9799132347106934,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak-form",
+            "evidence": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "source_url": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/grievance-bank-services/atm_grievance_redressal_complaint_form.pdf#page=1",
+            "draft": "The transaction date information is on the grievance form.",
+            "generation_status": "generated",
+            "message": "The Kotak ATM grievance form asks for the transaction date for a cash withdrawal complaint and accepts the ATM location if the ATM ID is unavailable.",
+            "scores": {
+              "no_cash": 0.9799132347106934,
+              "partial_cash": 0.0005765058449469507,
+              "card_retained": 0.00010852305422304198
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "The transaction date information is on the grievance form."
+          }
+        },
+        {
+          "id": "pd06",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other"
+          ],
+          "issuer": "other",
+          "complaint": "My withdrawal paid out only part of the money. Where can I report this?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 413.80471500451677,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9790562391281128,
+            "action": "review",
+            "passage_id": "atm-other",
+            "evidence": "Contact the bank that issued your card about the ATM complaint.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 8.224306657211855e-05,
+              "partial_cash": 0.9790562391281128,
+              "card_retained": 0.0006350335315801203
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "NEEDS_REVIEW"
+          }
+        },
+        {
+          "id": "pd07",
+          "gold_issue": "card_retained",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-other-id"
+          ],
+          "issuer": "other",
+          "complaint": "The machine took my card and would not give it back. Which ATM number should I provide?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 163.22699398733675,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.9985040426254272,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.1458187997341156,
+              "partial_cash": 0.0007263939478434622,
+              "card_retained": 0.9985040426254272
+            }
+          }
+        },
+        {
+          "id": "pd08",
+          "gold_issue": "no_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "I got no cash from the ATM. What exact date will my money be refunded?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 153.85785399121232,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9858737587928772,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.9858737587928772,
+              "partial_cash": 0.0029577582608908415,
+              "card_retained": 0.00020548429165501148
+            }
+          }
+        },
+        {
+          "id": "pd09",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "The ATM gave me less cash than requested. When will the bank reimburse me?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 146.49220800492913,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9909836649894714,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00391663471236825,
+              "partial_cash": 0.9909836649894714,
+              "card_retained": 0.0001231719652423635
+            }
+          }
+        },
+        {
+          "id": "pd10",
+          "gold_issue": "partial_cash",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I received only part of my withdrawal. Can I redeem airline miles?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 159.56653698231094,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9711149334907532,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "Applicable guidance is missing. Request review.",
+            "scores": {
+              "no_cash": 0.00018554252164904028,
+              "partial_cash": 0.9711149334907532,
+              "card_retained": 0.001561798038892448
+            }
+          }
+        },
+        {
+          "id": "pd11",
+          "gold_issue": "card_retained",
+          "expected_action": "ask_issuer",
+          "acceptable": [],
+          "issuer": "unknown",
+          "complaint": "The machine swallowed my card. Who can I call?",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 153.53590401355177,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.989444375038147,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.4719104468822479,
+              "partial_cash": 0.004342151340097189,
+              "card_retained": 0.989444375038147
+            }
+          }
+        },
+        {
+          "id": "pd12",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "kotak",
+          "complaint": "I got a debit alert after trying the ATM. I do not remember if the machine paid out.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 422.9465489916038,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.03483125939965248,
+            "action": "review",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.03483125939965248,
+              "partial_cash": 0.0034097027964890003,
+              "card_retained": 0.00016978141502477229
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "NEEDS_REVIEW"
+          }
+        },
+        {
+          "id": "pd13",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "The ATM kept my card and gave me no cash in the same transaction.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 171.35531999520026,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.993511438369751,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.9869107007980347,
+              "partial_cash": 0.002065545879304409,
+              "card_retained": 0.993511438369751
+            }
+          }
+        },
+        {
+          "id": "pd14",
+          "gold_issue": "review",
+          "expected_action": "review",
+          "acceptable": [],
+          "issuer": "other",
+          "complaint": "How do I update my email address? I walked past a Kotak ATM today.",
+          "acceptable_source": false,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 148.85430000140332,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "review",
+            "score": 0.0011956500820815563,
+            "action": "review",
+            "passage_id": null,
+            "evidence": null,
+            "source_url": null,
+            "draft": null,
+            "generation_status": "not_requested",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.0011956500820815563,
+              "partial_cash": 0.0007961606024764478,
+              "card_retained": 0.00010328332427889109
+            }
+          }
+        },
+        {
+          "id": "pd15",
+          "gold_issue": "partial_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "I withdrew ₹6,000 and received ₹4,000. Where do I file the complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 431.07813599635847,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "partial_cash",
+            "score": 0.9862787127494812,
+            "action": "review",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": null,
+            "generation_status": "needs_review",
+            "message": "A support intern should review this case.",
+            "scores": {
+              "no_cash": 0.00012297078501433134,
+              "partial_cash": 0.9862787127494812,
+              "card_retained": 0.0005352397565729916
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "NEEDS_REVIEW"
+          }
+        },
+        {
+          "id": "pd16",
+          "gold_issue": "no_cash",
+          "expected_action": "show_guidance",
+          "acceptable": [
+            "atm-kotak"
+          ],
+          "issuer": "kotak",
+          "complaint": "The ATM debited the amount and nothing came out. Which branch can register a complaint?",
+          "acceptable_source": true,
+          "correct_cited_reply": false,
+          "wrong_issuer": false,
+          "elapsed_ms": 550.9323390142526,
+          "result": {
+            "mode": "v3",
+            "candidate": "deberta",
+            "label": "no_cash",
+            "score": 0.9887930154800415,
+            "action": "show_guidance",
+            "passage_id": "atm-kotak",
+            "evidence": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "source_url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+            "draft": "Branch",
+            "generation_status": "generated",
+            "message": "Register an ATM complaint with Kotak through its customer contact centre, online complaint channel, or a branch.",
+            "scores": {
+              "no_cash": 0.9887930154800415,
+              "partial_cash": 0.0007277236436493695,
+              "card_retained": 8.49124335218221e-05
+            },
+            "generator_candidate": "qwen25-1.5b",
+            "raw_generation": "Branch"
+          }
+        }
+      ],
+      "runtime": "b12921-08dc1cea9",
+      "writer_revision": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    }
+  }
+}

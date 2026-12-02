@@ -1,0 +1,32 @@
+{
+  "scope": "classification",
+  "frozen_at_utc": "2026-12-02T15:34:15.170433+00:00",
+  "files": {
+    "data/examples.json": "6066aa94342f9e984f6045d49907d762db253dc70bfa55fbfc4f8c4a03601f33",
+    "data/splits.json": "cea1cf6d00d4c302e033b556783f96ef613eaa6ef94d32a467ab2baa7d2b03d6",
+    "data/labels.json": "5aa2d0840389a1cf001cf8b25537d9b8d00affecc71f06716e099e89483101b1",
+    "evaluation/v1-selection.json": "e479cb5cc2dfdb76b675b60520bff16419b27e8e244b0b48bbb09a81e1131bed",
+    "evaluation/v3-selection.json": "5f9ff691d91c4c6f8ef9f76cd4432bbe73d7ede1fb54157f211b3423654a3a80",
+    "evaluation/deberta-calibration.json": "ce01327693e47b204a29270cad76ca6789beed9dc4ebddffb88138112a029370",
+    "evaluation/v3-supplemental-cases.json": "6c2238a52cc1a3344704a898d7d9155377d6164d1ae0d60de5644ae3d7dde6e5",
+    "evaluation/clef-manifest.json": "88a319791e8d1147a74085cbe320275be3c490cd3ab6697cdaedf7ebd26c89f4",
+    "evaluate.py": "acff6d8787a829b6bc860d4cf1fe5c70bc1a8ba914746026d0304923a4e3f285",
+    "starter.py": "7529e2e3263dd21cf925d6aafe8babfd653b85bdac0c1dc10ada8cfc04871109",
+    "classifier.py": "78a8d9ec68b46ae5de3065636ae1115842366b4d093b7c08b08a7efebcc735f8",
+    "v3_classifier.py": "14de37ac749498c6d2bc5df93cfe6b46388edfa30cad23797d1cdb68fd13fde5",
+    "jev_classifier.py": "bc93a461259dfa70c8585dea34bec3753932aeb32f5947659a387c333d5f3063",
+    "clef_classifier.py": "38a9fceafa8d0df80749e39e6fc4efa458eab4b4a66c231603307f558c95e9b0",
+    "choice_classifier.py": "1f5feb64f2062e8d1096eb4bf73e38894f7352ebc35cc213c20ebf7a06802055",
+    "zeroshot_classifier.py": "80f3b1c9e051630995582b5595904584cd9acecc239215ede6c2fa19ea874794",
+    "holdout.py": "432c4b0b487bd57265fc306f865a1f10d8710ef16716fc2ecde6f777d0ee21b3",
+    "prepare_data.py": "0936be52577bd3282599d19c11a747db3f5ac6fbada71fb052adf8f24457a9a9",
+    "train.py": "4f37700a1d9222a1272fbc6ebedcfe3225243e48bae635f5c066bff686321333",
+    "freeze_evaluation.py": "4cc4c9fd4ca5ebdfbd765d7cb5a299b85c4116f8378686e4252205b270e60b97",
+    "requirements-ml.txt": "f0ac288b089bba303d8492e47828fc9b6a75ed107643318bcb183a959203dda4",
+    "requirements-zeroshot.txt": "3808b1f378908b991955a3e2ff6bdace64c8ef0e03d7e04ae518f7808279534c",
+    "requirements-jev.txt": "62b324f507ec14821fb2e9694ab3218f768629b1b7d3eafb8142a56106c519d8",
+    "requirements-clef.txt": "16611282dde7fb90377ab4a00c8722e56ccf4acf85b15a16d2555ea569bac2c8",
+    "models/v1-unigram.joblib": "72e8b370c054c9211cf0635af5503d3d7119eb951f25a6329fe2311fcea8ca64",
+    "models/v1-unigram-bigram.joblib": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34"
+  }
+}

@@ -1,0 +1,113 @@
+/* Hallmark · macrostructure: Workbench · tone: warm editorial · anchor hue: rust
+ * Editorial · Newsprint · masthead · inline-rule footer · no enrichment
+ * Audience: support interns and portfolio reviewers · Use: route a case and verify its reply
+ * Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+html, body { overflow-x: clip; }
+[data-testid="stAppViewContainer"] { background: var(--color-paper); color: var(--color-ink); }
+[data-testid="stApp"] :where(p, label, input, textarea, button, a) { font-family: var(--font-body); }
+[data-testid="stApp"] :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-style: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  letter-spacing: -.025em;
+}
+[data-testid="stHeader"] { background: var(--color-paper); }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+  max-width: 78rem;
+  padding: var(--space-page-top) clamp(var(--space-sm), 4vw, var(--space-xl)) var(--space-lg);
+}
+[data-testid="stVerticalBlock"] { gap: var(--space-sm); }
+[data-testid="stColumn"] { min-width: 0; }
+[data-testid="stHorizontalBlock"] { gap: var(--space-md); }
+.desk-masthead {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--space-sm); border-bottom: 3px double var(--color-rule);
+  padding-bottom: var(--space-sm);
+}
+.desk-brand { display: inline-flex; align-items: center; gap: var(--space-2xs); font: 650 var(--text-lg)/1 var(--font-display); }
+.desk-mark {
+  width: 24px; height: 18px; display: inline-grid; place-items: center;
+  border: 2px solid var(--color-accent); border-radius: var(--radius-input);
+}
+.desk-mark::after { content: ""; width: 10px; border-top: 2px solid var(--color-accent); }
+.desk-scope { color: var(--color-ink-2); font-size: var(--text-sm); }
+.desk-heading { padding: var(--space-sm) 0 var(--space-md); }
+[data-testid="stApp"] .desk-heading h1 { font-size: var(--text-display); line-height: 1.04; padding: 0; margin: 0 0 var(--space-xs); }
+.desk-heading p { margin: 0; max-width: 62ch; color: var(--color-ink-2); font-size: var(--text-md); }
+.st-key-intake, .st-key-response, .st-key-review_form {
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+  padding: var(--space-md);
+}
+.desk-section {
+  display: flex; justify-content: space-between; gap: var(--space-2xs); align-items: baseline;
+  border-bottom: 1px solid var(--color-rule); padding-bottom: var(--space-xs);
+}
+[data-testid="stApp"] .desk-section h2 { margin: 0; padding: 0; font-size: var(--text-xl); font-weight: 650; }
+.desk-section p { margin: 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.desk-decision {
+  padding: var(--space-md); border-radius: 2px;
+  background: var(--color-graphite); color: var(--color-graphite-ink);
+}
+[data-testid="stApp"] .desk-decision h3 { margin: 0; padding: 0; font-size: var(--text-xl); color: var(--color-graphite-ink); }
+.desk-decision p { margin: var(--space-2xs) 0 0; color: var(--color-graphite-muted); font-size: var(--text-sm); }
+.desk-decision .desk-meta {
+  font-family: var(--font-mono); font-size: var(--text-xs); padding-top: var(--space-xs);
+  margin-top: var(--space-sm); border-top: 1px solid var(--color-graphite-rule);
+  overflow-wrap: anywhere;
+}
+.desk-evidence { border-top: 1px solid var(--color-accent); padding: var(--space-sm); background: var(--color-wash); }
+.desk-evidence p { margin: var(--space-2xs) 0 0; color: var(--color-ink); overflow-wrap: anywhere; }
+.desk-footer { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-sm); }
+[data-testid="stWidgetLabel"] p { font-weight: 600; color: var(--color-ink); }
+[data-baseweb="select"] > div, [data-baseweb="textarea"], [data-baseweb="input"] {
+  background: var(--color-paper); border-radius: var(--radius-input); border-color: var(--color-control);
+}
+[data-baseweb="select"] > div:focus-within, [data-baseweb="textarea"]:focus-within, [data-baseweb="input"]:focus-within {
+  outline: 2px solid var(--color-focus); outline-offset: 1px;
+}
+[data-testid="stApp"] :where(button, a, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--color-focus); outline-offset: 2px;
+}
+[data-testid="stApp"] :where(.stButton, .stLinkButton, .stFormSubmitButton) :where(button, a) {
+  min-height: 44px; border-radius: var(--radius-input); white-space: nowrap;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+[data-testid="stApp"] :where(.stButton, .stFormSubmitButton) button[kind="primary"] {
+  background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent);
+}
+[data-testid="stApp"] :where(.stButton, .stFormSubmitButton) button[kind="primary"]:hover:enabled {
+  background: var(--color-accent-hover); border-color: var(--color-accent-hover);
+}
+[data-testid="stApp"] :where(.stButton, .stFormSubmitButton) button:active:enabled { transform: translateY(1px); }
+[data-testid="stApp"] :where(.stButton, .stFormSubmitButton) button:disabled {
+  background: var(--color-wash); color: var(--color-ink-2); border-color: var(--color-rule);
+}
+[data-testid="stExpander"] details { border-color: var(--color-rule); border-radius: var(--radius-panel); }
+[data-testid="stExpander"] summary { min-height: 44px; background: var(--color-wash); }
+[data-testid="stCodeBlock"] :where(pre, code) { font-family: var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 52rem) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {
+    flex-wrap: wrap;
+  }
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { flex: 1 1 100%; width: 100%; }
+}
+@media (max-width: 40rem) {
+  [data-testid="stMainBlockContainer"] { padding-inline: var(--space-sm); }
+  .st-key-intake, .st-key-response, .st-key-review_form, .desk-decision { padding: var(--space-sm); }
+  .desk-section { display: block; }
+  .desk-section p { margin-top: var(--space-3xs); }
+  .desk-scope { font-size: var(--text-xs); }
+  .desk-heading { padding-top: var(--space-sm); }
+  [role="radiogroup"] { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stApp"] :where(.stButton, .stLinkButton, .stFormSubmitButton) :where(button, a) { transition: none; }
+  [data-testid="stApp"] :where(.stButton, .stFormSubmitButton) button:active:enabled { transform: none; }
+}
+
+[data-testid="stApp"] [data-testid="stCaptionContainer"] { opacity: 1; }
+[data-testid="stApp"] [data-testid="stCaptionContainer"] p { color: var(--color-ink-2); }

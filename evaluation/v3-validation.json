@@ -1,0 +1,2084 @@
+{
+  "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+  "split": "validation",
+  "summaries": {
+    "v3/jev": {
+      "macro_f1": 0.0,
+      "support": {
+        "no_cash": 3,
+        "partial_cash": 3,
+        "card_retained": 2,
+        "review": 7
+      },
+      "recall": {
+        "no_cash": 0.0,
+        "partial_cash": 0.0,
+        "card_retained": 0.0,
+        "review": 0.0
+      },
+      "confusion_labels": [
+        "no_cash",
+        "partial_cash",
+        "card_retained",
+        "review",
+        "__unavailable__"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "review_frequency": 0.0,
+      "failures": 15,
+      "status": "untested",
+      "cold_load_ms": 0.005574023816734552,
+      "first_case_ms": null,
+      "median_warm_ms": null
+    },
+    "v3/deberta": {
+      "macro_f1": 0.945054945054945,
+      "support": {
+        "no_cash": 3,
+        "partial_cash": 3,
+        "card_retained": 2,
+        "review": 7
+      },
+      "recall": {
+        "no_cash": 1.0,
+        "partial_cash": 1.0,
+        "card_retained": 1.0,
+        "review": 0.8571428571428571
+      },
+      "confusion_labels": [
+        "no_cash",
+        "partial_cash",
+        "card_retained",
+        "review",
+        "__unavailable__"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "review_frequency": 0.4,
+      "failures": 0,
+      "status": "ok",
+      "cold_load_ms": 1646.1097440042067,
+      "first_case_ms": 168.17747702589259,
+      "median_warm_ms": 150.38029149582144
+    },
+    "v3/clef-flash": {
+      "macro_f1": 0.0,
+      "support": {
+        "no_cash": 3,
+        "partial_cash": 3,
+        "card_retained": 2,
+        "review": 7
+      },
+      "recall": {
+        "no_cash": 0.0,
+        "partial_cash": 0.0,
+        "card_retained": 0.0,
+        "review": 0.0
+      },
+      "confusion_labels": [
+        "no_cash",
+        "partial_cash",
+        "card_retained",
+        "review",
+        "__unavailable__"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "review_frequency": 0.0,
+      "failures": 15,
+      "status": "untested",
+      "cold_load_ms": 0.04122601239942014,
+      "first_case_ms": null,
+      "median_warm_ms": null
+    },
+    "v1/unigram-bigram": {
+      "macro_f1": 0.29166666666666663,
+      "support": {
+        "no_cash": 3,
+        "partial_cash": 3,
+        "card_retained": 2,
+        "review": 7
+      },
+      "recall": {
+        "no_cash": 0.0,
+        "partial_cash": 0.3333333333333333,
+        "card_retained": 0.0,
+        "review": 1.0
+      },
+      "confusion_labels": [
+        "no_cash",
+        "partial_cash",
+        "card_retained",
+        "review",
+        "__unavailable__"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "review_frequency": 0.9333333333333333,
+      "failures": 0,
+      "status": "ok",
+      "cold_load_ms": 0.6775840010959655,
+      "first_case_ms": 0.8283820061478764,
+      "median_warm_ms": 0.4474174929782748
+    }
+  },
+  "cases": [
+    {
+      "case_id": "S10",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0014279794413596392,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-02",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0012550153769552708,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-21",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0005930196493864059,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-23",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.00036900746636092663,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-09",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.0005369947757571936,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-23",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.0003979948814958334,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "REVIEW-06",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0003490131348371506,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "REVIEW-09",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.00025398912839591503,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "REVIEW-18",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0002479937393218279,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-02",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.00023000757209956646,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-07",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.00020899460650980473,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-11",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0003180175554007292,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-01",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.00021400046534836292,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-05",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.00040902523323893547,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "V3-SUPP-01",
+      "mode": "v3",
+      "candidate": "jev",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0002809974830597639,
+      "error": "RuntimeError: RuntimeError: TYPESAFE_API_KEY is not configured",
+      "revision": "jev-1.14.0",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "jev-1.14.0",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "sdk_version": null,
+        "synthetic_only": true
+      }
+    },
+    {
+      "case_id": "S10",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.0015505426563322544,
+      "scores": {
+        "no_cash": 0.0015505426563322544,
+        "partial_cash": 0.00047513519530184567,
+        "card_retained": 0.00016172944742720574
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 168.17747702589259,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-02",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.9605653285980225,
+      "scores": {
+        "no_cash": 4.184441058896482e-05,
+        "partial_cash": 0.9605653285980225,
+        "card_retained": 6.339695391943678e-05
+      },
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 150.62326300540008,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-21",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.05330992490053177,
+      "scores": {
+        "no_cash": 0.0005227660294622183,
+        "partial_cash": 0.05330992490053177,
+        "card_retained": 7.564412953797728e-05
+      },
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 149.81068900669925,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-23",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.4490870237350464,
+      "scores": {
+        "no_cash": 6.111360562499613e-05,
+        "partial_cash": 0.4490870237350464,
+        "card_retained": 0.0001594353816471994
+      },
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 140.67006998811848,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-09",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.021570276468992233,
+      "scores": {
+        "no_cash": 0.004415075294673443,
+        "partial_cash": 0.0018330872990190983,
+        "card_retained": 0.021570276468992233
+      },
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 148.88192899525166,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-23",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.04474739730358124,
+      "scores": {
+        "no_cash": 0.0008832330931909382,
+        "partial_cash": 0.0004997961223125458,
+        "card_retained": 0.04474739730358124
+      },
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 152.7242070005741,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-06",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.43345123529434204,
+      "scores": {
+        "no_cash": 0.43345123529434204,
+        "partial_cash": 0.0009740181849338114,
+        "card_retained": 9.603109356248751e-05
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 147.95305000734515,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-09",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.006659395061433315,
+      "scores": {
+        "no_cash": 0.006659395061433315,
+        "partial_cash": 0.004596439190208912,
+        "card_retained": 5.3628751629730687e-05
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 147.54172301036306,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-18",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.001199320424348116,
+      "scores": {
+        "no_cash": 0.0009977815207093954,
+        "partial_cash": 0.001199320424348116,
+        "card_retained": 0.0001358055742457509
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 150.1373199862428,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-02",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.9602620005607605,
+      "scores": {
+        "no_cash": 0.9602620005607605,
+        "partial_cash": 0.007127400022000074,
+        "card_retained": 5.987604527035728e-05
+      },
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 156.80146697559394,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-07",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.9861043095588684,
+      "scores": {
+        "no_cash": 0.9861043095588684,
+        "partial_cash": 0.006467907223850489,
+        "card_retained": 0.0001204391082865186
+      },
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 150.63870899030007,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-11",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.7330515384674072,
+      "scores": {
+        "no_cash": 0.7330515384674072,
+        "partial_cash": 0.00250306841917336,
+        "card_retained": 0.00015746023564133793
+      },
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 149.26831299089827,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-01",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.1455007940530777,
+      "scores": {
+        "no_cash": 0.04864342510700226,
+        "partial_cash": 0.0017036612844094634,
+        "card_retained": 0.1455007940530777
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 154.29486200446263,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-05",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.9173359870910645,
+      "scores": {
+        "no_cash": 0.9136096835136414,
+        "partial_cash": 0.0010651906486600637,
+        "card_retained": 0.9173359870910645
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 150.6969230249524,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "V3-SUPP-01",
+      "mode": "v3",
+      "candidate": "deberta",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.0016534182941541076,
+      "scores": {
+        "no_cash": 0.0016534182941541076,
+        "partial_cash": 0.001447120332159102,
+        "card_retained": 0.00010609013406792656
+      },
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 152.19029001309536,
+      "error": null,
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+        "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+        "threshold": 0.014348838245496154,
+        "hypotheses": {
+          "no_cash": "The ATM dispensed no cash for the withdrawal.",
+          "partial_cash": "The ATM dispensed some but less than the requested cash.",
+          "card_retained": "The ATM kept the customer\u2019s card."
+        },
+        "hypothesis_template": "{}",
+        "multi_label": true,
+        "device": "cpu",
+        "threads": 4,
+        "local_files_only": true,
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "S10",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.001921987859532237,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-02",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0005789916031062603,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-21",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0004820176400244236,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-23",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.00038000871427357197,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-09",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.00052098766900599,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-23",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.0006909831427037716,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-06",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0005309993866831064,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-09",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0003569875843822956,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-18",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0005100155249238014,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-02",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0004580069798976183,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-07",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0003789900802075863,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-11",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.0004890025593340397,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-01",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.00038501457311213017,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-05",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0003270106390118599,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "V3-SUPP-01",
+      "mode": "v3",
+      "candidate": "clef-flash",
+      "status": "unavailable",
+      "prediction": null,
+      "raw_prediction": null,
+      "score": null,
+      "scores": null,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.0003839959390461445,
+      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "model": "Cloudflare/clef-flash",
+        "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+        "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+        "criteria": {
+          "no_cash": "No cash was dispensed during an ATM withdrawal.",
+          "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+          "card_retained": "The ATM kept the card.",
+          "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+        },
+        "device": "cuda",
+        "torch": "2.6.0+cpu",
+        "transformers": "4.49.0"
+      }
+    },
+    {
+      "case_id": "S10",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.557377161715006,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.8283820061478764,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-02",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.39269407959455715,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.4991890164092183,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-21",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.41914177728606283,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.48326700925827026,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "PARTIAL_CASH-23",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.44702472793490355,
+      "gold": "partial_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.4580160020850599,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-09",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.3695929672061591,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.4505800025071949,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "CARD_RETAINED-23",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.41747178642809873,
+      "gold": "card_retained",
+      "passage_id": null,
+      "elapsed_ms": 0.44672100921161473,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "REVIEW-06",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.5049559663738564,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.44080300722271204,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "REVIEW-09",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.4852289381161505,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.4341609892435372,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "REVIEW-18",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.3728407470789871,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.4323630128055811,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-02",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.42528400473338196,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.45214398414827883,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-07",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.4657854050634273,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.4481139767449349,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "NO_CASH-EXTRA-11",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.39108008663652494,
+      "gold": "no_cash",
+      "passage_id": null,
+      "elapsed_ms": 0.44119800440967083,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-01",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.36386964880380973,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.43644197285175323,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "REVIEW-DUAL-05",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.40692472656279327,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.4400979960337281,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    },
+    {
+      "case_id": "V3-SUPP-01",
+      "mode": "v1",
+      "candidate": "unigram-bigram",
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.5336332673099564,
+      "gold": "review",
+      "passage_id": null,
+      "elapsed_ms": 0.4497219924814999,
+      "error": null,
+      "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
+      "split": "validation",
+      "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
+      "inference_settings": {
+        "threshold": null,
+        "classifier": "unigram-bigram"
+      }
+    }
+  ],
+  "supplemental_sha256": "6c2238a52cc1a3344704a898d7d9155377d6164d1ae0d60de5644ae3d7dde6e5",
+  "v3_settings": {
+    "deberta": {
+      "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+      "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+      "threshold": 0.014348838245496154,
+      "hypotheses": {
+        "no_cash": "The ATM dispensed no cash for the withdrawal.",
+        "partial_cash": "The ATM dispensed some but less than the requested cash.",
+        "card_retained": "The ATM kept the customer\u2019s card."
+      },
+      "hypothesis_template": "{}",
+      "multi_label": true,
+      "device": "cpu",
+      "threads": 4,
+      "local_files_only": true,
+      "torch": "2.6.0+cpu",
+      "transformers": "4.49.0"
+    },
+    "jev": {
+      "model": "jev-1.14.0",
+      "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+      "criteria": {
+        "no_cash": "No cash was dispensed during an ATM withdrawal.",
+        "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+        "card_retained": "The ATM kept the card.",
+        "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+      },
+      "sdk_version": null,
+      "synthetic_only": true
+    },
+    "clef-flash": {
+      "model": "Cloudflare/clef-flash",
+      "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "instructions": "Choose the single ATM issue; use review for multiple or unclear issues.",
+      "criteria": {
+        "no_cash": "No cash was dispensed during an ATM withdrawal.",
+        "partial_cash": "Some cash was dispensed but less than the requested withdrawal.",
+        "card_retained": "The ATM kept the card.",
+        "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
+      },
+      "device": "cuda",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.49.0"
+    }
+  }
+}

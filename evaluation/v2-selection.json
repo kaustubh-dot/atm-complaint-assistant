@@ -1,0 +1,10 @@
+{
+  "selection_split": "validation",
+  "default": "qwen35-2b",
+  "selection_status": "provisional_ai_review",
+  "reason": "AI review found at least 5/6 supported outcomes for Qwen 3.5 versus 3/6 for Qwen 2.5, with no wrong-issuer advice or unsupported promises in these cases. Human review is pending; this is not a release decision.",
+  "candidates": {
+    "qwen35-2b": {"review_status": "AI_reviewed_human_pending", "records": "evaluation/drafting-validation/qwen35-2b.json"},
+    "qwen25-1.5b": {"review_status": "AI_reviewed_human_pending", "records": "evaluation/drafting-validation/qwen25-1.5b.json"}
+  }
+}
