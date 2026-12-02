@@ -1,0 +1,18 @@
+[
+  {
+    "id": "atm-kotak",
+    "issuer": "kotak",
+    "heading": "Kotak Mahindra Bank Customers",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "You can register an ATM complaint through the bank’s customer contact centre, online complaint channel or a branch."
+  },
+  {
+    "id": "atm-other",
+    "issuer": "other",
+    "heading": "Non Kotak Mahindra Bank Customers",
+    "url": "https://www.kotak.bank.in/en/customer-service/grievance-redressal/atm-services.html",
+    "accessed": "2026-12-02",
+    "text": "Contact the bank that issued your card about this ATM complaint."
+  }
+]

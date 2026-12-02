@@ -1,0 +1,74 @@
+[
+  {
+    "id": "S01",
+    "family": "F01",
+    "label": "no_cash",
+    "text": "My balance fell but the ATM gave me no cash"
+  },
+  {
+    "id": "S02",
+    "family": "F02",
+    "label": "no_cash",
+    "text": "Debited for a withdrawal and nothing came out"
+  },
+  {
+    "id": "S03",
+    "family": "F03",
+    "label": "no_cash",
+    "text": "The cash slot stayed empty after the debit"
+  },
+  {
+    "id": "S04",
+    "family": "F04",
+    "label": "partial_cash",
+    "text": "Received only part of the withdrawal"
+  },
+  {
+    "id": "S05",
+    "family": "F05",
+    "label": "partial_cash",
+    "text": "The ATM gave me less cash than requested"
+  },
+  {
+    "id": "S06",
+    "family": "F06",
+    "label": "partial_cash",
+    "text": "Requested 5000 and received 3000"
+  },
+  {
+    "id": "S07",
+    "family": "F07",
+    "label": "card_retained",
+    "text": "The ATM kept my card"
+  },
+  {
+    "id": "S08",
+    "family": "F08",
+    "label": "card_retained",
+    "text": "My card is stuck in the machine"
+  },
+  {
+    "id": "S09",
+    "family": "F09",
+    "label": "card_retained",
+    "text": "The terminal held onto my debit card"
+  },
+  {
+    "id": "S10",
+    "family": "F10",
+    "label": "review",
+    "text": "I have a question about an ATM"
+  },
+  {
+    "id": "S11",
+    "family": "F11",
+    "label": "review",
+    "text": "My UPI transfer is pending"
+  },
+  {
+    "id": "S12",
+    "family": "F12",
+    "label": "review",
+    "text": "The machine kept my card and gave me less cash"
+  }
+]

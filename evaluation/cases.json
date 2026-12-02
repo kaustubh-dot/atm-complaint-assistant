@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C01",
+    "text": "The ATM kept my card",
+    "issuer": "unknown",
+    "label": "card_retained",
+    "action": "ask_issuer",
+    "passage_id": null
+  },
+  {
+    "id": "C02",
+    "text": "The ATM kept my card",
+    "issuer": "other",
+    "label": "card_retained",
+    "action": "show_guidance",
+    "passage_id": "atm-other"
+  },
+  {
+    "id": "C03",
+    "text": "The ATM kept my card",
+    "issuer": "kotak",
+    "label": "card_retained",
+    "action": "show_guidance",
+    "passage_id": "atm-kotak"
+  },
+  {
+    "id": "C04",
+    "text": "Got no cash from the machine",
+    "issuer": "other",
+    "label": "no_cash",
+    "action": "show_guidance",
+    "passage_id": "atm-other"
+  },
+  {
+    "id": "C05",
+    "text": "The ATM gave me less cash",
+    "issuer": "kotak",
+    "label": "partial_cash",
+    "action": "show_guidance",
+    "passage_id": "atm-kotak"
+  },
+  {
+    "id": "C06",
+    "text": "It kept my card and gave me less cash",
+    "issuer": "kotak",
+    "label": "review",
+    "action": "review",
+    "passage_id": null
+  },
+  {
+    "id": "C07",
+    "text": "My UPI payment is stuck",
+    "issuer": "unknown",
+    "label": "review",
+    "action": "review",
+    "passage_id": null
+  },
+  {
+    "id": "C08",
+    "text": "   ",
+    "issuer": "unknown",
+    "label": "review",
+    "action": "ask_description",
+    "passage_id": null
+  }
+]
