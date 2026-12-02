@@ -4,6 +4,10 @@ An independent internship portfolio project using synthetic complaints and Kotak
 
 Start with the [product requirements](PRD.md). The [build plan](BUILD_PLAN.md) takes you from the runnable keyword baseline to a trained classifier, local RAG, and a comparison of Jev, DeBERTa and Clef-Flash.
 
+## Start implementation
+
+Begin with Ticket 0 in [BUILD_PLAN.md](BUILD_PLAN.md). Its first check uses only Python and the committed files. Tickets 1–6 introduce the dataset splits, model dependencies and evaluation commands as you build them. Select models on validation data, then use the reserved test cases for the final report.
+
 ## Run the starter
 
 From the project directory, use Python 3.10 or newer. The baseline uses the standard library and runs offline.

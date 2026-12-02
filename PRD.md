@@ -48,7 +48,7 @@ Each guidance record contains a stable passage ID, issuer, page URL, heading, ac
 
 ## Measurement and release criteria
 
-1. Grow the seed to a suggested 120 independently worded examples across four labels. Assign scenario families to train, validation and test sets roughly 60/20/20, with each class represented in every split. Fit the vectorizer on training text only. Tune thresholds on validation. Keep visible demo fixtures outside the final benchmark.
+1. Grow the seed to a suggested 120 independently worded examples across four labels. Reserve visible fixture families as demo_only. Assign the remaining scenario families to train, validation and test sets roughly 60/20/20, with each class represented in every split. Fit the vectorizer on training text only. Tune thresholds on validation. Keep visible demo fixtures outside the final benchmark.
 2. Report class counts, macro-F1, per-class recall, and the confusion matrix against the keyword baseline. Include at least one correct prediction and one error with an explanation. Report review frequency alongside accuracy so excessive deferral is visible.
 3. On reviewed, answerable cases, report the fraction retrieving the expected passage first. Count wrong-issuer passages separately. For generated replies, manually mark whether each actionable claim is supported by the displayed passage. Report supported replies divided by evaluated replies and show failures.
 4. Require every curated issuer-pair and missing-information check to pass. A wrong issuer or unsupported refund promise in the demo set blocks presenting that mode as ready. Show counts and denominators for the small sample. Publish measured results even when the simpler version wins.

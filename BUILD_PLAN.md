@@ -3,7 +3,7 @@
 | Milestone | Work | Exit check |
 |---|---|---|
 | 1. Understand the baseline | Run all four README commands. Inspect the two guidance records. Change only the issuer on an example. | Explain why the issue stays the same while the recommended contact changes. |
-| 2. Prepare data | Expand the seed with independent wording, indirect descriptions, amounts, typos and ambiguous cases. Group paraphrases by scenario family. Add a split field. Use SQLite to inspect counts and duplicate text. | Every class appears in every split. Family IDs never cross split boundaries. |
+| 2. Prepare data | Expand the seed with independent wording, indirect descriptions, amounts, typos and ambiguous cases. Group paraphrases by scenario family. Store split assignments in data/splits.json. Use SQLite to inspect counts and duplicate text. | Every class appears in every split. Family IDs never cross split boundaries. |
 | 3. Train V1 | Use a scikit-learn Pipeline with TfidfVectorizer and LogisticRegression. Compare unigram and bigram features on validation. Keep the test set untouched until configuration is fixed. | Run V0 and V1 on identical held-out inputs. Explain one confusion using the input and the most influential terms. |
 | 4. Build local RAG | Load the selected Q4_K_M GGUF with a local GGUF runtime such as llama.cpp. Feed the complaint, confirmed issuer and retrieved passage to Qwen. Keep the context short. | Display the reviewed source for every draft. Compare with the curated response using the same passage. Record latency and unsupported claims. |
 | 5. Compare zero-shot classifiers | Run Jev, DeBERTa and Clef-Flash on the same four-way task. Keep V2 retrieval and drafting fixed. | Compare V1 and V3 on identical cases, including unclear and multi-issue complaints. |
@@ -19,6 +19,14 @@ Pass the complaint, confirmed issuer and passage in separate named fields. Add t
 
 Use “I requested ₹5,000 and the machine gave me ₹3,000.” Explain the gold label and what a bag-of-words model can miss about amounts. Show the result from the implemented models, including any error. Change the issuer from unknown to other and point to the source of the handoff. End with one held-out error and a change you would test next. Use actual evaluation counts.
 
+## Candidate and scoring contract
+
+Use these identifiers in CLI arguments, saved results and the UI. V0 has keyword. V1 has unigram and unigram-bigram. V2 has qwen25-1.5b and qwen35-2b. V3 has jev, deberta and clef-flash. Make the candidate an explicit pipeline argument alongside mode. An omitted candidate may use a recorded default once selection is complete. Reject an identifier from a different version.
+
+Save one row per requested case and candidate with split, case ID, mode, candidate, revision, status, prediction or draft, passage ID and elapsed milliseconds. In a failed classification call, record an unavailable prediction distinct from review. Compute macro-F1 over the four gold labels, preserving that case as a miss. In a failed drafting call, the UI may show curated guidance. Score the attempted generation as a failure. A review counts as a successful drafting outcome only when the case specifies review. Record cold-start and warm timings separately. Apply the selection order in the PRD and persist the chosen candidate IDs with the validation results.
+
+For Ticket 6, test the offline starter in a clean environment first. Install only the extras for the selected modes. A missing hosted key or incompatible local runtime disables that adapter. Keep classical ML training and the other candidate evaluations runnable independently.
+
 ## Implementation references
 
 - [Local zero-shot DeBERTa and usage](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0)
@@ -30,7 +38,7 @@ Use “I requested ₹5,000 and the machine gave me ₹3,000.” Explain the gol
 
 Start each session with this instruction, replacing N with the ticket number.
 
-> Read README.md, PRD.md and ticket N in BUILD_PLAN.md. Inspect the current files and run the previous ticket’s exit check. Implement ticket N and its tests. Run its verification commands and python3 starter.py --check. Report changed files, observed results and any unmet exit criteria. Use synthetic inputs. Preserve existing CLI commands.
+> Read README.md, PRD.md and ticket N in BUILD_PLAN.md. Inspect the current files and run the previous ticket’s exit check (for Ticket 0, run the README commands). Implement ticket N and its tests. Run its verification commands and python3 starter.py --check. Report changed files, observed results and any unmet exit criteria. Use synthetic inputs. Preserve existing CLI commands.
 
 Paths below are relative to the repo root. Files named in tickets are implementation targets. Create each file in the ticket that introduces it. Run module commands from the repo root using the active virtual environment. Use Python 3.10+ and unittest discovery. Keep scripts, tests and documentation in the same commit as the feature they describe.
 
@@ -44,19 +52,19 @@ Paths below are relative to the repo root. Files named in tickets are implementa
 
 ### Ticket 1 · Expand and validate the learning dataset
 
-1. Create data/labels.json with the four keys from PHRASES plus its fallback (three issue labels and review). Give each label a definition and one boundary example from the PRD.
+1. Create data/labels.json with exactly four keys: no_cash, partial_cash, card_retained and review. Give each label a definition and one boundary example from the PRD.
 2. Extend data/examples.json towards 30 records per label. Use invented single-sentence complaints. Include implicit amounts, spelling mistakes, irrelevant ATM mentions and cases mentioning two issues. Give paraphrases of the same scenario the same family ID. Label a debit with unclear cash outcome as review.
 3. Create prepare_data.py. Validate required keys, unique IDs, permitted labels and nonempty values. Normalize case and whitespace for duplicate detection. Flag conflicting duplicate labels for inspection. Keep seed and generated records identifiable with an origin field.
-4. Assign whole families to train, validation and test with a fixed seed of 42. Write data/splits.json as a mapping from record ID to split. Check label counts and adjust whole-family assignments if any split lacks a class. Record the split and keep it fixed for comparisons.
-5. Add SQL queries for counts by split and label, duplicate normalized texts, and families assigned to multiple splits. Log visible fixture overlap and exclude matching scenario families from the benchmark. Get a second reader to contribute or check unseen examples if available. Record who actually labelled the data.
-6. Verify with `python prepare_data.py --check` and tests that inject a duplicate ID and family leakage. Exit when every record has one split, every split covers all four labels and all overlaps have been resolved.
+4. Tag families duplicated or paraphrased in the visible demo fixtures as demo_only. Assign remaining whole families to train, validation and test with a fixed seed of 42. Write data/splits.json as a mapping from record ID to split. Check label counts and adjust whole-family assignments if any split lacks a class. Record the split and keep it fixed for comparisons.
+5. Add SQL queries for counts by split and label, duplicate normalized texts, and families assigned to multiple splits. For example, S07 and C01 share the exact card-retention complaint. Verify the entire associated family is demo_only. Keep these rows in the seed and out of fitting, selection and final scoring. Get a second reader to contribute or check unseen examples if available. Record who actually labelled the data.
+6. Generate assignments with `python prepare_data.py --write-splits`. Verify without rewriting them using `python prepare_data.py --check` and tests that inject a duplicate ID and family leakage. Exit when every record has one split, train, validation and test each cover all four labels and all overlaps have been resolved.
 
 ### Ticket 2 · Train and evaluate classical ML
 
 1. Create requirements-ml.txt containing the tested scikit-learn version and any directly imported serialization dependency. Install the dependencies in the virtual environment. Add train.py, evaluate.py and tests/test_classifier.py.
 2. Load examples and the saved split. Pass only training text and training labels to a Pipeline of TfidfVectorizer and LogisticRegression. Start with word unigrams, then try unigrams plus bigrams. Use validation macro-F1 to select one configuration. Save both pipelines under distinct filenames and record which one is the validation default.
 3. Implement a predictor returning label and optional score. Keep the four strings identical to data/labels.json. If introducing a low-confidence review threshold, choose it on validation and record coverage as well as macro-F1. Record raw prediction and final route separately.
-4. Add `python evaluate.py --split validation --modes v0 v1`. Write per-case predictions to runs/ and print a confusion matrix with fixed label order, per-class support, recall and macro-F1. Include every case in the denominator. Run the frozen configuration once on test for the final report.
+4. Add `python evaluate.py --split validation --modes v0 v1`. Write per-case predictions to runs/ and print a confusion matrix with fixed label order, per-class support, recall and macro-F1. Include every case in the denominator. Reserve test execution for Ticket 6 after all selections are frozen.
 5. Verify `python train.py`, the validation command and unit tests. Check that reloading the saved pipeline reproduces the in-memory prediction for a synthetic complaint. Save a short results table with observed values and the dataset revision.
 6. Exit when the baseline and trained model have scored identical case IDs and the report discusses at least one disagreement or documents that they agree throughout.
 
@@ -69,6 +77,8 @@ Paths below are relative to the repo root. Files named in tickets are implementa
 5. Verify `python starter.py --check` and `python -m unittest discover -s tests -v`. Exit when the classifier can change without changing the issuer rules, and the source URL always comes from the selected record.
 
 ### Ticket 4 · Implement lightweight local RAG
+
+Before loading weights, create evaluation/drafting_cases.json. Use synthetic scenario families reserved for validation and test. Store case ID, family, split, complaint, confirmed issuer, gold passage ID, expected outcome (draft or review), required action and any unsupported claim to watch for. For example, a request for an exact refund date paired with atm-other should yield review because that passage only identifies the issuing bank as the contact. Include straightforward answerable cases for each issuer as well. Keep test cases sealed until Ticket 6. Score the writers on identical gold inputs, then run the full pipeline separately to detect upstream routing errors.
 
 1. Create local_generation.py. Download Qwen3.5-2B-Q4_K_M.gguf from the linked Unsloth release (1.28 GB on disk). Use text-only input, non-thinking mode and a short context such as 2048 tokens. Load the file and start a compatible local llama.cpp server. Record the tested runtime version, filename, hardware, launch command and local endpoint in README.md. Keep the weights in ignored models/.
 2. Use the shared V1 classification and retrieval path. Only call the local generator for show_guidance. Send the drafting prompt, complaint, issuer and retrieved passage. Start with temperature zero and a short output limit such as 100 tokens. Set a finite request timeout.
@@ -86,13 +96,13 @@ Paths below are relative to the repo root. Files named in tickets are implementa
 4. Add tests/test_zeroshot.py with injected scores for one, zero and two matches. Test a missing model cache. Mark the mode unavailable on load failure and let the user select V1. Smoke-test the actual checkpoint separately.
 5. Add jev_classifier.py. Use the TypeSafe SDK Choice question with the four canonical labels and shared issue definitions. Read TYPESAFE_API_KEY from the environment and send only synthetic complaints. Validate the choice, save the model identifier and probabilities, and expose credential or service failures as unavailable. [TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart)
 6. Add clef_classifier.py. Follow the pinned Clef-Flash model card’s local inference example for a text-only choice. Use the same four options and definitions as Jev. Map its choice to the shared prediction record. Log revision, runtime, latency and returned scores. [Clef-Flash model card](https://huggingface.co/Cloudflare/clef-flash)
-7. Implement a candidate selector with identifiers jev, deberta and clef-flash. Reuse V2 retrieval and its frozen generator. Add adapter tests for valid choices, invalid or missing outputs and unavailable backends. Run one real smoke case per adapter before benchmarking. Keep mocked outcomes out of the score table.
+7. Implement a candidate selector with identifiers jev, deberta and clef-flash. Reuse V2 retrieval and its frozen generator. Add adapter tests for valid choices, invalid or missing outputs and unavailable backends. Run one real smoke case per available adapter before benchmarking. An unavailable adapter keeps its result row and status. Continue with the remaining adapters. Keep mocked outcomes out of the score table.
 8. Extend evaluate.py with a candidates option. Run `python evaluate.py --split validation --modes v3 --candidates jev deberta clef-flash`. Verify each candidate has a result or an explicit failure per case. Rank candidates within V3 using the PRD rules. Include V1 as a reference row. Store the default and keep the other options runnable for later comparisons.
 
 ### Ticket 6 · Assemble the demo and publish measured results
 
 1. Create app.py using Streamlit. Add the four mode choices and a candidate selector within each applicable mode, a complaint text area, issuer selector and Run button. Render the issue, action, evidence, linked source, draft and fallback status. Preserve complaint text while the user supplies an issuer.
 2. Add a separate UI dependency file and README setup commands. Verify `streamlit run app.py` from a fresh environment configured with the documented dependencies. Check V0 with the local model server stopped and the V3 checkpoint unavailable.
-3. Create evaluation/results.md. Record data revision, test counts, hardware, model revisions, classification metrics, retrieval counts, human-reviewed reply support and typical latencies. Include one row per version and candidate. Record validation selection and held-out results in separate columns. Mark unrun candidates explicitly. Include observed errors, who reviewed the drafts and the limits of a synthetic benchmark.
+3. Freeze candidate revisions, defaults, thresholds, prompt and dataset revision. Run evaluate.py on the test split once per frozen candidate. Run the held-out drafting cases through both writers and record the reviewer’s decisions. Preserve the validation-selected defaults when reporting test results. Create evaluation/results.md. Record data revision, test counts, hardware, model revisions, classification metrics, retrieval counts, human-reviewed reply support and typical latencies. Include one row per version and candidate. Record validation selection and held-out results in separate columns. Mark unrun candidates explicitly. Include observed errors, who reviewed the drafts and the limits of a synthetic benchmark.
 4. Run the issuer pair, ambiguous complaint and missing-evidence scenarios end to end. Check a forced local fallback and an unavailable classifier checkpoint. Mark each result as pass or fail with a short observation.
 5. Finish with the interview walkthrough above. Update the README with working commands and a status line per mode. Publish only synthetic examples, code, dependency specs and measured summaries.
