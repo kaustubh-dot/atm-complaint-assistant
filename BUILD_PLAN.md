@@ -106,3 +106,30 @@ Before loading weights, create evaluation/drafting_cases.json. Use synthetic sce
 3. Freeze candidate revisions, defaults, thresholds, prompt and dataset revision. Run evaluate.py on the test split once per frozen candidate. Run the held-out drafting cases through both writers and record the reviewer’s decisions. Preserve the validation-selected defaults when reporting test results. Create evaluation/results.md. Record data revision, test counts, hardware, model revisions, classification metrics, retrieval counts, human-reviewed reply support and typical latencies. Include one row per version and candidate. Record validation selection and held-out results in separate columns. Mark unrun candidates explicitly. Include observed errors, who reviewed the drafts and the limits of a synthetic benchmark.
 4. Run the issuer pair, ambiguous complaint and missing-evidence scenarios end to end. Check a forced local fallback and an unavailable classifier checkpoint. Mark each result as pass or fail with a short observation.
 5. Finish with the interview walkthrough above. Update the README with working commands and a status line per mode. Publish only synthetic examples, code, dependency specs and measured summaries.
+
+## Résumé-ready release
+
+**Release question.** Given an unseen synthetic ATM complaint, can a support intern identify the issue, find the applicable instruction and produce a supported next step? Measure the share of answerable cases that complete that entire workflow and the share of ambiguous cases correctly sent to review. Run Tickets 7–9 as the portfolio phase. Keep V0–V3 and their candidate selectors for comparison.
+
+### Ticket 7 · Diagnose routing and build an independent check
+
+1. Read the development reports produced by Tickets 2–6. Trace every answerable development case that went to review. Distinguish a classifier error from a missing issuer, missing evidence and an unnecessary writer deferral. Retain the original predictions as the baseline.
+2. Use SQLite to answer three questions on development records. Which issues are most often missed? At which stage do answerable cases stop? How many ambiguous cases receive a draft? Group by candidate and gold issue. Include counts and denominators. Save the queries alongside the resulting table.
+3. Make one targeted improvement suggested by those errors. For example, if ordinary retained-card wording is missing from training, add independently phrased training examples. Record what changed and rerun the same development comparison. Check the effect on both answerable-case coverage and ambiguous-case review.
+4. Ask a second person to write a small, separate set of fictional complaints before seeing model outputs. Include denial of cash, partial cash, retained cards and genuinely unclear reports. Record expected issue, issuer if given, and expected action. Resolve unclear labels before scoring. Preserve the existing split and keep the new set out of training, prompt changes and model selection.
+5. Exit with a before-and-after development table, one explained error and the new cases reserved for a final check. If independent examples are unavailable, identify who authored the cases and qualify the résumé claim accordingly.
+
+### Ticket 8 · Evaluate source retrieval and the complete reply
+
+1. Extend the two issuer passages with distinct, relevant instructions from dated public bank materials. Include different questions for the same issuer, such as where to register a complaint and which ATM identifier to provide. Verify each instruction against its source, and record the URL, heading and access date. Add an unanswered question such as an individual customer's exact refund date.
+2. Keep issuer filtering. Within eligible passages compare the existing first-match lookup with a simple TF-IDF ranker. For each evaluation question, record acceptable passage IDs or that no passage answers it. Report correct first passage as a count over answerable cases, and appropriate review on unanswered cases.
+3. Have a human review both writers’ saved development drafts against their evidence. Record unsupported claims, unnecessary deferrals and wrong-issuer instructions. Select defaults per version under the PRD rules. Report unavailable candidates explicitly and retain their adapters.
+4. Freeze the selected configuration and revised corpus before the portfolio test. Follow the project's held-out procedure for that revision. If a previous release has used its test cases, use a fresh untouched set to assess any subsequent changes. Run the full path from raw complaint to displayed action. Keep isolated writer scores beside the end-to-end results.
+5. Exit with a results table giving baseline and selected configurations, issue macro-F1, retrieval hits, correct cited replies per answerable case, appropriate review per ambiguous case, and median response time on named hardware. Count a failed call or unnecessary deferral as a missed answer. Show numerator and denominator beside each rate.
+
+### Ticket 9 · Package the evidence for an interview
+
+1. Give the README a short problem statement, a screenshot of an actual run, a diagram of the decision flow and a link to the measured results at the same revision. Verify the documented baseline and selected available workflow from a clean checkout.
+2. Prepare a two-minute walkthrough around a partial withdrawal. Show the input, predicted issue, issuer question, selected passage, and editable reply. Follow with a case requiring review and a real observed error. A short recording can let a reviewer inspect the result without downloading weights.
+3. Write a résumé bullet using the actual sample size, dataset origin, evaluation split and one measured outcome. If the baseline wins, report that result. For any model that could not be evaluated, name the missing dependency beside its status.
+4. Exit when a reviewer can reproduce a case, trace one résumé number to its case-level records, and identify where the system fails. Public hosting, additional model families and LLM fine-tuning are optional future experiments.
