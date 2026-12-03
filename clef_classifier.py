@@ -68,7 +68,7 @@ class ClefClassifier:
             raise ValueError('Clef manifest does not contain the model source')
         # The model card's local inference uses its pinned joint_schema_model.py.
         module = load_model_module(module_path, source)
-        model, processor = module.load_release_model(str(path), device='cuda')
+        model, processor = module.load_release_model(str(path), device='cuda', local_files_only=True)
         def run(text):
             record = {'model': 'clef-flash', 'state': text, 'questions': {'issue': {
                 'type': 'choice', 'instructions': INSTRUCTIONS, 'criteria': CRITERIA}}}

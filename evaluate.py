@@ -185,6 +185,12 @@ def main():
             if mode == 'v3':
                 records, load_ms = evaluate_v3(rows, candidate)
                 revision = None
+                if candidate == 'clef-flash' and any(record['status'] == 'ok' for record in records):
+                    import torch
+                    device = torch.cuda.get_device_properties()
+                    settings[candidate].update(gpu=device.name, cuda=torch.version.cuda, dtype='bfloat16',
+                                               peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                                               peak_reserved_bytes=torch.cuda.max_memory_reserved())
             else:
                 records, load_ms = evaluate(rows, mode, candidate, expected_revision)
                 revision_path = ROOT / ('starter.py' if mode == 'v0' else f'models/v1-{candidate}.joblib')

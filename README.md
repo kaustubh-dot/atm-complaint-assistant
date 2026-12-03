@@ -70,18 +70,38 @@ huggingface-cli download cross-encoder/nli-MiniLM2-L6-H768 \
     'special_tokens_map.json' 'merges.txt' 'vocab.json'
 
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python evaluate.py \
-  --split validation --modes v3 --candidates deberta minilm clef-flash
+  --split validation --modes v3 --candidates deberta minilm
 ```
 
 The supplied thresholds reproduce the saved comparison. To recalibrate a candidate using only the development cases, run `python calibrate_deberta.py --candidate deberta` or `python calibrate_deberta.py --candidate minilm`.
 
-MiniLM is an Apache-2.0 alternative with lower measured CPU latency, while DeBERTa has higher macro-F1 and remains the provisional V3 default. [MiniLM model card](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/tree/f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03) · [DeBERTa model card](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0) · [Validation comparison](evaluation/v3-validation.md)
+MiniLM is the fastest V3 candidate tested on CPU and is licensed under Apache-2.0. DeBERTa remains the V3 default based on macro-F1. [MiniLM model card](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/tree/f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03) · [DeBERTa model card](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0) · [Validation comparison](evaluation/v3-validation.md)
 
-Clef-Flash uses a separate environment with `requirements-ml.txt` and `requirements-clef.txt`. It needs a compatible CUDA runtime and the pinned checkpoint. The adapter verifies model files before load.
+### Clef-Flash on CUDA
+
+The pinned checkpoint uses about 19.1 GB of disk space. The BF16 run on an RTX 4000 Ada reserved 17.84 GiB in PyTorch. The adapter verifies the checkpoint files before loading. Use a separate environment with a compatible NVIDIA driver. [Clef-Flash model card](https://huggingface.co/Cloudflare/clef-flash) · [PyTorch CUDA wheels](https://pytorch.org/get-started/previous-versions/#v2110)
 
 ```bash
-python -c "from huggingface_hub import snapshot_download; snapshot_download('Cloudflare/clef-flash', revision='22b75507981345858dd152fbd9a6f8c0c4068b0a', local_dir='models/clef-flash')"
+python3 -m venv models/runtime/clef-venv
+source models/runtime/clef-venv/bin/activate
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements-ml.txt -r requirements-clef.txt
+
+python - <<'PY'
+import json
+from pathlib import Path
+from huggingface_hub import snapshot_download
+
+manifest = json.loads(Path('evaluation/clef-manifest.json').read_text())
+snapshot_download(manifest['model'], revision=manifest['revision'],
+                  allow_patterns=list(manifest['sha256']), local_dir='models/clef-flash')
+PY
+
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python evaluate.py \
+  --split validation --modes v3 --candidates clef-flash
 ```
+
+Download both CPU checkpoints above and pass `--candidates deberta minilm clef-flash` for the full comparison. For the UI, also install `requirements-ui.txt`, start Streamlit from this CUDA environment, and choose Clef-Flash under V3.
 
 ## Local drafting
 

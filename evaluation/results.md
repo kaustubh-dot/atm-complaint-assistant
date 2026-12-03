@@ -1,6 +1,6 @@
 # Results and demo status
 
-These measurements use an AI-authored synthetic dataset. The original 12 examples and 129 additional examples were labelled by an AI coding assistant; a separate AI reviewer checked the family assignments, but no independent human has labelled the dataset. There are 63 demo-only examples and 44/14/20 train/validation/test examples. The dataset and split SHA-256 is `4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b`. A separate ambiguous-debit development example is used in the V3 comparison. The 20-case issue-classification test split has been evaluated once under the [classification freeze](classification-freeze.json). Held-out drafting and the eight-case portfolio comparison are pending human draft review. The V2 and V3 defaults remain provisional. The original test predates MiniLM and is preserved at its original revision.
+These measurements use an AI-authored synthetic dataset. An AI coding assistant labelled the original 12 examples and 129 additional examples, and a separate AI reviewer checked the family assignments. There are 63 demo-only examples and 44/14/20 train/validation/test examples. The dataset and split SHA-256 is `4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b`. A separate ambiguous-debit development example is used in the V3 comparison. The 20-case issue-classification test split has been evaluated once under the [classification freeze](classification-freeze.json). Held-out drafting and the eight-case portfolio comparison are pending human draft review. The V2 default remains provisional. The original test predates MiniLM and the successful Clef-Flash CUDA run.
 
 | Version / candidate | Validation result | Held-out result | Status |
 |---|---|---|---|
@@ -10,8 +10,8 @@ These measurements use an AI-authored synthetic dataset. The original 12 example
 | V2 Qwen 3.5 | 4/4 emitted drafts supported; 5–6/6 outcomes after AI review | Not run | Provisional default; human review pending |
 | V2 Qwen 2.5 | 1/1 emitted draft supported; 3/6 outcomes after AI review | Not run | Available; human review pending |
 | V3 MiniLM | macro-F1 0.651 on 15; review recall 0.857 | Outside the original frozen comparison | Local CPU candidate |
-| V3 DeBERTa | macro-F1 0.945 on 15; review recall 0.857 | 0.799 on 20 | Provisional default; threshold tuned on these cases |
-| V3 Clef-Flash | Untested; 15/15 unavailable | Untested, 20/20 unavailable | Checkpoint and compatible CUDA environment unavailable |
+| V3 DeBERTa | macro-F1 0.945 on 15; review recall 0.857 | 0.799 on 20 | Validation default with a tuned threshold |
+| V3 Clef-Flash | macro-F1 0.680 on 15; review recall 0.286 | GPU run used development cases | Local CUDA candidate |
 
 The 15-case V3 comparison includes the same V1 candidate as a reference: macro-F1 0.292 and review recall 1.000. [Classical validation](v1-validation.md), [drafting validation](drafting-validation.md), and [zero-shot validation](v3-validation.md) contain per-class support, failure handling, model revisions, settings, latencies, and identified errors. Draft support judgments were made by an independent GPT-6.2 Sol xhigh subagent, not by a human. The Qwen 3.5 DV04 wording requires a human judgment. On the six gold-passage drafting cases, frozen V1 sent all six inputs to review before generation, including four answerable cases. The strong DeBERTa validation score is measured on the same small sample used to tune its threshold and must not be treated as held-out performance.
 
@@ -31,6 +31,7 @@ The portfolio development benchmark adds a different task: verify the whole repl
 | Missing evidence | Pass | Forced missing guidance routes to review. |
 | Local writer failure | Pass | A forced timeout shows the selected curated passage and fallback status. |
 | Unavailable classifier | Pass | A missing Clef checkpoint is reported as unavailable with V0 suggested. |
+| Clef-Flash on CUDA | Pass | A partial-cash complaint returned the correct issuer guidance and source. |
 | Qwen 3.5 issuer smoke | Pass | Both confirmed issuers produced a draft with their correct passage; see the [record](drafting-validation/qwen35-2b-smoke.json). |
 | Qwen 2.5 issuer smoke | Observed deferral | The tested input reached the writer, which deferred for both issuers; see the [record](drafting-validation/qwen25-1.5b-smoke.json). |
 | Clean V0 UI | Pass | Started from a temporary environment with UI dependencies only and no model server. |

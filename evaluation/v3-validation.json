@@ -63,9 +63,9 @@
       "review_frequency": 0.4,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 2399.8934240080416,
-      "first_case_ms": 296.91920801997185,
-      "median_warm_ms": 154.32429999054875
+      "cold_load_ms": 2075.380360998679,
+      "first_case_ms": 262.2346199932508,
+      "median_warm_ms": 180.721775002894
     },
     "v3/minilm": {
       "macro_f1": 0.6514705882352941,
@@ -128,12 +128,12 @@
       "review_frequency": 0.6666666666666666,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 161.98260599048808,
-      "first_case_ms": 28.532054973766208,
-      "median_warm_ms": 27.87495800293982
+      "cold_load_ms": 248.26716497773305,
+      "first_case_ms": 36.55421000439674,
+      "median_warm_ms": 25.852355509414338
     },
     "v3/clef-flash": {
-      "macro_f1": 0.0,
+      "macro_f1": 0.6795634920634921,
       "support": {
         "no_cash": 3,
         "partial_cash": 3,
@@ -141,10 +141,10 @@
         "review": 7
       },
       "recall": {
-        "no_cash": 0.0,
-        "partial_cash": 0.0,
-        "card_retained": 0.0,
-        "review": 0.0
+        "no_cash": 1.0,
+        "partial_cash": 1.0,
+        "card_retained": 1.0,
+        "review": 0.2857142857142857
       },
       "confusion_labels": [
         "no_cash",
@@ -155,32 +155,32 @@
       ],
       "confusion_matrix": [
         [
+          3,
           0,
           0,
           0,
+          0
+        ],
+        [
           0,
-          3
+          3,
+          0,
+          0,
+          0
         ],
         [
           0,
           0,
+          2,
           0,
-          0,
-          3
+          0
         ],
         [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          7
+          2,
+          1,
+          2,
+          2,
+          0
         ],
         [
           0,
@@ -190,12 +190,12 @@
           0
         ]
       ],
-      "review_frequency": 0.0,
-      "failures": 15,
-      "status": "untested",
-      "cold_load_ms": 0.044859014451503754,
-      "first_case_ms": null,
-      "median_warm_ms": null
+      "review_frequency": 0.13333333333333333,
+      "failures": 0,
+      "status": "ok",
+      "cold_load_ms": 7601.543238008162,
+      "first_case_ms": 376.05048198020086,
+      "median_warm_ms": 111.49138549808413
     },
     "v1/unigram-bigram": {
       "macro_f1": 0.29166666666666663,
@@ -258,9 +258,9 @@
       "review_frequency": 0.9333333333333333,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 0.7287180051207542,
-      "first_case_ms": 0.9380530100315809,
-      "median_warm_ms": 0.46266648860182613
+      "cold_load_ms": 0.7498640043195337,
+      "first_case_ms": 0.8844829862937331,
+      "median_warm_ms": 0.4976894852006808
     }
   },
   "cases": [
@@ -271,15 +271,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.0015505426563322544,
+      "score": 0.0015487608034163713,
       "scores": {
-        "no_cash": 0.0015505426563322544,
-        "partial_cash": 0.00047513519530184567,
-        "card_retained": 0.00016172944742720574
+        "no_cash": 0.0015487608034163713,
+        "partial_cash": 0.0004765612829942256,
+        "card_retained": 0.00016156058700289577
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 296.91920801997185,
+      "elapsed_ms": 262.2346199932508,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -298,8 +298,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -309,15 +309,15 @@
       "status": "ok",
       "prediction": "partial_cash",
       "raw_prediction": "partial_cash",
-      "score": 0.9605653285980225,
+      "score": 0.9606574773788452,
       "scores": {
-        "no_cash": 4.184441058896482e-05,
-        "partial_cash": 0.9605653285980225,
-        "card_retained": 6.339695391943678e-05
+        "no_cash": 4.182263000984676e-05,
+        "partial_cash": 0.9606574773788452,
+        "card_retained": 6.352188211167231e-05
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 199.28610100760125,
+      "elapsed_ms": 177.16322399792261,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -336,8 +336,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -347,15 +347,15 @@
       "status": "ok",
       "prediction": "partial_cash",
       "raw_prediction": "partial_cash",
-      "score": 0.05330992490053177,
+      "score": 0.053452711552381516,
       "scores": {
-        "no_cash": 0.0005227660294622183,
-        "partial_cash": 0.05330992490053177,
-        "card_retained": 7.564412953797728e-05
+        "no_cash": 0.0005243984051048756,
+        "partial_cash": 0.053452711552381516,
+        "card_retained": 7.572842878289521e-05
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 182.50557998544537,
+      "elapsed_ms": 175.155384989921,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -374,8 +374,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -385,15 +385,15 @@
       "status": "ok",
       "prediction": "partial_cash",
       "raw_prediction": "partial_cash",
-      "score": 0.4490870237350464,
+      "score": 0.4514625072479248,
       "scores": {
-        "no_cash": 6.111360562499613e-05,
-        "partial_cash": 0.4490870237350464,
-        "card_retained": 0.0001594353816471994
+        "no_cash": 6.108855450293049e-05,
+        "partial_cash": 0.4514625072479248,
+        "card_retained": 0.00015967866056598723
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 172.44599398691207,
+      "elapsed_ms": 176.57145799603313,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -412,8 +412,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -423,15 +423,15 @@
       "status": "ok",
       "prediction": "card_retained",
       "raw_prediction": "card_retained",
-      "score": 0.021570276468992233,
+      "score": 0.02169809676706791,
       "scores": {
-        "no_cash": 0.004415075294673443,
-        "partial_cash": 0.0018330872990190983,
-        "card_retained": 0.021570276468992233
+        "no_cash": 0.004451041109859943,
+        "partial_cash": 0.0018350841710343957,
+        "card_retained": 0.02169809676706791
       },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 171.06215498642996,
+      "elapsed_ms": 180.2232530026231,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -450,8 +450,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -461,15 +461,15 @@
       "status": "ok",
       "prediction": "card_retained",
       "raw_prediction": "card_retained",
-      "score": 0.04474739730358124,
+      "score": 0.045394882559776306,
       "scores": {
-        "no_cash": 0.0008832330931909382,
-        "partial_cash": 0.0004997961223125458,
-        "card_retained": 0.04474739730358124
+        "no_cash": 0.0008830458391457796,
+        "partial_cash": 0.000499420624691993,
+        "card_retained": 0.045394882559776306
       },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 175.21107802167535,
+      "elapsed_ms": 177.79566900571808,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -488,8 +488,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -499,15 +499,15 @@
       "status": "ok",
       "prediction": "no_cash",
       "raw_prediction": "no_cash",
-      "score": 0.43345123529434204,
+      "score": 0.4348662495613098,
       "scores": {
-        "no_cash": 0.43345123529434204,
-        "partial_cash": 0.0009740181849338114,
-        "card_retained": 9.603109356248751e-05
+        "no_cash": 0.4348662495613098,
+        "partial_cash": 0.0009716459317132831,
+        "card_retained": 9.610241249902174e-05
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 167.62271101470105,
+      "elapsed_ms": 175.40581698995084,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -526,8 +526,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -537,15 +537,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.006659395061433315,
+      "score": 0.006628239993005991,
       "scores": {
-        "no_cash": 0.006659395061433315,
-        "partial_cash": 0.004596439190208912,
-        "card_retained": 5.3628751629730687e-05
+        "no_cash": 0.006628239993005991,
+        "partial_cash": 0.004609572701156139,
+        "card_retained": 5.370067447074689e-05
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 152.62576699024066,
+      "elapsed_ms": 181.2202970031649,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -564,8 +564,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -575,15 +575,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.001199320424348116,
+      "score": 0.001201891340315342,
       "scores": {
-        "no_cash": 0.0009977815207093954,
-        "partial_cash": 0.001199320424348116,
-        "card_retained": 0.0001358055742457509
+        "no_cash": 0.0009966077050194144,
+        "partial_cash": 0.001201891340315342,
+        "card_retained": 0.00013605112326331437
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 145.91803701478057,
+      "elapsed_ms": 172.50121699180454,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -602,8 +602,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -613,15 +613,15 @@
       "status": "ok",
       "prediction": "no_cash",
       "raw_prediction": "no_cash",
-      "score": 0.9602620005607605,
+      "score": 0.960361123085022,
       "scores": {
-        "no_cash": 0.9602620005607605,
-        "partial_cash": 0.007127400022000074,
-        "card_retained": 5.987604527035728e-05
+        "no_cash": 0.960361123085022,
+        "partial_cash": 0.0071352520026266575,
+        "card_retained": 5.990706631564535e-05
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 156.02283299085684,
+      "elapsed_ms": 183.60368799767457,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -640,8 +640,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -651,15 +651,15 @@
       "status": "ok",
       "prediction": "no_cash",
       "raw_prediction": "no_cash",
-      "score": 0.9861043095588684,
+      "score": 0.9861647486686707,
       "scores": {
-        "no_cash": 0.9861043095588684,
-        "partial_cash": 0.006467907223850489,
-        "card_retained": 0.0001204391082865186
+        "no_cash": 0.9861647486686707,
+        "partial_cash": 0.006450607907027006,
+        "card_retained": 0.00012006661563646048
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 151.6541659948416,
+      "elapsed_ms": 186.3879669981543,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -678,8 +678,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -689,15 +689,15 @@
       "status": "ok",
       "prediction": "no_cash",
       "raw_prediction": "no_cash",
-      "score": 0.7330515384674072,
+      "score": 0.7332608699798584,
       "scores": {
-        "no_cash": 0.7330515384674072,
-        "partial_cash": 0.00250306841917336,
-        "card_retained": 0.00015746023564133793
+        "no_cash": 0.7332608699798584,
+        "partial_cash": 0.002511463826522231,
+        "card_retained": 0.00015781863476149738
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 147.25985401310027,
+      "elapsed_ms": 183.94943000748754,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -716,8 +716,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -727,15 +727,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.1455007940530777,
+      "score": 0.14493373036384583,
       "scores": {
-        "no_cash": 0.04864342510700226,
-        "partial_cash": 0.0017036612844094634,
-        "card_retained": 0.1455007940530777
+        "no_cash": 0.04876708984375,
+        "partial_cash": 0.0017073674825951457,
+        "card_retained": 0.14493373036384583
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 151.99898500577547,
+      "elapsed_ms": 181.9004740100354,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -754,8 +754,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -765,15 +765,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.9173359870910645,
+      "score": 0.917302668094635,
       "scores": {
-        "no_cash": 0.9136096835136414,
-        "partial_cash": 0.0010651906486600637,
-        "card_retained": 0.9173359870910645
+        "no_cash": 0.9138689041137695,
+        "partial_cash": 0.0010649627074599266,
+        "card_retained": 0.917302668094635
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 151.86329500284046,
+      "elapsed_ms": 181.98950501391664,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -792,8 +792,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -803,15 +803,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.0016534182941541076,
+      "score": 0.001667882432229817,
       "scores": {
-        "no_cash": 0.0016534182941541076,
-        "partial_cash": 0.001447120332159102,
-        "card_retained": 0.00010609013406792656
+        "no_cash": 0.001667882432229817,
+        "partial_cash": 0.0014437559293583035,
+        "card_retained": 0.0001059599089785479
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 152.35890800249763,
+      "elapsed_ms": 193.52650697692297,
       "error": null,
       "revision": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
       "split": "validation",
@@ -830,8 +830,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -841,15 +841,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.29758593440055847,
+      "score": 0.29758596420288086,
       "scores": {
-        "no_cash": 0.029625073075294495,
-        "partial_cash": 0.29758593440055847,
-        "card_retained": 0.1884581446647644
+        "no_cash": 0.02962503582239151,
+        "partial_cash": 0.29758596420288086,
+        "card_retained": 0.18845802545547485
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 28.532054973766208,
+      "elapsed_ms": 36.55421000439674,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -868,8 +868,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -879,15 +879,15 @@
       "status": "ok",
       "prediction": "partial_cash",
       "raw_prediction": "partial_cash",
-      "score": 0.9139271974563599,
+      "score": 0.9139273166656494,
       "scores": {
-        "no_cash": 0.0012758288066834211,
-        "partial_cash": 0.9139271974563599,
-        "card_retained": 0.15952913463115692
+        "no_cash": 0.0012758290395140648,
+        "partial_cash": 0.9139273166656494,
+        "card_retained": 0.15952946245670319
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 27.036612998927012,
+      "elapsed_ms": 25.30975700938143,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -906,8 +906,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -919,13 +919,13 @@
       "raw_prediction": "review",
       "score": 0.4992723762989044,
       "scores": {
-        "no_cash": 0.0074317543767392635,
+        "no_cash": 0.007431745529174805,
         "partial_cash": 0.4992723762989044,
-        "card_retained": 0.04062095656991005
+        "card_retained": 0.04062098637223244
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 32.61833399301395,
+      "elapsed_ms": 24.706005002371967,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -944,8 +944,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -955,15 +955,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.055329956114292145,
+      "score": 0.055330052971839905,
       "scores": {
-        "no_cash": 0.003168921684846282,
-        "partial_cash": 0.055329956114292145,
-        "card_retained": 0.044134851545095444
+        "no_cash": 0.003168930532410741,
+        "partial_cash": 0.055330052971839905,
+        "card_retained": 0.04413490742444992
       },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 27.51549400272779,
+      "elapsed_ms": 24.76471397676505,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -982,8 +982,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -993,15 +993,15 @@
       "status": "ok",
       "prediction": "card_retained",
       "raw_prediction": "card_retained",
-      "score": 0.6807115077972412,
+      "score": 0.6807119250297546,
       "scores": {
-        "no_cash": 0.49125322699546814,
-        "partial_cash": 0.28413504362106323,
-        "card_retained": 0.6807115077972412
+        "no_cash": 0.4912523627281189,
+        "partial_cash": 0.28413519263267517,
+        "card_retained": 0.6807119250297546
       },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 27.779374999227002,
+      "elapsed_ms": 25.767821993213147,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1020,8 +1020,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1031,15 +1031,15 @@
       "status": "ok",
       "prediction": "card_retained",
       "raw_prediction": "card_retained",
-      "score": 0.6562926769256592,
+      "score": 0.6562938094139099,
       "scores": {
-        "no_cash": 0.004492888692766428,
-        "partial_cash": 0.19401918351650238,
-        "card_retained": 0.6562926769256592
+        "no_cash": 0.004492885433137417,
+        "partial_cash": 0.19401909410953522,
+        "card_retained": 0.6562938094139099
       },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 28.406824014382437,
+      "elapsed_ms": 25.455030001467094,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1058,8 +1058,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1069,15 +1069,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.5389119982719421,
+      "score": 0.538912296295166,
       "scores": {
-        "no_cash": 0.45618936419487,
-        "partial_cash": 0.5389119982719421,
-        "card_retained": 0.07308124005794525
+        "no_cash": 0.4561893939971924,
+        "partial_cash": 0.538912296295166,
+        "card_retained": 0.0730811357498169
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 25.501302996417508,
+      "elapsed_ms": 24.131062004016712,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1096,8 +1096,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1107,15 +1107,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.500110924243927,
+      "score": 0.5001109838485718,
       "scores": {
         "no_cash": 0.10437183827161789,
-        "partial_cash": 0.500110924243927,
-        "card_retained": 0.017339741811156273
+        "partial_cash": 0.5001109838485718,
+        "card_retained": 0.017339754849672318
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 27.417427016189322,
+      "elapsed_ms": 25.93688902561553,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1134,8 +1134,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1145,15 +1145,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.027159608900547028,
+      "score": 0.027159588411450386,
       "scores": {
-        "no_cash": 0.005756525322794914,
-        "partial_cash": 0.027159608900547028,
-        "card_retained": 0.0030532260425388813
+        "no_cash": 0.00575651740655303,
+        "partial_cash": 0.027159588411450386,
+        "card_retained": 0.003053226275369525
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 25.268446013797075,
+      "elapsed_ms": 24.373054009629413,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1172,8 +1172,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1183,15 +1183,15 @@
       "status": "ok",
       "prediction": "no_cash",
       "raw_prediction": "no_cash",
-      "score": 0.8422871828079224,
+      "score": 0.8422874212265015,
       "scores": {
-        "no_cash": 0.8422871828079224,
-        "partial_cash": 0.48543256521224976,
-        "card_retained": 0.016804419457912445
+        "no_cash": 0.8422874212265015,
+        "partial_cash": 0.48543211817741394,
+        "card_retained": 0.016804397106170654
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 27.606132993241772,
+      "elapsed_ms": 26.823709020391107,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1210,8 +1210,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1221,15 +1221,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.9670587182044983,
+      "score": 0.9670585989952087,
       "scores": {
-        "no_cash": 0.9670587182044983,
-        "partial_cash": 0.7626180052757263,
-        "card_retained": 0.0515548437833786
+        "no_cash": 0.9670585989952087,
+        "partial_cash": 0.7626177072525024,
+        "card_retained": 0.05155494064092636
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 29.730814014328644,
+      "elapsed_ms": 29.203559999587014,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1248,8 +1248,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1259,15 +1259,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.41252461075782776,
+      "score": 0.41252440214157104,
       "scores": {
-        "no_cash": 0.06922449171543121,
-        "partial_cash": 0.41252461075782776,
-        "card_retained": 0.08135630190372467
+        "no_cash": 0.06922447681427002,
+        "partial_cash": 0.41252440214157104,
+        "card_retained": 0.08135639131069183
       },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 27.97054100665264,
+      "elapsed_ms": 28.137016983237118,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1286,8 +1286,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1297,15 +1297,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.9654760360717773,
+      "score": 0.9654759764671326,
       "scores": {
-        "no_cash": 0.9654760360717773,
-        "partial_cash": 0.18589265644550323,
+        "no_cash": 0.9654759764671326,
+        "partial_cash": 0.1858927458524704,
         "card_retained": 0.7328553199768066
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 28.51740797632374,
+      "elapsed_ms": 28.0275949917268,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1324,8 +1324,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1335,15 +1335,15 @@
       "status": "ok",
       "prediction": "review",
       "raw_prediction": "review",
-      "score": 0.8656948804855347,
+      "score": 0.865694522857666,
       "scores": {
-        "no_cash": 0.8656948804855347,
-        "partial_cash": 0.2987559735774994,
-        "card_retained": 0.6639379858970642
+        "no_cash": 0.865694522857666,
+        "partial_cash": 0.2987556457519531,
+        "card_retained": 0.6639389395713806
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 28.659130999585614,
+      "elapsed_ms": 27.089962997706607,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1362,8 +1362,8 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
@@ -1373,15 +1373,15 @@
       "status": "ok",
       "prediction": "partial_cash",
       "raw_prediction": "partial_cash",
-      "score": 0.7990617752075195,
+      "score": 0.7990620732307434,
       "scores": {
-        "no_cash": 0.15166474878787994,
-        "partial_cash": 0.7990617752075195,
-        "card_retained": 0.39945104718208313
+        "no_cash": 0.15166513621807098,
+        "partial_cash": 0.7990620732307434,
+        "card_retained": 0.39945146441459656
       },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 32.25056000519544,
+      "elapsed_ms": 29.168375011067837,
       "error": null,
       "revision": "f3b1e8aac2451320dfe2ce56673b3f2ec63e6f03",
       "split": "validation",
@@ -1400,23 +1400,28 @@
         "device": "cpu",
         "threads": 4,
         "local_files_only": true,
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2"
       }
     },
     {
       "case_id": "S10",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.3813,
+      "scores": {
+        "no_cash": 0.3813,
+        "partial_cash": 0.2089,
+        "card_retained": 0.2304,
+        "review": 0.1794
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.002688000677153468,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 376.05048198020086,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1431,23 +1436,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "PARTIAL_CASH-02",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.9872,
+      "scores": {
+        "no_cash": 0.0072,
+        "partial_cash": 0.9872,
+        "card_retained": 0.0029,
+        "review": 0.0026
+      },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.0011829833965748549,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 114.17994400835596,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1462,23 +1477,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "PARTIAL_CASH-21",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.9661,
+      "scores": {
+        "no_cash": 0.0172,
+        "partial_cash": 0.9661,
+        "card_retained": 0.0084,
+        "review": 0.0084
+      },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.0005640031304210424,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 113.32751699956134,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1493,23 +1518,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "PARTIAL_CASH-23",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.9716,
+      "scores": {
+        "no_cash": 0.0138,
+        "partial_cash": 0.9716,
+        "card_retained": 0.0057,
+        "review": 0.0089
+      },
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.0006610061973333359,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 113.42689898447134,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1524,23 +1559,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "CARD_RETAINED-09",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.961,
+      "scores": {
+        "no_cash": 0.0176,
+        "partial_cash": 0.0079,
+        "card_retained": 0.961,
+        "review": 0.0135
+      },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 0.0005039910320192575,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.59077798947692,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1555,23 +1600,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "CARD_RETAINED-23",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.9562,
+      "scores": {
+        "no_cash": 0.0165,
+        "partial_cash": 0.0072,
+        "card_retained": 0.9562,
+        "review": 0.0202
+      },
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 0.0004069879651069641,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.30372202023864,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1586,23 +1641,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "REVIEW-06",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.4748,
+      "scores": {
+        "no_cash": 0.4748,
+        "partial_cash": 0.055,
+        "card_retained": 0.1823,
+        "review": 0.288
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.0004329776857048273,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.08770800638013,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1617,23 +1682,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "REVIEW-09",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "partial_cash",
+      "raw_prediction": "partial_cash",
+      "score": 0.5657,
+      "scores": {
+        "no_cash": 0.0924,
+        "partial_cash": 0.5657,
+        "card_retained": 0.0183,
+        "review": 0.3236
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.0003990135155618191,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.36046799947508,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1648,23 +1723,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "REVIEW-18",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.8796,
+      "scores": {
+        "no_cash": 0.0512,
+        "partial_cash": 0.0225,
+        "card_retained": 0.0466,
+        "review": 0.8796
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.00043801264837384224,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 110.97383298329078,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1679,23 +1764,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "NO_CASH-EXTRA-02",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.8586,
+      "scores": {
+        "no_cash": 0.8586,
+        "partial_cash": 0.0762,
+        "card_retained": 0.0128,
+        "review": 0.0524
+      },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.00040899612940847874,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.55071799294092,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1710,23 +1805,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "NO_CASH-EXTRA-07",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.9242,
+      "scores": {
+        "no_cash": 0.9242,
+        "partial_cash": 0.0275,
+        "card_retained": 0.0152,
+        "review": 0.0331
+      },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.0005479960236698389,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.63666300126351,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1741,23 +1846,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "NO_CASH-EXTRA-11",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "no_cash",
+      "raw_prediction": "no_cash",
+      "score": 0.8347,
+      "scores": {
+        "no_cash": 0.8347,
+        "partial_cash": 0.0171,
+        "card_retained": 0.0546,
+        "review": 0.0936
+      },
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.0004910107236355543,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.43205300322734,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1772,23 +1887,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "REVIEW-DUAL-01",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.7026,
+      "scores": {
+        "no_cash": 0.1427,
+        "partial_cash": 0.0119,
+        "card_retained": 0.7026,
+        "review": 0.1427
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.00038501457311213017,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.33968300418928,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1803,23 +1928,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "REVIEW-DUAL-05",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "card_retained",
+      "raw_prediction": "card_retained",
+      "score": 0.9174,
+      "scores": {
+        "no_cash": 0.0422,
+        "partial_cash": 0.009,
+        "card_retained": 0.9174,
+        "review": 0.0314
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.0004569883458316326,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.40650298330002,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1834,23 +1969,33 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
       "case_id": "V3-SUPP-01",
       "mode": "v3",
       "candidate": "clef-flash",
-      "status": "unavailable",
-      "prediction": null,
-      "raw_prediction": null,
-      "score": null,
-      "scores": null,
+      "status": "ok",
+      "prediction": "review",
+      "raw_prediction": "review",
+      "score": 0.471,
+      "scores": {
+        "no_cash": 0.3611,
+        "partial_cash": 0.1248,
+        "card_retained": 0.0431,
+        "review": 0.471
+      },
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.0006369955372065306,
-      "error": "RuntimeError: FileNotFoundError: Clef-Flash model cache missing: /home/kaustubh/projects/DataScience-GenAI/atm-complaint-assistant/models/clef-flash",
+      "elapsed_ms": 111.90874601015821,
+      "error": null,
       "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
       "split": "validation",
       "dataset_sha256": "4d101c330ccada518b9f0351b88d00d21aae5b21a57104c274ecef5ea433b06b",
@@ -1865,8 +2010,13 @@
           "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
         },
         "device": "cuda",
-        "torch": "2.6.0+cpu",
-        "transformers": "4.49.0"
+        "torch": "2.11.0+cu128",
+        "transformers": "5.10.2",
+        "gpu": "NVIDIA RTX 4000 Ada Generation",
+        "cuda": "12.8",
+        "dtype": "bfloat16",
+        "peak_allocated_bytes": 19135300608,
+        "peak_reserved_bytes": 19159580672
       }
     },
     {
@@ -1879,7 +2029,7 @@
       "score": 0.557377161715006,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.9380530100315809,
+      "elapsed_ms": 0.8844829862937331,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1899,7 +2049,7 @@
       "score": 0.39269407959455715,
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.5233880074229091,
+      "elapsed_ms": 0.5293219874147326,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1919,7 +2069,7 @@
       "score": 0.41914177728606283,
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.49252499593421817,
+      "elapsed_ms": 0.5167539929971099,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1939,7 +2089,7 @@
       "score": 0.44702472793490355,
       "gold": "partial_cash",
       "passage_id": null,
-      "elapsed_ms": 0.4634019860532135,
+      "elapsed_ms": 0.5040160031057894,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1959,7 +2109,7 @@
       "score": 0.3695929672061591,
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 0.49777599633671343,
+      "elapsed_ms": 0.512950005941093,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1979,7 +2129,7 @@
       "score": 0.41747178642809873,
       "gold": "card_retained",
       "passage_id": null,
-      "elapsed_ms": 0.47169398749247193,
+      "elapsed_ms": 0.5066160229034722,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -1999,7 +2149,7 @@
       "score": 0.5049559663738564,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.47148799058049917,
+      "elapsed_ms": 0.4966139968018979,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2019,7 +2169,7 @@
       "score": 0.4852289381161505,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.45569799840450287,
+      "elapsed_ms": 0.49574000877328217,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2039,7 +2189,7 @@
       "score": 0.3728407470789871,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.45710901031270623,
+      "elapsed_ms": 0.4975039919372648,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2059,7 +2209,7 @@
       "score": 0.42528400473338196,
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.44959899969398975,
+      "elapsed_ms": 0.49140199553221464,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2079,7 +2229,7 @@
       "score": 0.4657854050634273,
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.46085999929346144,
+      "elapsed_ms": 0.501964008435607,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2099,7 +2249,7 @@
       "score": 0.39108008663652494,
       "gold": "no_cash",
       "passage_id": null,
-      "elapsed_ms": 0.45251601841300726,
+      "elapsed_ms": 0.4889710107818246,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2119,7 +2269,7 @@
       "score": 0.36386964880380973,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.4619309911504388,
+      "elapsed_ms": 0.4978749784640968,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2139,7 +2289,7 @@
       "score": 0.40692472656279327,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.46935700811445713,
+      "elapsed_ms": 0.48595599946565926,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2159,7 +2309,7 @@
       "score": 0.5336332673099564,
       "gold": "review",
       "passage_id": null,
-      "elapsed_ms": 0.4591560282278806,
+      "elapsed_ms": 0.49001001752913,
       "error": null,
       "revision": "253a9df560f6cef643f7268c939720eb953a2e92706d543fd0345282e980fb34",
       "split": "validation",
@@ -2186,8 +2336,8 @@
       "device": "cpu",
       "threads": 4,
       "local_files_only": true,
-      "torch": "2.6.0+cpu",
-      "transformers": "4.49.0"
+      "torch": "2.11.0+cu128",
+      "transformers": "5.10.2"
     },
     "minilm": {
       "model": "cross-encoder/nli-MiniLM2-L6-H768",
@@ -2203,8 +2353,8 @@
       "device": "cpu",
       "threads": 4,
       "local_files_only": true,
-      "torch": "2.6.0+cpu",
-      "transformers": "4.49.0"
+      "torch": "2.11.0+cu128",
+      "transformers": "5.10.2"
     },
     "clef-flash": {
       "model": "Cloudflare/clef-flash",
@@ -2217,8 +2367,13 @@
         "review": "The outcome is unclear, unrelated, unsupported, or describes multiple issues."
       },
       "device": "cuda",
-      "torch": "2.6.0+cpu",
-      "transformers": "4.49.0"
+      "torch": "2.11.0+cu128",
+      "transformers": "5.10.2",
+      "gpu": "NVIDIA RTX 4000 Ada Generation",
+      "cuda": "12.8",
+      "dtype": "bfloat16",
+      "peak_allocated_bytes": 19135300608,
+      "peak_reserved_bytes": 19159580672
     }
   }
 }

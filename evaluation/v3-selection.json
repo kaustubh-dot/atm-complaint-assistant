@@ -4,7 +4,7 @@
   "default": "deberta",
   "supplemental_sha256": "6c2238a52cc1a3344704a898d7d9155377d6164d1ae0d60de5644ae3d7dde6e5",
   "tied_candidates": [],
-  "selection_status": "provisional",
+  "selection_status": "selected",
   "selection_rule": "macro F1, review recall, median warm latency",
   "candidates": {
     "deberta": {
@@ -68,9 +68,9 @@
       "review_frequency": 0.4,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 2399.8934240080416,
-      "first_case_ms": 296.91920801997185,
-      "median_warm_ms": 154.32429999054875
+      "cold_load_ms": 2075.380360998679,
+      "first_case_ms": 262.2346199932508,
+      "median_warm_ms": 180.721775002894
     },
     "minilm": {
       "macro_f1": 0.6514705882352941,
@@ -133,12 +133,12 @@
       "review_frequency": 0.6666666666666666,
       "failures": 0,
       "status": "ok",
-      "cold_load_ms": 161.98260599048808,
-      "first_case_ms": 28.532054973766208,
-      "median_warm_ms": 27.87495800293982
+      "cold_load_ms": 248.26716497773305,
+      "first_case_ms": 36.55421000439674,
+      "median_warm_ms": 25.852355509414338
     },
     "clef-flash": {
-      "macro_f1": 0.0,
+      "macro_f1": 0.6795634920634921,
       "support": {
         "no_cash": 3,
         "partial_cash": 3,
@@ -146,10 +146,10 @@
         "review": 7
       },
       "recall": {
-        "no_cash": 0.0,
-        "partial_cash": 0.0,
-        "card_retained": 0.0,
-        "review": 0.0
+        "no_cash": 1.0,
+        "partial_cash": 1.0,
+        "card_retained": 1.0,
+        "review": 0.2857142857142857
       },
       "confusion_labels": [
         "no_cash",
@@ -160,32 +160,32 @@
       ],
       "confusion_matrix": [
         [
+          3,
           0,
           0,
           0,
+          0
+        ],
+        [
           0,
-          3
+          3,
+          0,
+          0,
+          0
         ],
         [
           0,
           0,
+          2,
           0,
-          0,
-          3
+          0
         ],
         [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          7
+          2,
+          1,
+          2,
+          2,
+          0
         ],
         [
           0,
@@ -195,12 +195,12 @@
           0
         ]
       ],
-      "review_frequency": 0.0,
-      "failures": 15,
-      "status": "untested",
-      "cold_load_ms": 0.044859014451503754,
-      "first_case_ms": null,
-      "median_warm_ms": null
+      "review_frequency": 0.13333333333333333,
+      "failures": 0,
+      "status": "ok",
+      "cold_load_ms": 7601.543238008162,
+      "first_case_ms": 376.05048198020086,
+      "median_warm_ms": 111.49138549808413
     }
   }
 }

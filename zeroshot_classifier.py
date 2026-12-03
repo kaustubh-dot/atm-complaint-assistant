@@ -57,11 +57,12 @@ class NLIClassifier:
         if not (path / 'config.json').is_file() or not (path / 'model.safetensors').is_file():
             raise FileNotFoundError(f'Local NLI model cache missing: {path}')
         import torch
-        from transformers import pipeline
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
         torch.set_num_threads(4)
-        self.runner = pipeline('zero-shot-classification', model=str(path), tokenizer=str(path),
-                               device=-1, model_kwargs={'local_files_only': True, 'use_safetensors': True},
-                               trust_remote_code=False)
+        model = AutoModelForSequenceClassification.from_pretrained(
+            path, local_files_only=True, trust_remote_code=False, use_safetensors=True)
+        tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
+        self.runner = pipeline('zero-shot-classification', model=model, tokenizer=tokenizer, device=-1)
 
     def scores(self, text):
         output = self.runner(text, list(HYPOTHESES.values()), hypothesis_template='{}', multi_label=True)

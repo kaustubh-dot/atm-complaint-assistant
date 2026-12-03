@@ -1,5 +1,6 @@
-# Separate environment recommended; tested upstream with a CUDA H200, not tested here.
+# Use in a separate environment with a CUDA build of PyTorch.
 torch==2.11.0
+torchvision==0.26.0
 transformers==5.10.2
 huggingface-hub
 accelerate
